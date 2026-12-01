@@ -3,113 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="How long Revolutionary War widows waited between the start of their pension entitlement and the issue of a pension certificate." />
-    <title>How Long Did Widows Wait to Receive Their Benefits?</title>
-    <link rel="stylesheet" href="./styles.css?v=37" />
+    <meta name="description" content="The time between pension start dates, widow applications, and widow award certificates." />
+    <title>Could You Wait 38 Years for Your Pension?</title>
+    <link rel="stylesheet" href="./styles.css?v=57" />
     <script src="./gap-points.js" defer></script>
     <script src="./gap-records.js" defer></script>
-    <script src="./app.js?v=38" defer></script>
+    <script src="./app.js?v=44" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to findings</a>
-    <div class="fullscreen-control">
-      <button id="fullscreen-toggle" type="button" hidden>Full screen</button>
-      <p id="fullscreen-help" role="status" hidden>
-        This view cannot enter full screen. <a id="fullscreen-open" target="_blank" rel="noopener">Open the site in a new tab</a> and use your browser’s full-screen option.
-      </p>
-    </div>
-
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="How Long Did Widows Wait to Receive Their Benefits? home">
-        <span class="wordmark-mark" aria-hidden="true">W</span>
-        <span>Pension File Research</span>
-      </a>
-      <nav aria-label="Primary navigation">
-        <a href="#reading-the-files">Start here</a>
-        <a href="#findings">The numbers</a>
-        <a href="#eligibility">The laws</a>
-        <a href="#options">Getting by</a>
-        <a href="#stories">The widows</a>
-      </nav>
-    </header>
-
+    <a class="skip-link" href="#findings">Skip to findings</a>
     <main id="main">
-      <section class="hero" id="top">
-        <div class="hero-grid">
-          <div class="hero-copy reveal">
-            <p class="eyebrow">Revolutionary War widow pension files</p>
-            <h1>How long did widows wait<br /><em>to receive their benefits?</em></h1>
-            <p class="hero-lede">
-              <strong>In a typical file, the certificate was issued about 3 years and 8 months after the recorded pension start date.</strong> That’s the median across 4,921 files. First-payment dates are too scarce to estimate a typical wait for the money itself.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#findings">Explore the 4,921 files</a>
-              <a class="button button-secondary" href="./assets/pension-delay-findings.xlsx" download>Download the findings table</a>
-            </div>
+      <section class="section hero" id="top">
+        <div class="hero-content">
+          <div class="section-heading">
+            <h1>Could You Wait 38 Years for Your Pension?</h1>
+            <p>The time between pension start dates, widow applications, and widow award certificates</p>
           </div>
 
-          <div class="document-stack reveal" aria-label="Illustration of a historical pension certificate">
-            <div class="document-shadow" aria-hidden="true"></div>
-            <article class="document-card">
-              <div class="document-kicker">Pension certificate</div>
-              <div class="document-rule"></div>
-              <p>Inscribed on the Roll</p>
-              <div class="document-field">
-                <span>To commence</span>
-                <strong>earlier date</strong>
+          <div class="hero-case" id="reading-the-files">
+            <h2>Lydia Steele’s pension file</h2>
+            <dl class="hero-dates">
+              <div>
+                <dt>Benefits dated from</dt>
+                <dd><time datetime="1815-03-04">Mar. 4, 1815</time></dd>
               </div>
-              <div class="document-field">
-                <span>Certificate issued</span>
-                <strong>later date</strong>
+              <div>
+                <dt>Application filed</dt>
+                <dd><time datetime="1853-06-28">June 28, 1853</time></dd>
               </div>
-            </article>
+              <div>
+                <dt>Certificate issued</dt>
+                <dd><time datetime="1853-09-13">Sept. 13, 1853</time></dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section class="section section-light file-primer" id="reading-the-files" aria-labelledby="file-primer-title">
-        <div class="section-heading reveal">
-          <h2 id="file-primer-title">Three dates in a widow’s pension file</h2>
-          <p>Widows of Revolutionary War veterans applied for federal pensions. Sarah Puffer’s file shows the three dates that help explain when a widow could collect.</p>
-        </div>
-        <dl class="file-primer-dates reveal">
-          <div><dt>Benefits dated from</dt><dd><time datetime="1836-03-04">Mar. 4, 1836</time><p>This is the start of the period her pension covered. A law could set it years before she applied.</p></dd></div>
-          <div><dt>Application date</dt><dd><time datetime="1839-02-25">Feb. 25, 1839</time><p>This is the recorded date she made her claim.</p></dd></div>
-          <div><dt>Certificate issued</dt><dd><time datetime="1839-10-21">Oct. 21, 1839</time><p>This is when the government issued the document she ordinarily needed to collect her pension.</p></dd></div>
-        </dl>
-        <p class="file-primer-takeaway reveal">Sarah’s certificate was issued about <strong>eight months after she applied</strong> and <strong>3 years and 8 months after the date her benefits were counted from</strong>. A <a href="#evidence">payment record</a> can show when the money was collected. <a href="#sarah-puffer-timeline">See Sarah’s three dates</a> · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00325_00_00-040-0118-0000/pdf/SERIALSET-00325_00_00-040-0118-0000.pdf">War Department payment rules</a></p>
-      </section>
-
-      <section class="section section-light" id="findings" aria-labelledby="gap-distribution-title">
-        <article class="gap-distribution reveal" id="gap-distribution">
-          <h2 id="gap-distribution-title">From pension start to certificate</h2>
-          <p>Each dot is one pension file. Hover for dates or select a dot to keep its file open.</p>
-
-          <dl class="gap-fit-stats" aria-live="polite">
-            <div><dt>Files</dt><dd id="gap-fit-count">4,921</dd></div>
-            <div><dt>Average gap</dt><dd id="gap-fit-mean">5.49 years</dd></div>
-            <div><dt>Median gap</dt><dd id="gap-fit-median">3.63 years</dd></div>
-          </dl>
-
-          <div class="scatter-controls explorer-controls">
-            <label>Legal period <select id="scatter-period"><option value="">All periods</option></select></label>
-            <div class="scatter-range" id="scatter-range" role="group" aria-label="Chart range" hidden>
-              <button type="button" id="scatter-full" aria-pressed="true">Full range</button>
-              <button type="button" id="scatter-focus" aria-pressed="false">Zoom to 20 years</button>
-            </div>
-            <label>Chart view <select id="scatter-placement">
-              <option value="periods">Files by legal period</option>
-              <option value="scatter">Gap scatter plot</option>
-            </select></label>
+      <section class="section" id="findings" aria-labelledby="gap-distribution-title" tabindex="-1">
+        <article class="gap-distribution" id="gap-distribution">
+          <div class="section-heading">
+            <h2 id="gap-distribution-title">From pension start to certificate</h2>
+            <p>Each dot is a pension file. Select it to see the dates.</p>
           </div>
 
-          <p class="chart-instructions">Gap in years. Each color covers about 25% of all files.</p>
-          <ul class="gap-distribution-key" id="gap-distribution-key" aria-label="Gap ranges in years across all 4,921 files">
-            <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
-            <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
-            <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
-            <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
-          </ul>
+          <div class="chart-toolbar">
+            <dl class="gap-fit-stats" aria-live="polite">
+              <div><dt>Files</dt><dd id="gap-fit-count">4,921</dd></div>
+              <div><dt>Median</dt><dd id="gap-fit-median">3.63 years</dd></div>
+              <div><dt>Mean</dt><dd id="gap-fit-mean">5.49 years</dd></div>
+            </dl>
+
+            <div class="scatter-controls explorer-controls">
+              <label>Period
+                <span class="chart-select">
+                  <select id="scatter-period"><option value="">All periods</option></select>
+                </span>
+              </label>
+              <label>View
+                <span class="chart-select">
+                  <select id="scatter-placement">
+                    <option value="periods">By legal period</option>
+                    <option value="scatter">By certificate date</option>
+                  </select>
+                </span>
+              </label>
+              <div class="scatter-range" id="scatter-range" role="group" aria-label="Chart range" hidden>
+                <button type="button" id="scatter-full" aria-pressed="true">Full range</button>
+                <button type="button" id="scatter-focus" aria-pressed="false">Zoom to 20 years</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <span>Gap in years · about 25% of all files per color</span>
+            <ul class="gap-distribution-key" id="gap-distribution-key" aria-label="Gap ranges in years across all 4,921 files">
+              <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
+              <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
+              <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
+              <li><span class="gap-key-dot" aria-hidden="true"></span><span class="gap-key-label"></span></li>
+            </ul>
+          </div>
           <div class="scatter-plot" id="gap-scatter">
             <canvas id="gap-scatter-overall" role="img" aria-describedby="scatter-range-note scatter-placement-note" aria-label="4,921 individual pension files."></canvas>
             <div id="scatter-tooltip" class="scatter-tooltip" aria-hidden="true" hidden></div>
@@ -141,96 +115,31 @@
 
           <details class="scatter-reading-note">
             <summary>How are the files grouped?</summary>
+            <p>Of 5,856 files examined, 4,921 had usable pension start and certificate dates. We checked application dates for selected cases.</p>
             <p>Legal periods are assigned by the date the certificate was issued. In the gap scatter plot, files line up diagonally when they share a pension start date. The dashed line there marks the median gap.</p>
+            <p><a href="#evidence">Payment dates come from separate records.</a> <a href="#lydia-steele-timeline">See Lydia Steele’s file timeline.</a></p>
           </details>
+          <p class="gap-outlier-note"><strong>Long gaps were not rare:</strong> 403 files exceeded 14.29 years, the statistical outlier cutoff. Fifty were longer than 35.18 years. A long gap can include years before a widow became eligible as well as time after she applied.</p>
         </article>
       </section>
 
-      <section class="section eligibility-section" id="eligibility">
-        <div class="section-heading reveal">
-          <p class="eyebrow dark">Who qualified—and why</p>
-          <h2>Who qualified for a pension?</h2>
-          <p>
-            Congress changed the rules over time. Claims depended on military service, marriage dates, and proof of widowhood.
-          </p>
-        </div>
-
-        <div class="eligibility-grid">
-          <div class="eligibility-rules reveal">
-            <article>
-              <span>01</span>
-              <div><h3>Military service</h3><p>The law specified the branch, type, and length of service that qualified. Rank often affected the amount.</p></div>
-            </article>
-            <article>
-              <span>02</span>
-              <div><h3>Marriage date</h3><p>Successive laws widened eligibility to cover later marriages.</p></div>
-            </article>
-            <article>
-              <span>03</span>
-              <div><h3>Proof of widowhood</h3><p>Widows usually had to prove marriage and death. Under some laws, remarriage ended eligibility.</p></div>
-            </article>
-          </div>
-
-          <aside class="law-timeline reveal" aria-label="Selected changes in Revolutionary War widow pension eligibility">
-            <h3>Selected rule changes</h3>
-            <div><strong>1836</strong><span>Marriage before the veteran’s last service</span></div>
-            <div><strong>1838</strong><span>Marriage before Jan. 1, 1794</span></div>
-            <div><strong>1848</strong><span>Life benefit during widowhood; cutoff later moved to 1800</span></div>
-            <div><strong>1853</strong><span>Post-1800 marriages covered for Revolutionary Army widows</span></div>
-            <div><strong>1878</strong><span>Fourteen days of service or one engagement</span></div>
-            <p>Private acts and unpaid balances followed separate rules.</p>
-            <div class="timeline-links">
-              <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg127.pdf" target="_blank" rel="noreferrer">1836 act</a>
-              <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg303.pdf" target="_blank" rel="noreferrer">1838 act</a>
-              <a href="https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg154.pdf" target="_blank" rel="noreferrer">1853 act</a>
-              <a href="https://www.govinfo.gov/content/pkg/STATUTE-20/pdf/STATUTE-20-Pg29.pdf" target="_blank" rel="noreferrer">1878 act</a>
-            </div>
-          </aside>
-        </div>
-
-        <details class="cleaning-readiness narrative-details reveal" id="cleaned-data">
-          <summary>Data coverage for rank, service, dates, and amounts</summary>
-          <div class="cleaning-intro">
-            <div>
-              <p class="eyebrow dark">What the cleaned data can support</p>
-              <h3>Only 5.5% of pages have all four comparison fields</h3>
-            </div>
-            <p>Field coverage across 40,058 candidate pages.</p>
-          </div>
-          <div class="readiness-chart" role="img" aria-label="Data completeness chart: military rank 71.3 percent, certificate date 69.2 percent, numeric annual amount 39.9 percent, service length 37.3 percent, amount plus date 27.7 percent, amount date and service length 8.5 percent, and all four fields 5.5 percent.">
-            <div class="readiness-row"><span>Military rank</span><i><b style="--width:71.3%"></b></i><strong>71.3%</strong></div>
-            <div class="readiness-row"><span>Certificate date</span><i><b style="--width:69.2%"></b></i><strong>69.2%</strong></div>
-            <div class="readiness-row"><span>Annual amount</span><i><b style="--width:39.9%"></b></i><strong>39.9%</strong></div>
-            <div class="readiness-row"><span>Service length</span><i><b style="--width:37.3%"></b></i><strong>37.3%</strong></div>
-            <div class="readiness-row intersection"><span>Amount + date</span><i><b style="--width:27.7%"></b></i><strong>27.7%</strong></div>
-            <div class="readiness-row intersection"><span>+ service length</span><i><b style="--width:8.5%"></b></i><strong>8.5%</strong></div>
-            <div class="readiness-row intersection final"><span>+ military rank</span><i><b style="--width:5.5%"></b></i><strong>5.5%</strong></div>
-          </div>
-          <div class="application-date-note">
-            <strong>What about application date?</strong>
-            <p>Application dates were checked for selected cases. The dataset has no consistent application-date field.</p>
-          </div>
-        </details>
-      </section>
-
       <section class="section period-section" id="periods">
-        <div class="section-heading inverse reveal">
-          <h2>How did changes in the law affect the gap?</h2>
-          <p>
-            When Congress expanded eligibility, it could set an earlier start date for benefits. Choose a period to see what changed and how the gaps compare. Each period groups files by certificate date.
-          </p>
+        <div class="section-heading reveal">
+          <h2>How did the gap change over time?</h2>
+          <p>Median time from pension start to certificate issue. The groups follow certificate dates. Select a period to see the pension rules and the dates recorded in those files.</p>
         </div>
 
         <div class="period-explorer reveal">
-          <div class="period-chart-wrap">
-            <div class="chart-axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6 years</span></div>
+          <div class="bar-chart">
+            <p class="chart-axis-title">Median gap in years</p>
+            <div class="chart-axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
             <div id="period-chart" class="period-chart" role="group" aria-label="Median years between pension start and certificate by period"></div>
           </div>
 
-          <aside class="period-detail" aria-live="polite">
+          <aside class="period-detail" id="period-detail" aria-live="polite">
             <p class="period-detail-label">Selected period</p>
-            <h3 id="detail-period">1853-02-03 onward</h3>
-            <div class="detail-number"><span id="detail-median">5.22</span><small>median years</small></div>
+            <h3 id="detail-period">Feb 3, 1853 onward</h3>
+            <p class="detail-number"><strong id="detail-median">5.22</strong> years median gap</p>
             <dl>
               <div><dt>Files</dt><dd id="detail-files">1,388</dd></div>
               <div><dt>Gaps of 10+ years</dt><dd id="detail-long">20.5%</dd></div>
@@ -245,113 +154,94 @@
         </div>
       </section>
 
-      <section class="section arrears-section" id="meaning">
-        <div class="arrears-grid">
-          <div class="arrears-definition reveal">
-            <p class="eyebrow dark">What the gaps may mean</p>
-            <h2>Gaps were longer when files mentioned arrears</h2>
-            <p>
-              Arrears are pension payments still owed for an earlier period.
-            </p>
+      <section class="section eligibility-section" id="eligibility">
+        <div class="section-heading reveal">
+          <p class="eyebrow dark">Why the start dates changed</p>
+          <h2>New laws could create a gap overnight</h2>
+          <p>Congress repeatedly widened eligibility and sometimes dated benefits to an earlier year. That legal backdating—not only administrative delay—helps explain the long gaps above.</p>
+        </div>
+
+        <div class="eligibility-grid">
+          <div class="eligibility-rules reveal">
+            <article><span>01</span><div><h3>Service</h3><p>The veteran’s branch, rank, and length of service could determine whether a widow qualified and how much she received.</p></div></article>
+            <article><span>02</span><div><h3>Marriage</h3><p>Later laws admitted widows whose marriages had been excluded by earlier cutoff dates.</p></div></article>
+            <article><span>03</span><div><h3>Proof</h3><p>A widow still had to document the marriage, the veteran’s service and death, and sometimes her continued widowhood.</p></div></article>
           </div>
 
-          <div class="comparison-card reveal" aria-label="Median administrative gap with and without arrears language">
-            <h3>Typical start-to-certificate gap</h3>
-            <div class="comparison-row">
-              <div class="comparison-label"><span>Files that mention arrears</span><strong>5.25 years</strong></div>
-              <div class="track"><span class="fill arrears-fill" style="--width: 87.5%"></span></div>
-            </div>
-            <div class="comparison-row">
-              <div class="comparison-label"><span>Files that do not mention arrears</span><strong>2.84 years</strong></div>
-              <div class="track"><span class="fill no-arrears-fill" style="--width: 47.3%"></span></div>
-            </div>
-            <p class="small-note">This is a comparison, not proof that arrears caused the longer gap.</p>
+          <aside class="law-timeline reveal" aria-label="Selected changes in Revolutionary War widow pension eligibility">
+            <h3>Selected rule changes</h3>
+            <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg127.pdf" target="_blank" rel="noreferrer"><strong>1836</strong><span>Marriage before the veteran’s last service</span></a>
+            <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg303.pdf" target="_blank" rel="noreferrer"><strong>1838</strong><span>Marriage before Jan. 1, 1794</span></a>
+            <div><strong>1848</strong><span>Life benefit during widowhood; cutoff later moved to 1800</span></div>
+            <a href="https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg154.pdf" target="_blank" rel="noreferrer"><strong>1853</strong><span>Post-1800 marriages covered for Revolutionary Army widows</span></a>
+            <a href="https://www.govinfo.gov/content/pkg/STATUTE-20/pdf/STATUTE-20-Pg29.pdf" target="_blank" rel="noreferrer"><strong>1878</strong><span>Fourteen days of service or one engagement</span></a>
+            <p>Private acts and unpaid balances followed separate rules. Select a period in the chart above for the start dates most common in that group.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section arrears-section" id="meaning">
+        <div class="section-heading reveal">
+          <p class="eyebrow dark">What the gaps may mean</p>
+          <h2>Gaps were longer when files mentioned arrears</h2>
+          <p>Arrears are pension payments still owed for an earlier period.</p>
+        </div>
+
+        <div class="bar-chart comparison-chart reveal" role="group" aria-label="Median years from pension start to certificate by mention of arrears">
+          <p class="chart-axis-title">Median gap in years</p>
+          <div class="chart-axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
+          <div class="comparison-row">
+            <span class="bar-label">Mentioned arrears</span>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: 5.25"></span></span>
+            <span class="bar-value">5.25</span>
+          </div>
+          <div class="comparison-row">
+            <span class="bar-label">No mention of arrears</span>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: 2.84"></span></span>
+            <span class="bar-value">2.84</span>
           </div>
         </div>
       </section>
 
       <section class="section options-section" id="options">
         <div class="section-heading reveal">
-          <p class="eyebrow dark">While she waited</p>
-          <h2>How could a widow get by?</h2>
+          <p class="eyebrow dark">What the pension files do not tell us</p>
+          <h2>How widows managed while waiting is mostly unknown</h2>
+          <p>The files record claims, not household budgets. Other historical sources show possible forms of support, but they do not prove what any widow in this dataset used.</p>
         </div>
 
-        <div class="route-list">
+        <div class="route-list route-list-compact">
           <article class="route-card reveal">
-            <span class="route-index">01</span>
             <div>
-              <h3>Buy on credit</h3>
-              <p>Some shopkeepers let customers buy essentials on credit.</p>
+              <h3>Work and credit</h3>
+              <p>Women earned cash or goods through sewing, farming, boarding, and other work. Store credit could postpone payment for necessities.</p>
             </div>
-            <span class="route-evidence">Common practice · not a legal guarantee</span>
+            <span class="route-evidence"><a href="https://blogs.loc.gov/loc/2015/03/make-speedy-payment-women-business-and-george-washington/" target="_blank" rel="noreferrer">Women’s work</a> · <a href="https://www.nps.gov/articles/000/hyman-credit-at-grocery-stores.htm" target="_blank" rel="noreferrer">store credit</a></span>
           </article>
           <article class="route-card reveal">
-            <span class="route-index">02</span>
             <div>
-              <h3>Earn cash or goods</h3>
-              <p>Women could earn money or goods through work such as sewing, farming, or taking in boarders.</p>
+              <h3>Household and property</h3>
+              <p>Relatives might share housing or expenses. A widow’s estate or dower rights varied by state and by the debts against the estate.</p>
             </div>
-            <span class="route-evidence">Wages · sales · room and board</span>
+            <span class="route-evidence"><a href="https://www.nps.gov/articles/000/mariner-widows.htm" target="_blank" rel="noreferrer">Widowhood and property</a> · <a href="https://www.loc.gov/law/help/inheritance-laws/unitedstates.php" target="_blank" rel="noreferrer">inheritance law</a></span>
           </article>
           <article class="route-card reveal">
-            <span class="route-index">03</span>
             <div>
-              <h3>Share a household</h3>
-              <p>Relatives or neighbors could offer housing or help with expenses.</p>
+              <h3>Relief</h3>
+              <p>Churches, charities, and local officials sometimes supplied food, fuel, or shelter when a household could not meet its needs.</p>
             </div>
-            <span class="route-evidence">Family · neighbors · employers</span>
-          </article>
-          <article class="route-card reveal">
-            <span class="route-index">04</span>
-            <div>
-              <h3>Use property or an estate share</h3>
-              <p>A share of her husband’s estate could provide housing or income, depending on state law and estate debts.</p>
-            </div>
-            <span class="route-evidence">State law · dower · inheritance</span>
-          </article>
-          <article class="route-card reveal">
-            <span class="route-index">05</span>
-            <div>
-              <h3>Seek charity or poor relief</h3>
-              <p>Churches, charities, or local officials sometimes provided food, fuel, or shelter.</p>
-            </div>
-            <span class="route-evidence">Private aid · town or county relief</span>
-          </article>
-          <article class="route-card reveal">
-            <span class="route-index">06</span>
-            <div>
-              <h3>Limits on borrowing against a pension</h3>
-              <p>Federal law barred widows from selling or pledging a pension claim for cash.</p>
-            </div>
-            <span class="route-evidence">Federal protection · not an advance</span>
+            <span class="route-evidence"><a href="https://www.nps.gov/articles/000/residents-of-the-poor-house.htm" target="_blank" rel="noreferrer">Poor relief</a></span>
           </article>
         </div>
 
-        <div class="source-strip reveal">
-          <strong>Rights depended on status and place</strong>
-          <span>A widow generally had more legal independence than a married woman. Remarriage could change both property rights and pension eligibility.</span>
-          <div>
-            <a href="https://www.nps.gov/articles/000/hyman-credit-at-grocery-stores.htm" target="_blank" rel="noreferrer">Store credit</a>
-            <a href="https://blogs.loc.gov/loc/2015/03/make-speedy-payment-women-business-and-george-washington/" target="_blank" rel="noreferrer">Women’s work</a>
-            <a href="https://www.nps.gov/articles/000/mariner-widows.htm" target="_blank" rel="noreferrer">Widowhood and property</a>
-            <a href="https://www.loc.gov/law/help/inheritance-laws/unitedstates.php" target="_blank" rel="noreferrer">Inheritance law</a>
-            <a href="https://www.nps.gov/articles/000/residents-of-the-poor-house.htm" target="_blank" rel="noreferrer">Poor relief</a>
-            <a href="https://www.law.cornell.edu/supremecourt/text/98/343" target="_blank" rel="noreferrer">Pension protection</a>
-          </div>
-        </div>
+        <p class="context-boundary reveal"><strong>Evidence boundary:</strong> These are historically documented possibilities, not findings about the women plotted above. Federal law also barred the sale or pledge of a pension claim; it was not an ordinary source of credit. <a href="https://www.law.cornell.edu/supremecourt/text/98/343" target="_blank" rel="noreferrer">Read the legal source.</a></p>
       </section>
 
       <section class="section stories-section" id="stories">
-        <div class="story-intro reveal">
-          <div>
-            <p class="eyebrow">People in the records</p>
-            <h2>What the records show for individual widows</h2>
-          </div>
-          <div>
-            <p>
-              The timelines compare the dates we found. Then three profiles show what the files and local sources tell us about the women behind those dates.
-            </p>
-          </div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">People in the records</p>
+          <h2>What the records show for individual widows</h2>
+          <p>The timelines compare the dates. The profiles below bring in details from the pension files and local sources.</p>
         </div>
 
         <figure class="certificate-timeline reveal" id="certificate-timeline" aria-labelledby="certificate-timeline-title">
@@ -396,7 +286,7 @@
               </dl>
               <p>An 1840 Senate report says her claim was suspended for more proof. The filing date is unknown, so the length of time after application remains uncertain. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00359_00_00-060-0337-0000/pdf/SERIALSET-00359_00_00-060-0337-0000.pdf">Senate report</a> · <a href="https://catalog.archives.gov/id/53808041?objectPage=2">Pension file</a></p>
             </li>
-            <li class="certificate-case" data-claim="W-600">
+            <li class="certificate-case" id="lydia-steele-timeline" data-claim="W-600">
               <div class="certificate-case-heading"><h4>Lydia Steele</h4><strong>38.53 years</strong></div>
               <div class="certificate-track" aria-hidden="true"><span class="before-filing" style="--share:95.80%"></span><span class="after-filing" style="--share:0.53%"></span></div>
               <dl class="certificate-dates">
@@ -404,7 +294,7 @@
                 <div><dt>Application date</dt><dd><time class="application-date" datetime="1853-06-28">June 28, 1853</time></dd></div>
                 <div><dt>Certificate issued</dt><dd><time datetime="1853-09-13">Sept. 13, 1853</time></dd></div>
               </dl>
-              <p>She applied under an 1853 law, and her certificate dated benefits back to 1815. About <strong>11 weeks</strong> passed from application to issue. <a href="https://catalog.archives.gov/id/144256275?objectPage=46">Application letter</a> · <a href="https://catalog.archives.gov/id/144256275?objectPage=5">Pension summary</a></p>
+              <p>She applied under an 1853 law. <a href="https://catalog.archives.gov/id/144256275?objectPage=46">Application letter</a> · <a href="https://catalog.archives.gov/id/144256275?objectPage=5">Pension summary</a></p>
             </li>
           </ol>
         </figure>
@@ -414,15 +304,6 @@
             <div class="story-topline"><span>Watson, New York</span><span>W-20243</span></div>
             <h3>Sarah Puffer</h3>
             <p class="story-subhead">Widow of Isaac Puffer · typical case</p>
-            <div class="story-gap"><strong>3.63</strong><span>years between the pension start and certificate</span></div>
-            <p>
-              About eight months passed between Sarah’s application and the issue of her certificate.
-            </p>
-            <dl>
-              <div><dt>Pension start</dt><dd>Mar. 4, 1836</dd></div>
-              <div><dt>Application</dt><dd>Feb. 25, 1839</dd></div>
-              <div><dt>Certificate</dt><dd>Oct. 21, 1839</dd></div>
-            </dl>
             <details class="location-crossref">
               <summary>Local support and sources</summary>
               <div>
@@ -442,15 +323,7 @@
             <div class="story-topline"><span>Jericho, Vermont</span><span>W-23428</span></div>
             <h3>Pamela Allen</h3>
             <p class="story-subhead">Widow of Samuel Allen</p>
-            <div class="story-gap"><strong>18.39</strong><span>years between the pension start and certificate</span></div>
-            <p>
-              Pamela petitioned Congress after her claim was suspended for more proof.
-            </p>
-            <dl>
-              <div><dt>Commencement</dt><dd>Mar. 4, 1831</dd></div>
-              <div><dt>Certificate</dt><dd>July 24, 1849</dd></div>
-              <div><dt>Annual rate</dt><dd>$33.33</dd></div>
-            </dl>
+            <p>Pamela petitioned Congress over her claim. Her certificate lists an annual rate of $33.33.</p>
             <details class="location-crossref">
               <summary>Local support and sources</summary>
               <div>
@@ -470,15 +343,6 @@
             <div class="story-topline"><span>Dedham, Massachusetts</span><span>W-600</span></div>
             <h3>Lydia Steele</h3>
             <p class="story-subhead">Widow of Robert Steele · top-1% outlier</p>
-            <div class="story-gap"><strong>38.53</strong><span>years between the pension start and certificate</span></div>
-            <p>
-              The certificate dated benefits back to 1815. It was issued about eleven weeks after Lydia applied in 1853.
-            </p>
-            <dl>
-              <div><dt>Pension start</dt><dd>Mar. 4, 1815</dd></div>
-              <div><dt>Application</dt><dd>June 28, 1853</dd></div>
-              <div><dt>Certificate</dt><dd>Sept. 13, 1853</dd></div>
-            </dl>
             <details class="location-crossref">
               <summary>Local support and sources</summary>
               <div>
@@ -495,57 +359,9 @@
         </div>
       </section>
 
-      <section class="section anomalies-section" id="anomalies">
-        <div class="section-heading reveal">
-          <p class="eyebrow dark">Statistical anomalies</p>
-          <h2>What counts as an unusual gap?</h2>
-          <p>
-            The middle half of gaps ran from 1.45 to 6.58 years. At the long end, 403 files exceeded 14.29 years, including 50 in the top 1%.
-          </p>
-        </div>
-
-
-        <div class="anomaly-chart reveal" id="comparison-chart" role="img" aria-label="Number line from zero to forty-five years showing the middle half of cases from 1.45 to 6.58 years, the median at 3.63 years, the outlier cutoff at 14.29 years, the top one percent cutoff at 35.18 years, Sarah Puffer at 3.63 years, Pamela Allen at 18.39 years, and Lydia Steele at 38.53 years.">
-          <div class="chart-title-row">
-            <h3>Where the comparison cases fall</h3>
-            <span>Measured start-to-certificate gap</span>
-          </div>
-          <div class="plot-legend" aria-hidden="true">
-            <span class="usual-key">Below outlier cutoff</span>
-            <span class="outlier-key">High outlier</span>
-            <span class="top-key">Top 1%</span>
-          </div>
-          <div class="case-plot">
-            <div class="cutoff-row" aria-hidden="true">
-              <span class="cutoff outlier" style="--left:31.75%">14.29-year cutoff</span>
-              <span class="cutoff top" style="--left:78.19%">Top 1% · 35.18</span>
-            </div>
-            <div class="plot-row">
-              <div class="plot-case"><strong>Sarah Puffer</strong><span>Typical case · median</span></div>
-              <div class="plot-track"><i class="plot-marker" style="--left:8.07%"><b>3.63</b></i></div>
-            </div>
-            <div class="plot-row">
-              <div class="plot-case"><strong>Pamela Allen</strong><span>Long documented claim</span></div>
-              <div class="plot-track"><i class="plot-marker" style="--left:40.87%"><b>18.39</b></i></div>
-            </div>
-            <div class="plot-row">
-              <div class="plot-case"><strong>Lydia Steele</strong><span>Retroactive top-1% case</span></div>
-              <div class="plot-track"><i class="plot-marker" style="--left:85.62%"><b>38.53</b></i></div>
-            </div>
-            <div class="plot-axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>45 years</span></div>
-          </div>
-          <p class="small-note">The scale ends at 45 years. The longest measured gap was 68.45 years and still needs source review.</p>
-        </div>
-
-        <div class="anomaly-meaning reveal">
-          <strong>A long wait could reflect years of legal exclusion, delays after applying, or both.</strong>
-          <p>New laws sometimes made widows eligible decades after their husbands’ service and dated benefits back to earlier years.</p>
-        </div>
-      </section>
-
       <section class="section evidence-section" id="evidence">
         <div class="section-heading reveal">
-          <p class="eyebrow dark">Limits of the evidence</p>
+          <p class="eyebrow dark">Payment evidence</p>
           <h2>What do we know about when money arrived?</h2>
           <p>
             Of 974,862 pages searched by machine, one may link a widow’s pension start to a dated first payment. That page still needs review. Other records sometimes tell us which payments a widow had and hadn’t received.
@@ -556,6 +372,7 @@
           <h3>Lydia Meacham received regular payments while seeking back pay</h3>
           <p>In 1857, Meacham said she had received regular pension payments for the period beginning in February 1853. She was still claiming the money she said was due for March 1848 through February 1853. Her statement distinguishes the pension she was receiving from the earlier benefits she was still seeking.</p>
           <a href="https://catalog.archives.gov/id/144202598?objectPage=62" target="_blank" rel="noreferrer">Read Lydia Meacham’s declaration</a>
+          · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00325_00_00-040-0118-0000/pdf/SERIALSET-00325_00_00-040-0118-0000.pdf">War Department payment rules</a>
         </article>
 
         <details class="narrative-details evidence-details reveal" id="payment-evidence-chart">
@@ -592,28 +409,49 @@
         </details>
       </section>
 
-      <section class="section methodology-section" id="method">
-        <div class="method-grid reveal">
-          <div>
-            <p class="eyebrow">How the numbers were calculated</p>
-            <h2>We compared two dates</h2>
-          </div>
-          <div class="method-copy">
-            <p>
-              We counted the time between the recorded start of benefits and the issue of the certificate. Of 5,856 files examined, 4,921 had both dates. Among those, 2,034 (41.3%) had a gap of at least five years. We checked application dates for selected cases.
-            </p>
-            <a class="text-link" href="./assets/pension-delay-findings.xlsx" download>Download the full findings table</a>
-          </div>
+      <section class="section method-section" id="method">
+        <div class="section-heading reveal">
+          <p class="eyebrow dark">Methods and limits</p>
+          <h2>How the numbers were calculated</h2>
+          <p>The main analysis subtracts the recorded pension start date from the certificate issue date within each file. It measures a documentary interval, not necessarily the time from application to approval or the time until cash arrived.</p>
+        </div>
+
+        <div class="method-notes reveal">
+          <details open>
+            <summary>What the calculation can and cannot show</summary>
+            <p>Of the 5,856 files examined, 4,921 had both dates and appear in the <a href="#findings">gap chart</a>.</p>
+            <p>The start date may have been set retroactively by law. The certificate date marks the document’s issue, not a confirmed first payment. Application dates were reviewed for selected cases but are not consistently available across the dataset. Periods are based on certificate dates, while the governing law and benefit start date remain separate fields.</p>
+          </details>
+          <details id="cleaned-data">
+            <summary>Coverage of the broader 40,058-page dataset</summary>
+            <p>The broader extraction supports other questions about pension amount, rank, and service, but those fields are much less complete and are not the basis of the 4,921-file gap calculation.</p>
+            <div class="readiness-chart" role="img" aria-label="Data completeness chart: military rank 71.3 percent, certificate date 69.2 percent, numeric annual amount 39.9 percent, service length 37.3 percent, and all four fields 5.5 percent.">
+              <div class="readiness-row"><span>Military rank</span><i><b style="--width:71.3%"></b></i><strong>71.3%</strong></div>
+              <div class="readiness-row"><span>Certificate date</span><i><b style="--width:69.2%"></b></i><strong>69.2%</strong></div>
+              <div class="readiness-row"><span>Annual amount</span><i><b style="--width:39.9%"></b></i><strong>39.9%</strong></div>
+              <div class="readiness-row"><span>Service length</span><i><b style="--width:37.3%"></b></i><strong>37.3%</strong></div>
+              <div class="readiness-row final"><span>All four fields</span><i><b style="--width:5.5%"></b></i><strong>5.5%</strong></div>
+            </div>
+          </details>
+          <details>
+            <summary>Reproducibility and researcher review</summary>
+            <p>The downloadable workbook contains the findings tables. Source links remain attached to individual records. Automated extraction and AI-assisted code were checked against record counts, samples, and source pages; they do not replace file-level historical verification.</p>
+          </details>
         </div>
       </section>
+
     </main>
 
     <footer>
       <div>
-        <strong>How Long Did Widows Wait to Receive Their Benefits?</strong>
+        <strong>Could You Wait 38 Years for Your Pension?</strong>
         <span>Research website · Updated November 2026</span>
       </div>
-      <a href="#top">Back to top</a>
+      <ul class="footer-links">
+        <li><a href="./assets/pension-delay-findings.xlsx" download>Download findings (XLSX)</a></li>
+        <li><a href="https://github.com/catietaras/smithsonian_project_ms1/blob/main/AI_USE.md" target="_blank" rel="noreferrer">AI use</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
     </footer>
   </body>
 </html>

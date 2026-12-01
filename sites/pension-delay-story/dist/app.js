@@ -1,26 +1,3 @@
-const fullscreenToggle = document.getElementById("fullscreen-toggle");
-const fullscreenHelp = document.getElementById("fullscreen-help");
-const fullscreenOpen = document.getElementById("fullscreen-open");
-
-fullscreenToggle.hidden = false;
-document.addEventListener("fullscreenchange", () => {
-  fullscreenToggle.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
-  fullscreenHelp.hidden = true;
-});
-
-fullscreenToggle.addEventListener("click", async () => {
-  try {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen();
-    } else {
-      await document.documentElement.requestFullscreen();
-    }
-  } catch {
-    fullscreenOpen.href = window.location.href;
-    fullscreenHelp.hidden = !fullscreenHelp.hidden;
-  }
-});
-
 const periods = [
   {
     id: "before-1836", label: "Before 1836-07-04", files: 125, median: 2.87, long: 29.6, arrears: 43.2,
@@ -72,6 +49,18 @@ const periods = [
   },
 ];
 
+const periodLabels = ["Before 1836", "1836–38", "1838–43", "1843–44", "1844–48", "Early 1848", "1848–53", "1853 onward"];
+const periodDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const periodMonthDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+function readablePeriod(label) {
+  const [start, end] = label.split(" to ");
+  if (label.startsWith("Before ")) return `Before ${periodDate.format(new Date(start.slice(7)))}`;
+  if (!end) return `${periodDate.format(new Date(start.slice(0, 10)))} onward`;
+  const startFormat = start.slice(0, 4) === end.slice(0, 4) ? periodMonthDay : periodDate;
+  return `${startFormat.format(new Date(start))} – ${periodDate.format(new Date(end))}`;
+}
+
 const chart = document.querySelector("#period-chart");
 const detailPeriod = document.querySelector("#detail-period");
 const detailMedian = document.querySelector("#detail-median");
@@ -87,7 +76,7 @@ function selectPeriod(period, button) {
     item.classList.toggle("active", item === button);
     item.setAttribute("aria-pressed", item === button ? "true" : "false");
   });
-  detailPeriod.textContent = period.label;
+  detailPeriod.textContent = readablePeriod(period.label);
   detailMedian.textContent = period.median.toFixed(2);
   detailFiles.textContent = period.files.toLocaleString();
   detailLong.textContent = `${period.long.toFixed(1)}%`;
@@ -98,14 +87,17 @@ function selectPeriod(period, button) {
 }
 
 if (chart) {
-  periods.forEach((period) => {
+  periods.forEach((period, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "period-bar";
     button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-label", `${readablePeriod(period.label)}, median gap ${period.median.toFixed(2)} years`);
+    button.setAttribute("aria-controls", "period-detail");
     button.innerHTML = `
-      <span class="period-name">${period.label}</span>
-      <span class="bar-track"><span class="bar-fill" style="width: ${(period.median / 6) * 100}%">${period.median.toFixed(2)}</span></span>
+      <span class="bar-label">${periodLabels[index]}</span>
+      <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: ${period.median}"></span></span>
+      <span class="bar-value">${period.median.toFixed(2)}</span>
     `;
     button.addEventListener("click", () => selectPeriod(period, button));
     chart.appendChild(button);
@@ -118,7 +110,6 @@ const certificateEpoch = Date.UTC(1800, 0, 1);
 const millisecondsPerDay = 86400000;
 const fullDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 const quartileColors = ["#25669c", "#36744e", "#793f87", "#985530"];
-const periodLabels = ["Before 1836", "1836–38", "1838–43", "1843–44", "1844–48", "Early 1848", "1848–53", "1853 onward"];
 const periodDotLayouts = new WeakMap();
 const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -412,7 +403,7 @@ function setupPensionExplorer(canvas, groups) {
   let searchMatches = [];
   let nearbyPoints = [];
 
-  for (const { period } of groups) periodPicker.add(new Option(period.label, period.id));
+  for (const { period } of groups) periodPicker.add(new Option(readablePeriod(period.label), period.id));
   const [q1, q2, q3] = [overall.stats.q1, overall.stats.median, overall.stats.q3].map((value) => value.toFixed(2));
   const quartileLabels = [
     `Up to ${q1}`,
@@ -431,7 +422,7 @@ function setupPensionExplorer(canvas, groups) {
   }
 
   function redraw() {
-    const { points, stats } = selection;
+    const { points } = selection;
     const byPeriod = placement.value === "periods";
     rangeControls.hidden = byPeriod;
     fullButton.setAttribute("aria-pressed", !zoomed);
@@ -442,15 +433,15 @@ function setupPensionExplorer(canvas, groups) {
       ? drawPensionPeriodDots(canvas, selection, selectedPoint)
       : drawPensionScatter(canvas, selection, zoomed, selectedPoint);
     placementNote.textContent = byPeriod
-      ? "Short gaps have more room. The labeled ticks cover more years toward the top, where the longest gaps are."
+      ? ""
       : "Across is the gap from pension start to certificate. Up is the certificate issue date. Some files share the same spot.";
     const visible = dotPositions.length.toLocaleString("en-US");
     const total = points.length.toLocaleString("en-US");
-    rangeNote.textContent = dotPositions.length === points.length
-      ? `Showing all ${total} files. The longest gap is ${stats.longest.toFixed(2)} years.`
-      : `Zoomed in on ${visible} of ${total} files. Choose Full range to see the rest.`;
+    rangeNote.textContent = !byPeriod && zoomed && dotPositions.length < points.length
+      ? `Zoomed in on ${visible} of ${total} files. Choose Full range to see the rest.`
+      : "";
     canvas.setAttribute("aria-label", byPeriod
-      ? `${visible} pension files grouped by legal period and colored by overall gap quartile. The vertical axis gives shorter gaps more space.`
+      ? `${visible} pension files grouped by legal period and colored by overall gap quartile.`
       : `Scatter plot of ${visible} pension files. The horizontal axis is the years from pension start to certificate. The vertical axis is the certificate issue date. The dashed line marks the median gap.`);
   }
 
