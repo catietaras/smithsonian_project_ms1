@@ -10,6 +10,27 @@ const scrollChapters = [...document.querySelectorAll("[data-scroll-chapter]")].m
 }));
 const scrollTabPlayback = window.matchMedia("(min-height: 610px) and (prefers-reduced-motion: no-preference)");
 
+const widowThreadKey = document.querySelector(".widow-thread-key");
+if (widowThreadKey) {
+  const timeline = widowThreadKey.closest(".story-chronology");
+  const rows = [...widowThreadKey.querySelectorAll("[data-widow-thread]")];
+  const alignWidowThreads = () => {
+    const timelineTop = timeline.getBoundingClientRect().top;
+    const starts = rows.map((row) => {
+      const bounds = row.getBoundingClientRect();
+      return bounds.top - timelineTop + bounds.height / 2;
+    });
+    rows.forEach((row, index) => row.style.setProperty("--widow-thread-start", `${starts[index]}px`));
+    widowThreadKey.setAttribute("data-rails-ready", "");
+  };
+
+  alignWidowThreads();
+  if ("ResizeObserver" in window) {
+    const threadLayout = new ResizeObserver(alignWidowThreads);
+    threadLayout.observe(widowThreadKey.closest(".story-masthead"));
+  }
+}
+
 function updateScrollChapters() {
   const readingLine = window.innerHeight * 0.54;
   for (const { element, steps, panels, revealInOrder, tabs } of scrollChapters) {
