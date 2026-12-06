@@ -2,8 +2,62 @@
 body { background: #fff; }
 #findings { background: #fff; }
 
+.story-chronology {
+  --chronology-axis: max(0.6rem, calc((100vw - 1140px) / 2));
+  --chronology-inset: max(2.5rem, calc((100vw - 1100px) / 2));
+  position: relative;
+}
+.story-chronology::before {
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  inset-inline-start: var(--chronology-axis);
+  border-inline-start: 1px solid #b9b2b1;
+  pointer-events: none;
+  content: "";
+}
+@media (max-width: 900px) {
+  .story-chronology { --chronology-inset: 1.25rem; }
+}
+.chronology-beat {
+  display: grid;
+  grid-template-columns: clamp(4.25rem, 12vw, 8rem) minmax(0, 1fr);
+  gap: clamp(0.6rem, 2.8vw, 1.75rem);
+  align-items: start;
+}
+.chronology-year {
+  position: relative;
+  display: block;
+  color: #365960;
+  font: 550 clamp(1.5rem, 4.2vw, 3.3rem)/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+.chronology-year::before {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 0.5em;
+  inset-inline-start: calc(var(--chronology-axis) - var(--chronology-inset));
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid #365960;
+  border-radius: 50%;
+  background: var(--white);
+  transform: translate(-50%, -50%);
+  content: "";
+}
+.chronology-landmark .chronology-year::before {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-color: var(--red-dark);
+  background: var(--red-dark);
+}
+.chronology-year-range { font-size: clamp(1rem, 2.45vw, 1.85rem); white-space: nowrap; }
+
 /* Keep the narrative palette local so the benefit-gap chart retains its own colors. */
 #main > .section:not(#findings),
+#claim-timelines,
+#method,
 body > footer {
   --ink: #252424;
   --muted-ink: #575354;
@@ -25,36 +79,51 @@ body > footer {
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
 }
 .story-opening {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
-  align-items: start;
-  gap: clamp(1.4rem, 6vw, 5rem);
   width: min(1100px, 100%);
   margin: 0 auto;
 }
 .story-opening h1 {
-  max-width: 17ch;
+  max-width: 23ch;
   margin: 0;
-  font-size: clamp(2.45rem, 6.2vw, 5.25rem);
+  font-size: clamp(2.6rem, 6.2vw, 5.25rem);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 0.99;
-  text-wrap: initial;
+  text-wrap: balance;
 }
-.opening-ink-mark {
-  position: relative;
-  display: inline-block;
+.story-opening-lead { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.story-opening-lead .chronology-beat > div { max-width: 43rem; }
+.story-title-question {
+  max-width: 55ch;
+  margin: clamp(0.8rem, 2vw, 1.4rem) 0 0;
+  color: var(--muted-ink);
+  font: 450 clamp(1rem, 2.1vw, 1.4rem)/1.4 var(--sans);
 }
-.opening-ink-mark::after {
-  position: absolute;
-  inset: auto -0.02em -0.06em 0;
-  height: 0.09em;
-  border-top: 2px solid var(--red-dark);
-  border-radius: 50%;
-  transform: rotate(-2deg);
-  content: "";
+.timeline-contents.eligibility-timeline {
+  width: 100%;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  padding: 0.9rem 0 0;
+  border-block: 1px solid var(--rule);
 }
-#law-in-opening { scroll-margin-top: 2rem; }
+.timeline-contents h2 { margin: 0; font: 600 clamp(1.2rem, 2.6vw, 1.6rem)/1.2 var(--serif); }
+.timeline-contents > p { margin: 0.2rem 0 0.75rem; color: var(--muted-ink); font-size: 0.95rem; }
+.timeline-contents .eligibility-rail {
+  --eligibility-year-columns: minmax(0, 1fr) minmax(5rem, 1.6fr) repeat(11, minmax(0, 1fr));
+}
+@media (max-width: 880px) {
+  .timeline-contents .eligibility-rail { display: block; }
+  .timeline-contents .eligibility-rail ol {
+    grid-template-columns: repeat(auto-fit, minmax(4.9rem, 1fr));
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+  .timeline-contents .eligibility-rail::after,
+  .timeline-contents .eligibility-era-label,
+  .timeline-contents .eligibility-rail :is(ol, a)::before { display: none; }
+  .timeline-contents .eligibility-rail a span { inline-size: 100%; min-block-size: 2.1rem; }
+}
+.chronology-beat[id] { scroll-margin-top: 2rem; }
+html:has(:is(.chronology-beat, .claim-timeline-library figure):target) { scroll-behavior: auto; }
 .opening-beat {
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
@@ -66,15 +135,10 @@ body > footer {
   font-size: clamp(1rem, 1.8vw, 1.2rem);
 }
 .story-opening-lead .story-lead {
-  margin-bottom: 0.7rem;
+  margin: 0 0 0.7rem;
   color: var(--ink);
   font-size: clamp(1.4rem, 2.6vw, 2rem);
   line-height: 1.15;
-}
-.opening-beat time {
-  color: var(--red-dark);
-  font-family: var(--pen);
-  font-weight: 400;
 }
 
 .narrative-heading.section-heading {
@@ -94,27 +158,30 @@ body > footer {
 #periods, #eligibility, #application-comparison, .claim-experience, #stories {
   padding-block: clamp(1.5rem, 4vw, 3rem);
 }
-#periods .eligibility-timeline,
+.early-cohort {
+  max-width: 1100px;
+  margin: 0 auto clamp(1.4rem, 4vw, 2.5rem);
+}
+.early-cohort-content { max-width: 43rem; }
+.early-cohort h3 {
+  margin: 0;
+  font: 600 clamp(1.35rem, 3vw, 1.8rem)/1.15 var(--serif);
+}
+.early-cohort p { margin: 0.6rem 0; }
+.early-cohort summary {
+  width: fit-content;
+  color: var(--red-dark);
+  font-weight: 650;
+  cursor: pointer;
+}
+.early-cohort a { color: var(--red-dark); text-underline-offset: 0.15em; }
+.early-cohort-records { margin: 0.7rem 0; }
+.early-cohort-records > div { padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.early-cohort-records dt { font-weight: 700; }
+.early-cohort-records dd { margin: 0.2rem 0 0; }
 #eligibility .claim-date-diagram,
 #application-comparison .application-comparison {
   width: min(1100px, 100%);
-}
-#periods .eligibility-timeline {
-  border-bottom-width: 1px;
-}
-#periods .eligibility-turning-point {
-  background: var(--paper);
-}
-#periods .eligibility-panel-year {
-  font-size: clamp(1.7rem, 4vw, 2.65rem);
-}
-#periods .eligibility-turning-point .eligibility-panel-year {
-  font-family: var(--pen);
-  font-weight: 400;
-}
-#periods .eligibility-date-gap {
-  margin-top: 0.7rem;
-  font-size: 1rem;
 }
 #eligibility .claim-date-diagram {
   border: 1px solid var(--rule);
@@ -173,16 +240,19 @@ body > footer {
   gap: clamp(1rem, 4vw, 3rem);
 }
 .law-scroll.scroll-ready { display: block; }
-.law-scroll .scroll-steps {
-  max-width: 43rem;
-  margin: 0 auto;
-}
+.law-scroll .chronology-beat > div { max-width: 43rem; }
+.law-scroll .chronology-beat[id] { scroll-margin-top: 2rem; }
+.law-scroll .law-rule { margin-bottom: 0.65rem; }
+.law-scroll .eligibility-date-pair { margin: 0.7rem 0 0.85rem; max-width: 25rem; }
 .law-scroll .law-scroll-turn h3 { color: var(--red-dark); }
-.law-scroll[data-scroll-active="law-1780"] [data-scroll-step="law-1780"],
 .law-scroll[data-scroll-active="law-1836"] [data-scroll-step="law-1836"],
+.law-scroll[data-scroll-active="law-1837"] [data-scroll-step="law-1837"],
 .law-scroll[data-scroll-active="law-1838"] [data-scroll-step="law-1838"],
+.law-scroll[data-scroll-active="law-1842"] [data-scroll-step="law-1842"],
 .law-scroll[data-scroll-active="law-1848"] [data-scroll-step="law-1848"],
-.law-scroll[data-scroll-active="law-1853"] [data-scroll-step="law-1853"] {
+.law-scroll[data-scroll-active="law-1853"] [data-scroll-step="law-1853"],
+.law-scroll[data-scroll-active="law-1855"] [data-scroll-step="law-1855"],
+.law-scroll[data-scroll-active="law-1878"] [data-scroll-step="law-1878"] {
   border-color: var(--red-dark);
   color: var(--ink);
 }
@@ -200,14 +270,14 @@ body > footer {
   font: 600 clamp(1.3rem, 2.8vw, 2rem)/1.12 var(--serif);
 }
 .scroll-step p { margin: 0; }
+.filing-chapter .scroll-step p + p { margin-top: 0.65rem; }
 .scroll-step a { color: var(--red-dark); }
 .scroll-ready .scroll-step { color: var(--muted-ink); }
 .claim-date-chapter[data-scroll-active="start"] :is([data-claim-date="start"], [data-scroll-step="start"]),
 .claim-date-chapter[data-scroll-active="filing"] :is([data-claim-date="filing"], [data-scroll-step="filing"]),
 .claim-date-chapter[data-scroll-active="award"] :is([data-claim-date="award"], [data-scroll-step="award"]),
 .filing-chapter[data-scroll-active="earlier"] [data-scroll-step="earlier"],
-.filing-chapter[data-scroll-active="proof"] [data-scroll-step="proof"],
-.filing-chapter[data-scroll-active="hannah"] [data-scroll-step="hannah"] {
+.filing-chapter[data-scroll-active="proof"] [data-scroll-step="proof"] {
   border-color: var(--red-dark);
   color: var(--red-dark);
 }
@@ -266,49 +336,6 @@ body > footer {
 }
 .filing-evidence summary { color: var(--red-dark); font-weight: 700; cursor: pointer; }
 
-.hannah-declaration {
-  display: grid;
-  grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(0.8rem, 2vw, 1.2rem);
-  margin: 0.9rem 0;
-  padding: 0.7rem 0;
-  border-block: 1px solid var(--rule);
-  color: var(--ink);
-}
-.hannah-declaration img {
-  display: block;
-  width: 100%;
-  max-width: 12rem;
-  height: auto;
-}
-.hannah-declaration figcaption { font-size: 0.98rem; line-height: 1.4; }
-.hannah-declaration time { color: var(--red-dark); font-weight: 600; }
-.hannah-script {
-  display: grid;
-  justify-items: start;
-  gap: 0.25rem;
-  margin-bottom: 0.5rem;
-}
-.hannah-script > span {
-  display: block;
-  max-width: 100%;
-  background: url("./assets/hannah-williams-declaration.jpg") no-repeat;
-}
-.hannah-script .hannah-script-heading {
-  width: 6rem;
-  aspect-ratio: 114 / 31;
-  background-size: 604% auto;
-  background-position: 41.8% 5.88%;
-}
-.hannah-script .hannah-script-name {
-  width: 9rem;
-  aspect-ratio: 204 / 30;
-  background-size: 337.25% auto;
-  background-position: 55.8% 27.22%;
-}
-.hannah-declaration figcaption p { margin: 0.3rem 0 0.5rem; }
-
 .pension-documents {
   margin-block: 1.1rem 0.8rem;
   padding: 0.85rem 1rem;
@@ -338,15 +365,60 @@ body > footer {
 .pension-documents .pension-document-pair figcaption { margin: 0.4rem 0 0; line-height: 1.35; }
 .pension-documents .pension-document-pair p { margin: 0.15rem 0 0; font-size: 0.9rem; color: var(--muted-ink); }
 
-.epilogue-beat + .epilogue-beat {
-  margin-top: 1.8rem;
+.chronology-landmark {
+  padding-block: clamp(0.9rem, 3vw, 1.55rem);
+  border-top: 1px solid var(--line);
 }
-.epilogue-beat > h3 {
+.chronology-landmark > div { max-width: 43rem; }
+.chronology-landmark h3 { margin: 0; font: 600 clamp(1.3rem, 2.8vw, 2rem)/1.12 var(--serif); }
+.chronology-landmark p { margin: 0.45rem 0 0.65rem; }
+.chronology-landmark a { color: var(--red-dark); text-underline-offset: 0.15em; }
+.chronology-law-header {
+  padding-block: clamp(1.1rem, 3vw, 1.85rem);
+  border-top: 2px solid var(--rule);
+}
+.chronology-law-header .chronology-year { color: var(--red-dark); }
+.chronology-law-header .chronology-year::before {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+.chronology-law-header > div > :is(h2, h3) {
+  color: var(--red-dark);
+  font: 600 clamp(1.5rem, 3vw, 2.2rem)/1.12 var(--serif);
+}
+.chronology-law-header p + p { margin-top: 0.65rem; }
+.chronology-story-date {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.chronology-story-date .chronology-year {
+  font-size: clamp(1rem, 2.5vw, 1.65rem);
+  line-height: 1.35;
+}
+.chronology-story-date > div { max-width: 43rem; }
+.chronology-story-date > div > :is(h3, h4) {
   margin: 0;
-  font: 600 clamp(1.4rem, 3vw, 2rem)/1.1 var(--serif);
+  font: 600 clamp(1.15rem, 2.25vw, 1.6rem)/1.2 var(--serif);
 }
-.epilogue-beat .wc-epilogue-figure { margin-top: 0; }
+.story-date-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--muted-ink);
+  font: 650 0.8rem/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.chronology-story-date p { margin: 0.35rem 0 0; }
+.chronology-story-date a { color: var(--red-dark); }
+.chronology-story-date .claim-timeline-link { display: inline-block; margin-top: 0.5rem; }
+.claim-timeline-link { font-size: 0.9rem; }
+.chronology-ending {
+  padding: clamp(1rem, 3vw, 1.8rem) 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 2rem;
+}
+.chronology-ending h3 { margin: 0 0 0.5rem; font: 600 clamp(1.35rem, 3vw, 2rem)/1.15 var(--serif); }
 
+.claim-experience { padding-bottom: 0; }
 .claim-experience .widow-claim { margin-bottom: 0; }
 .claim-experience .widow-claim:focus-within {
   opacity: 1;
@@ -359,28 +431,28 @@ body > footer {
 .claim-experience .widow-claim #widow-game-options button {
   min-height: 2.75rem;
 }
-.wc-narrative #widow-comparison {
-  border-inline: 0;
-  background: transparent;
+.chronology-close {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-inline: var(--chronology-inset);
 }
-.wc-narrative .widow-comparison { padding-block: clamp(0.75rem, 2.5vw, 1.5rem); }
-.wc-narrative #widow-comparison > h2 {
-  max-width: 20ch;
-  font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+.claim-timeline-library.widow-comparison {
+  width: min(1100px, 100%);
+  margin: 0 auto clamp(1.4rem, 4vw, 2.8rem);
+  padding: 0;
+  border: 0;
+  scroll-margin-top: 2rem;
 }
-.wc-narrative .wc-event-label { background: var(--white); }
-.wc-narrative .wc-person {
-  padding-block: clamp(1rem, 2vw, 1.45rem);
+.claim-timeline-reference { padding-block: clamp(1.25rem, 3vw, 2.25rem); }
+.claim-timeline-library > details { border-top: 1px solid var(--line); }
+.claim-timeline-library > details > summary {
+  padding-block: 0.55rem;
+  color: var(--red-dark);
+  font-weight: 650;
+  cursor: pointer;
 }
-.wc-narrative .wc-certificate-grid { max-width: 34rem; }
-.wc-to-esther {
-  max-width: 43rem;
-  margin: clamp(1.25rem, 3.5vw, 2.5rem) 0 0;
-  padding-top: 0.85rem;
-  border-top: 3px double var(--rule);
-  color: var(--muted-ink);
-}
-.wc-to-esther a { color: var(--red-dark); }
+.claim-timeline-library figure[id] { scroll-margin-top: 2rem; }
+.chronology-landmark .wc-certificate-grid { max-width: 34rem; }
+.chronology-landmark .wc-certificate-grid figure { min-width: 0; }
 #stories {
   border-top: 1px solid var(--line);
 }
@@ -413,13 +485,12 @@ body > footer {
 }
 
 @media (max-width: 680px) {
-  .story-opening { grid-template-columns: minmax(0, 1fr); }
   .scroll-chapter.scroll-ready { display: block; }
   .scroll-chapter .scroll-graphic { margin-bottom: 0.75rem; }
   .story-opening h1 { max-width: 19ch; }
 }
 @media (min-height: 610px) and (prefers-reduced-motion: no-preference) {
-  .story-masthead.scroll-ready .opening-beat:not(:last-child) { min-height: 36vh; }
+  .story-masthead.scroll-ready .opening-beat:not(:last-child) { min-height: 25vh; }
   .scroll-ready .scroll-graphic {
     position: sticky;
     top: clamp(1rem, 14vh, 7rem);
@@ -437,52 +508,25 @@ body > footer {
     border-top: 1px solid var(--line);
     background: transparent;
   }
-  .law-scroll.scroll-ready .scroll-graphic {
-    top: 0.5rem;
-    overflow-anchor: none;
-  }
-  .law-scroll.scroll-ready .eligibility-panels { min-height: 10.5rem; }
-  .law-scroll.scroll-ready .scroll-steps { padding-block: 5vh 1vh; }
+  .law-scroll.scroll-ready .scroll-steps { padding-block: 1vh; }
   .law-scroll.scroll-ready .scroll-step { min-height: 19vh; }
   .law-scroll.scroll-ready .law-scroll-turn { min-height: 27vh; }
-}
-@media (min-width: 681px) and (min-height: 610px) and (prefers-reduced-motion: no-preference) {
-  .story-masthead.scroll-ready .story-opening-heading {
-    position: sticky;
-    top: clamp(1.5rem, 9vh, 5rem);
-  }
 }
 @media (max-width: 680px) and (min-height: 610px) and (prefers-reduced-motion: no-preference) {
   .scroll-ready .scroll-graphic { top: 0.45rem; }
   .scroll-ready .scroll-steps { padding-block: 10vh 5vh; }
   .scroll-ready .scroll-step { min-height: 24vh; }
-  .law-scroll.scroll-ready .eligibility-panels { min-height: 13rem; }
 }
 @media (max-height: 609px), (prefers-reduced-motion: reduce) {
   .filing-chapter.scroll-ready { display: block; }
   .filing-chapter .filing-graphic { display: none; }
 }
 @media (min-height: 610px) and (prefers-reduced-motion: no-preference) {
-  .wc-epilogue.scroll-ready .epilogue-beat + .epilogue-beat {
-    margin-top: clamp(1.25rem, 5vh, 3rem);
-  }
-  .wc-epilogue.scroll-ready [data-scroll-step="dispute"] { min-height: 28vh; }
-  .wc-epilogue.scroll-ready [data-scroll-step="pensions"] { min-height: 25vh; }
-  .scroll-ready[data-scroll-reveal] [data-scroll-step],
-  #widow-comparison.scroll-ready :is(.wc-certificates, .wc-ending, .wc-to-esther) {
+  .scroll-ready[data-scroll-reveal] [data-scroll-step] {
     transition: opacity 0.45s ease, transform 0.45s ease;
   }
-  .scroll-ready[data-scroll-reveal] [data-scroll-step]:not([data-scroll-revealed]):not(:focus-within),
-  #widow-comparison.scroll-ready [data-scroll-step="goode"]:not([data-scroll-revealed])
-    ~ :is(.wc-certificates, .wc-ending, .wc-to-esther):not(:focus-within) {
+  .scroll-ready[data-scroll-reveal] [data-scroll-step]:not([data-scroll-revealed]):not(:focus-within) {
     opacity: 0;
     transform: translateY(0.8rem);
-  }
-  #widow-comparison.scroll-ready .wc-person + .wc-person {
-    margin-top: clamp(0.75rem, 3.5vh, 2rem);
-  }
-  #widow-comparison.scroll-ready .wc-person h3 { scroll-margin-top: 2rem; }
-  .wc-epilogue.scroll-ready :is(#damon-pension-dispute, #esther-damon-span) {
-    scroll-margin-top: 2rem;
   }
 }
