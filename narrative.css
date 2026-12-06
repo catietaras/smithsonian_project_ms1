@@ -81,11 +81,13 @@ body { background: #fff; }
 }
 .wartime-events {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.35rem;
   margin: 0.7rem 0 0;
   padding: 0;
   list-style: none;
   color: var(--muted-ink);
+  font-size: clamp(0.875rem, 1.25vw, 0.975rem);
+  line-height: 1.5;
 }
 .widow-thread-start { position: relative; }
 .widow-thread-start::before {
@@ -223,6 +225,16 @@ body > footer {
   text-underline-offset: 0.17em;
 }
 .story-measure-guide .claim-date-measure:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.story-chronology > .claim-date-bridge {
+  position: relative;
+  z-index: 3;
+  padding-block: clamp(0.85rem, 2.5vw, 1.65rem) 0;
+  border-top: 1px solid var(--line);
+}
+.claim-date-bridge .story-measure-guide {
+  margin-block-start: 0;
+  margin-inline-start: max(0px, calc((100% - 1100px) / 2));
+}
 .chronology-beat[id],
 #periods { scroll-margin-top: var(--timeline-anchor-offset); }
 html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #application-comparison):target) {
@@ -482,6 +494,36 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
 .chronology-story-date p { margin: 0.35rem 0 0; }
 .chronology-story-date a { color: var(--red-dark); }
 .chronology-story-date .claim-timeline-link { display: inline-block; margin-top: 0.5rem; }
+.wartime-events a,
+.chronology-context > div a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+.chronology-context {
+  padding-block: 0.55rem;
+  color: var(--muted-ink);
+}
+.chronology-context .chronology-year {
+  color: inherit;
+  font-size: clamp(0.875rem, 1.6vw, 1.1rem);
+}
+.chronology-context > div > :is(h3, h4) {
+  font: 600 clamp(0.95rem, 1.6vw, 1.15rem)/1.3 var(--serif);
+}
+.chronology-context > div > p {
+  font-size: clamp(0.875rem, 1.25vw, 0.975rem);
+  line-height: 1.5;
+}
+.chronology-wait {
+  padding-block: clamp(1rem, 2vw, 1.5rem);
+  border-top: 2px solid var(--rule);
+}
+.chronology-wait > div > h4 {
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+.chronology-wait > div > p strong {
+  color: var(--red-dark);
+}
 .timeline-source-pages {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -519,13 +561,6 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
 .claim-experience .widow-claim:focus-within {
   opacity: 1;
   transform: none;
-}
-.claim-experience .widow-claim #widow-game-scene-date {
-  color: var(--red-dark);
-  font: 400 1.3rem/1.15 var(--pen);
-}
-.claim-experience .widow-claim #widow-game-options button {
-  min-height: 2.75rem;
 }
 .chronology-close {
   padding-block: clamp(1.5rem, 4vw, 3rem);
