@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./styles.css?v=96" />
     <link rel="stylesheet" href="./widow-comparison.css?v=24" />
     <link rel="stylesheet" href="./widow-claim.css?v=9" />
-    <link rel="stylesheet" href="./narrative.css?v=17" />
+    <link rel="stylesheet" href="./narrative.css?v=21" />
     <script src="./gap-screened.js?v=3" defer></script>
     <script src="./app.js?v=59" defer></script>
     <script src="./narrative-scroll.js?v=5" defer></script>
@@ -23,14 +23,7 @@
       <header class="section story-masthead" id="top" data-scroll-chapter data-scroll-reveal>
         <div class="story-opening">
           <div class="story-opening-heading">
-            <h1>When Revolutionary War Widows Could Legally Claim Pensions</h1>
-            <nav class="story-opening-nav" aria-label="In this story">
-              <a href="#periods">Pension laws</a>
-              <a href="#findings">The waits</a>
-              <a href="#stories">Widow files</a>
-              <a href="#claim-experience">Try a claim</a>
-              <a href="#widow-comparison">Case studies</a>
-            </nav>
+            <h1>When Revolutionary War Widows Could Legally Claim <span class="opening-ink-mark">Pensions</span></h1>
           </div>
           <div class="story-opening-lead">
             <div class="opening-beat" data-scroll-step="pension-on-paper">
@@ -40,9 +33,9 @@
               <h2 class="story-lead">When she married could determine when she qualified.</h2>
               <p>We traced eligibility and the wait that followed in <strong>8,368 pension files.</strong></p>
             </div>
-            <div class="opening-beat" data-scroll-step="new-law">
+            <div class="opening-beat" id="law-in-opening" data-scroll-step="new-law">
               <h2 class="story-lead"><time datetime="1836-07-04">July 4, 1836</time></h2>
-              <p>Congress opened pensions to more widows and set the date their benefits could begin.</p>
+              <p>Congress opened pensions to more widows who had married before their husbands’ last period of service ended. Some awards dated benefits back to 1831.</p>
             </div>
           </div>
         </div>
@@ -355,6 +348,10 @@
                   <img src="./assets/hannah-williams-declaration.jpg" alt="Handwritten sworn declaration by Hannah Williams, April 22, 1839" width="1033" height="1500" loading="lazy" decoding="async" />
                 </a>
                 <figcaption>
+                  <span class="hannah-script" role="img" aria-label="Handwritten heading Declaration and name Hannah Williams from the same page">
+                    <span class="hannah-script-heading"></span>
+                    <span class="hannah-script-name"></span>
+                  </span>
                   <time datetime="1839-04-22">April 22, 1839</time>
                   <p>Hannah swore she had married Daniel in 1788 and could obtain no written proof.</p>
                   <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111712797-111722225/111718571.pdf#page=4" target="_blank" rel="noopener noreferrer">Read her declaration</a>

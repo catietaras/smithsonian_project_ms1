@@ -1,8 +1,26 @@
 /* Layout for the story surrounding the original benefit-gap chart. */
-.story-masthead {
-  background: var(--paper-deep);
+body { background: #fff; }
+#findings { background: #fff; }
+
+/* Keep the narrative palette local so the benefit-gap chart retains its own colors. */
+#main > .section:not(#findings),
+body > footer {
+  --ink: #252424;
+  --muted-ink: #575354;
+  --paper: #faf9f8;
+  --paper-deep: #f2f1f0;
+  --white: #fff;
+  --rule: #b9b2b1;
+  --line: #d9d4d3;
+  --red-dark: #743331;
+  --gold: #985f59;
+  --pen: "Apple Chancery", "Segoe Script", "Snell Roundhand", cursive;
+  background: var(--white);
   color: var(--ink);
-  border-bottom: 3px double var(--rule);
+}
+
+.story-masthead {
+  border-bottom: 1px solid var(--rule);
   text-align: left;
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
 }
@@ -15,23 +33,31 @@
   margin: 0 auto;
 }
 .story-opening h1 {
-  max-width: 16ch;
+  max-width: 17ch;
   margin: 0;
   font-size: clamp(2.45rem, 6.2vw, 5.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.99;
   text-wrap: initial;
 }
-.story-opening-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.9rem;
-  margin-top: clamp(0.9rem, 3vw, 1.5rem);
-  color: var(--red-dark);
-  font: 0.875rem/1.4 var(--sans);
+.opening-ink-mark {
+  position: relative;
+  display: inline-block;
 }
-.story-opening-nav a { text-underline-offset: 0.2em; }
+.opening-ink-mark::after {
+  position: absolute;
+  inset: auto -0.02em -0.06em 0;
+  height: 0.09em;
+  border-top: 2px solid var(--red-dark);
+  border-radius: 50%;
+  transform: rotate(-2deg);
+  content: "";
+}
+#law-in-opening { scroll-margin-top: 2rem; }
 .opening-beat {
   padding-top: 1rem;
-  border-top: 3px double var(--rule);
+  border-top: 1px solid var(--rule);
 }
 .opening-beat + .opening-beat { margin-top: 1.6rem; }
 .story-opening-lead p {
@@ -47,7 +73,8 @@
 }
 .opening-beat time {
   color: var(--red-dark);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--pen);
+  font-weight: 400;
 }
 
 .narrative-heading.section-heading {
@@ -76,10 +103,14 @@
   border-bottom-width: 1px;
 }
 #periods .eligibility-turning-point {
-  background: var(--paper-deep);
+  background: var(--paper);
 }
 #periods .eligibility-panel-year {
   font-size: clamp(1.7rem, 4vw, 2.65rem);
+}
+#periods .eligibility-turning-point .eligibility-panel-year {
+  font-family: var(--pen);
+  font-weight: 400;
 }
 #periods .eligibility-date-gap {
   margin-top: 0.7rem;
@@ -100,7 +131,6 @@
   border-top: 0;
 }
 
-#application-comparison { background: var(--paper); }
 #application-comparison .application-comparison {
   border: 1px solid var(--rule);
 }
@@ -253,7 +283,30 @@
   height: auto;
 }
 .hannah-declaration figcaption { font-size: 0.98rem; line-height: 1.4; }
-.hannah-declaration time { color: var(--red-dark); font-weight: 700; }
+.hannah-declaration time { color: var(--red-dark); font-weight: 600; }
+.hannah-script {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+.hannah-script > span {
+  display: block;
+  max-width: 100%;
+  background: url("./assets/hannah-williams-declaration.jpg") no-repeat;
+}
+.hannah-script .hannah-script-heading {
+  width: 6rem;
+  aspect-ratio: 114 / 31;
+  background-size: 604% auto;
+  background-position: 41.8% 5.88%;
+}
+.hannah-script .hannah-script-name {
+  width: 9rem;
+  aspect-ratio: 204 / 30;
+  background-size: 337.25% auto;
+  background-position: 55.8% 27.22%;
+}
 .hannah-declaration figcaption p { margin: 0.3rem 0 0.5rem; }
 
 .pension-documents {
@@ -294,14 +347,14 @@
 }
 .epilogue-beat .wc-epilogue-figure { margin-top: 0; }
 
-.claim-experience { background: var(--paper-deep); }
 .claim-experience .widow-claim { margin-bottom: 0; }
 .claim-experience .widow-claim:focus-within {
   opacity: 1;
   transform: none;
 }
 .claim-experience .widow-claim #widow-game-scene-date {
-  font: 700 1.15rem/1.15 var(--serif);
+  color: var(--red-dark);
+  font: 400 1.3rem/1.15 var(--pen);
 }
 .claim-experience .widow-claim #widow-game-options button {
   min-height: 2.75rem;
@@ -315,7 +368,7 @@
   max-width: 20ch;
   font-size: clamp(1.85rem, 3.6vw, 3.1rem);
 }
-.wc-narrative .wc-event-label { background: var(--paper-deep); }
+.wc-narrative .wc-event-label { background: var(--white); }
 .wc-narrative .wc-person {
   padding-block: clamp(1rem, 2vw, 1.45rem);
 }
@@ -329,13 +382,12 @@
 }
 .wc-to-esther a { color: var(--red-dark); }
 #stories {
-  border-top: 1px solid var(--rule);
-  background: var(--paper);
+  border-top: 1px solid var(--line);
 }
 #stories .widow-period-grid > li {
   border: 0;
-  border-top: 2px solid var(--gold);
-  background: var(--white);
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
 }
 #stories .widow-period-grid {
   gap: 0.65rem;
@@ -343,6 +395,7 @@
   background: transparent;
 }
 #stories .widow-period-grid h3 { color: var(--red-dark); }
+#stories .widow-period-label { font: 400 1.05rem/1.35 var(--pen); }
 #stories .widow-period-grid .widow-period-source { color: var(--muted-ink); }
 #stories .widow-grid-tools button:hover { text-decoration: underline; }
 
