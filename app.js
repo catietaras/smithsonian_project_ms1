@@ -1,50 +1,50 @@
 const periods = [
   {
-    id: "before-1836", label: "Before 1836-07-04", files: 125, median: 2.87, long: 29.6, arrears: 43.2,
+    id: "before-1836", label: "Before 1836-07-04",
     law: "Before the 1836 law, widows generally relied on unpaid balances from a veteran’s pension or on special acts of Congress.",
-    note: "The start dates vary. The two most common are March 4, 1831 (34 files), and March 4, 1818 (30 files). A file-by-file review would be needed to establish why each date was used.",
+    note: "The earlier claims include several benefit start dates and different routes to a pension.",
     source: "https://www.archives.gov/files/research/microfilm/m804.pdf",
   },
   {
-    id: "1836-1838", label: "1836-07-04 to 1838-07-06", files: 454, median: 5.96, long: 0.2, arrears: 90.7,
+    id: "1836-1838", label: "1836-07-04 to 1838-07-06",
     law: "The 1836 law let some widows claim a pension dating back to March 4, 1831.",
-    note: "That exact start date appears in 272 of 454 files. It was already more than five years before Congress passed the law, which helps explain the nearly six-year median.",
+    note: "The most common start was already more than five years earlier when Congress passed the law.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00915_00_00-024-0065-0000/pdf/SERIALSET-00915_00_00-024-0065-0000.pdf",
   },
   {
-    id: "1838-1843", label: "1838-07-07 to 1843-03-02", files: 962, median: 4.03, long: 3.2, arrears: 94.4,
+    id: "1838-1843", label: "1838-07-07 to 1843-03-02",
     law: "The 1838 law extended eligibility to qualifying widows who married after their husbands’ service and before 1794. It dated the five-year pension back to March 4, 1836.",
-    note: "That start date appears in 470 of 962 files. By the time the law passed, the start date was already more than two years earlier.",
+    note: "The most common start was already more than two years earlier when the law passed.",
     source: "https://www.archives.gov/publications/prologue/2008/winter/follow-money.html",
   },
   {
-    id: "1843-1844", label: "1843-03-03 to 1844-06-16", files: 537, median: 0.90, long: 4.7, arrears: 9.3,
+    id: "1843-1844", label: "1843-03-03 to 1844-06-16",
     law: "The 1843 law renewed the earlier benefit for one year starting March 4, 1843.",
-    note: "That date appears in 404 of 537 files. The start date was close to when these certificates were issued, which helps explain the shorter median.",
+    note: "The most common start was the day after the renewal passed, and the median gap was under a year.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
   },
   {
-    id: "1844-1848", label: "1844-06-17 to 1848-02-01", files: 577, median: 3.01, long: 19.8, arrears: 13.5,
+    id: "1844-1848", label: "1844-06-17 to 1848-02-01",
     law: "In June 1844, Congress extended the earlier benefit for four more years, effective March 4, 1844.",
-    note: "The later certificates often recorded older start dates. The most common was March 4, 1843 (265 files), and another 110 used March 4, 1836.",
+    note: "Many certificates still record start dates from earlier provisions, including the 1843 renewal.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
   },
   {
-    id: "early-1848", label: "1848-02-02 to 1848-07-28", files: 94, median: 0.31, long: 9.6, arrears: 4.3,
+    id: "early-1848", label: "1848-02-02 to 1848-07-28",
     law: "The February 1848 law continued pensions for qualifying women during widowhood.",
-    note: "Of the 94 files in this roughly six-month group, 67 record a March 4, 1848 start. Those dates sit close to the certificate dates, which helps explain the short median.",
+    note: "Most files in this roughly six-month group recorded a March 1848 start, close to their certificate dates.",
     source: "https://www.archives.gov/files/research/microfilm/m804.pdf",
   },
   {
-    id: "1848-1853", label: "1848-07-29 to 1853-02-02", files: 784, median: 2.87, long: 20.8, arrears: 9.8,
+    id: "1848-1853", label: "1848-07-29 to 1853-02-02",
     law: "The July 1848 law moved the marriage cutoff to 1800 and set March 4, 1848 as the start date.",
-    note: "That start date appears in 530 of 784 files. This group spans more than four years of certificates, so the same start date appears alongside much later certificates.",
+    note: "This group spans more than four years of certificates. The same benefit start can appear alongside much later certificates.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
   },
   {
-    id: "after-1853", label: "1853-02-03 onward", files: 1388, median: 5.22, long: 20.5, arrears: 4.8,
+    id: "after-1853", label: "1853-02-03 onward",
     law: "The 1853 law broadened eligibility to cover later marriages of Revolutionary Army veterans. This chart group also includes certificates issued under later laws.",
-    note: "The 706 files starting February 3, 1853 had a median gap of 1.49 years. The 402 files starting March 4, 1848 had a median of 5.53 years. The overall 5.22-year median combines these and other start dates.",
+    note: "A start in 1853 was most common. Many later certificates also record a start in 1848.",
     source: "https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg154.pdf",
   },
 ];
@@ -59,50 +59,6 @@ function readablePeriod(label) {
   if (!end) return `${periodDate.format(new Date(start.slice(0, 10)))} onward`;
   const startFormat = start.slice(0, 4) === end.slice(0, 4) ? periodMonthDay : periodDate;
   return `${startFormat.format(new Date(start))} – ${periodDate.format(new Date(end))}`;
-}
-
-const chart = document.querySelector("#period-chart");
-const detailPeriod = document.querySelector("#detail-period");
-const detailMedian = document.querySelector("#detail-median");
-const detailFiles = document.querySelector("#detail-files");
-const detailLong = document.querySelector("#detail-long");
-const detailArrears = document.querySelector("#detail-arrears");
-const detailLaw = document.querySelector("#detail-law");
-const detailNote = document.querySelector("#detail-note");
-const detailSource = document.querySelector("#detail-source");
-
-function selectPeriod(period, button) {
-  document.querySelectorAll(".period-bar").forEach((item) => {
-    item.classList.toggle("active", item === button);
-    item.setAttribute("aria-pressed", item === button ? "true" : "false");
-  });
-  detailPeriod.textContent = readablePeriod(period.label);
-  detailMedian.textContent = period.median.toFixed(2);
-  detailFiles.textContent = period.files.toLocaleString();
-  detailLong.textContent = `${period.long.toFixed(1)}%`;
-  detailArrears.textContent = `${period.arrears.toFixed(1)}%`;
-  detailLaw.textContent = period.law;
-  detailNote.textContent = period.note;
-  detailSource.href = period.source;
-}
-
-if (chart) {
-  periods.forEach((period, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "period-bar";
-    button.setAttribute("aria-pressed", "false");
-    button.setAttribute("aria-label", `${readablePeriod(period.label)}, median gap ${period.median.toFixed(2)} years`);
-    button.setAttribute("aria-controls", "period-detail");
-    button.innerHTML = `
-      <span class="bar-label">${periodLabels[index]}</span>
-      <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: ${period.median}"></span></span>
-      <span class="bar-value">${period.median.toFixed(2)}</span>
-    `;
-    button.addEventListener("click", () => selectPeriod(period, button));
-    chart.appendChild(button);
-    if (period.id === "after-1853") selectPeriod(period, button);
-  });
 }
 
 const scatter = document.querySelector("#gap-scatter-overall");
@@ -370,9 +326,10 @@ function setupPensionExplorer(canvas, groups) {
   const mean = document.querySelector("#gap-fit-mean");
   const median = document.querySelector("#gap-fit-median");
   const periodNote = document.querySelector("#scatter-period-note");
+  const benefitSpan = document.querySelector("#scatter-benefit-span");
+  const certificateSpan = document.querySelector("#scatter-certificate-span");
   const plotArea = document.querySelector("#gap-scatter");
   const tooltip = document.querySelector("#scatter-tooltip");
-  const record = document.querySelector("#scatter-record");
   const recordName = document.querySelector("#scatter-record-name");
   const recordStart = document.querySelector("#scatter-record-start");
   const recordApplication = document.querySelector("#scatter-record-application");
@@ -380,45 +337,38 @@ function setupPensionExplorer(canvas, groups) {
   const recordGap = document.querySelector("#scatter-record-gap");
   const recordFilingGap = document.querySelector("#scatter-record-filing-gap");
   const recordSource = document.querySelector("#scatter-record-source");
-  const nearbyControl = document.querySelector("#scatter-nearby-control");
-  const nearbyFile = document.querySelector("#scatter-nearby");
-  const search = document.querySelector("#scatter-search");
-  const searchNote = document.querySelector("#scatter-search-note");
-  const matchControl = document.querySelector("#scatter-match-control");
-  const match = document.querySelector("#scatter-match");
+  const announcement = document.querySelector("#scatter-point-announcement");
   const applicationDates = new Map(Array.from(
     document.querySelectorAll(".certificate-case[data-claim]"),
     (element) => [element.dataset.claim, Date.parse(element.querySelector("time.application-date").dateTime)],
   ));
-  const fileByClaim = new Map(allPoints.map((point) => [point.claim, point]));
-  const name = (point) => point.name || point.claim;
-  const optionLabel = (point) => point.name ? `${point.name} (${point.claim})` : point.claim;
-  const searchable = allPoints.map((point) => ({ point, label: optionLabel(point).toLowerCase() }))
-    .sort((a, b) => a.label.localeCompare(b.label));
   let selection = overall;
   let dotPositions = [];
-  let selectedPoint;
   let zoomed = false;
-  let hoveredPoint;
-  let searchMatches = [];
-  let nearbyPoints = [];
+  let activeDot;
+  let keyboardIndex = 0;
+  let dismissTimer;
 
   for (const { period } of groups) periodPicker.add(new Option(readablePeriod(period.label), period.id));
-  const [q1, q2, q3] = [overall.stats.q1, overall.stats.median, overall.stats.q3].map((value) => value.toFixed(2));
-  const quartileLabels = [
-    `Up to ${q1}`,
-    `${q1}–${q2}`,
-    `${q2}–${q3}`,
-    `Over ${q3}`,
-  ];
-  document.querySelectorAll("#gap-distribution-key li").forEach((item, index) => {
-    item.querySelector(".gap-key-dot").style.backgroundColor = quartileColors[index];
-    item.querySelector(".gap-key-label").textContent = quartileLabels[index];
+  document.querySelectorAll("#gap-distribution-key .gap-key-dot").forEach((dot, index) => {
+    dot.style.backgroundColor = quartileColors[index];
   });
 
+  function cancelDismissal() {
+    clearTimeout(dismissTimer);
+    dismissTimer = undefined;
+  }
+
   function hideTooltip() {
+    cancelDismissal();
     tooltip.hidden = true;
-    hoveredPoint = undefined;
+    activeDot = undefined;
+    announcement.textContent = "";
+  }
+
+  function deferDismissal() {
+    if (!activeDot || dismissTimer !== undefined || tooltip.contains(document.activeElement)) return;
+    dismissTimer = setTimeout(hideTooltip, 240);
   }
 
   function redraw() {
@@ -430,8 +380,8 @@ function setupPensionExplorer(canvas, groups) {
     canvas.dataset.view = placement.value;
     canvas.dataset.periods = selection.period ? "one" : "all";
     dotPositions = byPeriod
-      ? drawPensionPeriodDots(canvas, selection, selectedPoint)
-      : drawPensionScatter(canvas, selection, zoomed, selectedPoint);
+      ? drawPensionPeriodDots(canvas, selection)
+      : drawPensionScatter(canvas, selection, zoomed);
     placementNote.textContent = byPeriod
       ? ""
       : "Across is the gap from pension start to certificate. Up is the certificate issue date. Some files share the same spot.";
@@ -448,7 +398,7 @@ function setupPensionExplorer(canvas, groups) {
   function setZoom(value) {
     zoomed = value;
     hideTooltip();
-    setNearby([]);
+    keyboardIndex = 0;
     redraw();
   }
 
@@ -458,10 +408,12 @@ function setupPensionExplorer(canvas, groups) {
     count.textContent = points.length.toLocaleString("en-US");
     mean.textContent = `${stats.mean.toFixed(2)} years`;
     median.textContent = `${stats.median.toFixed(2)} years`;
+    const dates = points.map(({ date }) => date);
+    const starts = points.map(({ date, days }) => date - days * millisecondsPerDay);
+    benefitSpan.textContent = `${fullDate.format(Math.min(...starts))} – ${fullDate.format(Math.max(...starts))}`;
+    certificateSpan.textContent = `${fullDate.format(Math.min(...dates))} – ${fullDate.format(Math.max(...dates))}`;
     periodNote.hidden = !period;
     periodNote.textContent = period ? `${period.law} ${period.note}` : "";
-    selectedPoint = undefined;
-    record.hidden = true;
     setZoom(false);
   }
 
@@ -482,137 +434,183 @@ function setupPensionExplorer(canvas, groups) {
     return `${days} ${days === 1 ? "day" : "days"}`;
   }
 
-  function showRecord(point) {
-    selectedPoint = point;
-    hideTooltip();
-    const dates = datesFor(point);
-    recordName.textContent = optionLabel(point);
-    recordStart.textContent = dates.start;
-    recordApplication.textContent = dates.application;
-    recordIssued.textContent = dates.issued;
-    recordGap.textContent = `${point.years.toFixed(2)} years`;
-    recordFilingGap.textContent = filingInterval(dates.filingDays);
-    const url = new URL(`https://catalog.archives.gov/id/${point.archiveId}`);
-    if (point.page) url.searchParams.set("objectPage", point.page);
-    recordSource.href = url.href;
-    record.hidden = false;
-    if (placement.value === "scatter" && zoomed && !dotPositions.some((dot) => dot.point === point)) setZoom(false);
-    else redraw();
+  function positionTooltip() {
+    const { x, y } = activeDot;
+    const leftEdge = plotArea.scrollLeft;
+    const rightEdge = leftEdge + plotArea.clientWidth;
+    const width = tooltip.offsetWidth;
+    const height = tooltip.offsetHeight;
+    const side = x + width + 8 <= rightEdge ? x + 8 : x - width - 8;
+    tooltip.style.left = `${Math.max(leftEdge, Math.min(side, rightEdge - width))}px`;
+    tooltip.style.top = `${Math.max(0, Math.min(y - height / 2, canvas.clientHeight - height))}px`;
   }
 
-  function setNearby(points) {
-    nearbyPoints = points;
-    nearbyFile.replaceChildren(...points.map((point) => new Option(optionLabel(point), point.claim)));
-    nearbyControl.hidden = points.length < 2;
+  function showTooltip(dot, announce = false) {
+    cancelDismissal();
+    if (activeDot !== dot) {
+      activeDot = dot;
+      const { point } = dot;
+      const dates = datesFor(point);
+      recordName.textContent = point.name ? `${point.name} (${point.claim})` : point.claim;
+      recordStart.textContent = dates.start;
+      recordApplication.textContent = dates.application;
+      recordIssued.textContent = dates.issued;
+      recordGap.textContent = `${point.years.toFixed(2)} years`;
+      recordFilingGap.textContent = filingInterval(dates.filingDays);
+      const url = new URL(`https://catalog.archives.gov/id/${point.archiveId}`);
+      if (point.page) url.searchParams.set("objectPage", point.page);
+      recordSource.href = url.href;
+      tooltip.hidden = false;
+    }
+    positionTooltip();
+    if (announce) {
+      announcement.textContent = `${recordName.textContent}. ${recordGap.textContent} from benefit start to certificate. Benefits dated from ${recordStart.textContent}. Application filed: ${recordApplication.textContent}. Certificate issued ${recordIssued.textContent}. Application to certificate: ${recordFilingGap.textContent}.`;
+    }
   }
 
-  function pointerPosition(event) {
+  function nearestDot(event, radius) {
     const bounds = canvas.getBoundingClientRect();
-    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-  }
-
-  function hitTest(position, radius) {
-    const hits = [];
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    let nearest;
+    let closest = radius * radius;
     for (const dot of dotPositions) {
-      const distance = Math.hypot(dot.x - position.x, dot.y - position.y);
-      if (distance <= radius) hits.push({ point: dot.point, distance });
+      const distance = (dot.x - x) ** 2 + (dot.y - y) ** 2;
+      if (distance > closest || (nearest && distance === closest)) continue;
+      closest = distance;
+      nearest = dot;
     }
-    return hits.sort((a, b) => a.distance - b.distance).map(({ point }) => point);
+    return nearest;
   }
 
-  function showSearchResult(point) {
-    const chartContainsPoint = selection.points.includes(point);
-    if (!chartContainsPoint) {
-      periodPicker.value = "";
-      updateSelection();
+  function showKeyboardDot() {
+    const dot = dotPositions[keyboardIndex];
+    if (!dot) return;
+    const { clientWidth, scrollLeft } = plotArea;
+    if (dot.x < scrollLeft || dot.x >= scrollLeft + clientWidth) {
+      plotArea.scrollLeft = dot.x - clientWidth / 2;
     }
-    setNearby([]);
-    showRecord(point);
-    record.scrollIntoView({ block: "nearest" });
+    showTooltip(dot, true);
   }
 
   periodPicker.addEventListener("change", updateSelection);
   fullButton.addEventListener("click", () => setZoom(false));
   zoomButton.addEventListener("click", () => setZoom(true));
-  placement.addEventListener("change", () => {
-    hideTooltip();
-    setNearby([]);
-    redraw();
-  });
-  nearbyFile.addEventListener("change", () => {
-    const point = nearbyPoints.find(({ claim }) => claim === nearbyFile.value);
-    if (point) showRecord(point);
-  });
+  placement.addEventListener("change", () => setZoom(zoomed));
 
   canvas.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    const position = pointerPosition(event);
-    const [point] = hitTest(position, 7);
-    if (!point) {
-      hideTooltip();
-      return;
-    }
-    if (point !== hoveredPoint) {
-      hoveredPoint = point;
-      const dates = datesFor(point);
-      tooltip.textContent = `${name(point)} · ${point.years.toFixed(2)} years\nBenefits dated from ${dates.start}\nApplication filed ${dates.application}\nCertificate issued ${dates.issued}`;
-      tooltip.hidden = false;
-    }
-    const leftEdge = plotArea.scrollLeft;
-    const rightEdge = leftEdge + plotArea.clientWidth;
-    tooltip.style.left = `${Math.max(leftEdge, Math.min(position.x + 14, rightEdge - tooltip.offsetWidth))}px`;
-    tooltip.style.top = `${Math.max(0, position.y - tooltip.offsetHeight - 12)}px`;
+    if (event.pointerType === "touch" || tooltip.contains(document.activeElement)) return;
+    const dot = nearestDot(event, 7);
+    if (dot) showTooltip(dot);
+    else deferDismissal();
   });
-  canvas.addEventListener("pointerleave", hideTooltip);
+  canvas.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "touch") deferDismissal();
+  });
+  tooltip.addEventListener("pointerenter", cancelDismissal);
+  tooltip.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "touch") deferDismissal();
+  });
   canvas.addEventListener("click", (event) => {
-    const points = hitTest(pointerPosition(event), event.pointerType === "touch" ? 15 : 9);
-    if (!points.length) return;
-    setNearby(points);
-    showRecord(points[0]);
-    nearbyFile.value = points[0].claim;
-    record.scrollIntoView({ block: "nearest" });
+    if (event.pointerType !== "touch" && !event.sourceCapabilities?.firesTouchEvents) return;
+    const dot = nearestDot(event, 15);
+    if (!dot || dot === activeDot) hideTooltip();
+    else showTooltip(dot);
   });
-
-  search.addEventListener("input", () => {
-    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    searchMatches = terms.length
-      ? searchable.filter(({ label }) => terms.every((term) => label.includes(term)))
-      : [];
-    const visibleMatches = searchMatches.slice(0, 50);
-    matchControl.hidden = !visibleMatches.length;
-    match.replaceChildren(new Option("Choose a file", ""), ...visibleMatches.map(({ point }) => new Option(optionLabel(point), point.claim)));
-    searchNote.textContent = "";
-    if (terms.length && !searchMatches.length) searchNote.textContent = "No matching files.";
-    if (searchMatches.length > 50) searchNote.textContent = "Showing the first 50 matches. Add a name or file number to narrow the results.";
+  document.addEventListener("pointerdown", (event) => {
+    if (activeDot && !plotArea.contains(event.target)) hideTooltip();
   });
-  search.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && searchMatches.length === 1) {
-      showSearchResult(searchMatches[0].point);
-      match.value = searchMatches[0].point.claim;
-      match.focus();
+  plotArea.addEventListener("scroll", () => {
+    if (activeDot) positionTooltip();
+  });
+  canvas.addEventListener("focus", () => {
+    if (canvas.matches(":focus-visible")) showKeyboardDot();
+  });
+  canvas.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key) || !dotPositions.length) return;
+    event.preventDefault();
+    if (event.key === "Home") keyboardIndex = 0;
+    else if (event.key === "End") keyboardIndex = dotPositions.length - 1;
+    else if (activeDot) {
+      const index = dotPositions.indexOf(activeDot) + (event.key === "ArrowRight" ? 1 : -1);
+      keyboardIndex = Math.max(0, Math.min(index, dotPositions.length - 1));
     }
+    showKeyboardDot();
   });
-  match.addEventListener("change", () => {
-    const point = fileByClaim.get(match.value);
-    if (point) showSearchResult(point);
+  plotArea.addEventListener("focusout", (event) => {
+    if (!plotArea.contains(event.relatedTarget)) hideTooltip();
   });
-
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !activeDot) return;
+    if (tooltip.contains(document.activeElement)) canvas.focus();
+    hideTooltip();
+    event.preventDefault();
+  });
   window.addEventListener("resize", () => {
     hideTooltip();
     redraw();
   });
   updateSelection();
-  const introduction = fileByClaim.get("W-20243");
-  if (introduction) showRecord(introduction);
 }
 
-if (scatter && typeof gapPointsByPeriod !== "undefined" && typeof gapRecordsByPeriod !== "undefined") {
+if (typeof screenedGapDataByPeriod !== "undefined") {
   const groups = periods.map((period, index) => {
-    const points = decodeGapPoints(gapPointsByPeriod[period.label], gapRecordsByPeriod[period.label], index);
+    const data = screenedGapDataByPeriod[period.label];
+    const points = decodeGapPoints(data.points, data.records, index);
     return { period, points, stats: summarizeGaps(points) };
   });
-  setupPensionExplorer(scatter, groups);
+  if (scatter) setupPensionExplorer(scatter, groups);
 }
+
+function setupEligibilityTimeline(years) {
+  const tabs = [...years.querySelectorAll("a")];
+  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  years.setAttribute("role", "tablist");
+  years.setAttribute("aria-label", "Eligibility by year");
+
+  function selectYear(selectedIndex) {
+    tabs.forEach((tab, index) => {
+      const selected = index === selectedIndex;
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute("aria-selected", String(selected));
+      panels[index].hidden = !selected;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.id = `year-${panel.id}`;
+    tab.parentElement.setAttribute("role", "presentation");
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    tab.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectYear(index);
+    });
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+      switch (event.key) {
+        case "ArrowLeft": nextIndex = (index + tabs.length - 1) % tabs.length; break;
+        case "ArrowRight": nextIndex = (index + 1) % tabs.length; break;
+        case "Home": nextIndex = 0; break;
+        case "End": nextIndex = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      selectYear(nextIndex);
+      tabs[nextIndex].focus();
+    });
+  });
+
+  const openingYear = tabs.findIndex((tab) => tab.hash === window.location.hash);
+  selectYear(openingYear === -1 ? tabs.findIndex((tab) => tab.hash === "#law-1836") : openingYear);
+}
+
+const eligibilityYears = document.querySelector("#eligibility-years");
+if (eligibilityYears) setupEligibilityTimeline(eligibilityYears);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduceMotion || !("IntersectionObserver" in window)) {
