@@ -35,7 +35,8 @@ body { background: #fff; }
   opacity: 0.63;
   pointer-events: none;
 }
-.story-chronology > :is(#findings, #application-comparison) {
+.claim-chart-scene > #findings,
+.story-chronology > #application-comparison {
   position: relative;
   z-index: 3;
   scroll-margin-top: var(--timeline-anchor-offset);
@@ -94,10 +95,10 @@ body { background: #fff; }
   inset-block-start: 0.65em;
   inset-inline-start: calc(var(--widow-track-position) - var(--chronology-inset) - var(--chronology-copy-inset) + 1px);
 }
-.chronology-year-range { font-size: clamp(1rem, 2.45vw, 1.85rem); white-space: nowrap; }
 
 /* Keep the narrative palette local so the benefit-gap chart retains its own colors. */
 #main > .section:not(#findings),
+.claim-chart-scene > :is(.claim-date-bridge, .claim-chart-companion),
 #stories,
 #claim-timelines,
 #method,
@@ -185,7 +186,7 @@ body > footer {
   border: 0;
   text-align: start;
 }
-.story-measure-guide .claim-date-milestones { margin-bottom: 0.35rem; }
+.story-measure-guide .claim-date-milestones { margin-bottom: 0.65rem; }
 .story-measure-guide .claim-date-milestones::before {
   inset-block-start: var(--date-dot-radius);
   inset-inline: var(--date-dot-radius) calc(100% / 3 - var(--date-dot-radius));
@@ -213,23 +214,94 @@ body > footer {
 }
 .story-measure-guide .claim-date-bracket-filing {
   grid-column: 3 / 5;
-  margin-top: 0.3rem;
+  margin-top: 0.55rem;
   border-style: dashed;
   border-top: 0;
 }
 .story-measure-guide .claim-date-measure {
   justify-self: start;
+  margin-block-start: 0.12rem;
   font-size: 0.8rem;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--rule);
   text-underline-offset: 0.17em;
 }
 .story-measure-guide .claim-date-measure:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-.story-chronology > .claim-date-bridge {
+@media (min-width: 681px) {
+  .story-measure-guide .claim-date-measure {
+    grid-column: 1 / 5;
+    justify-self: center;
+    margin-inline-start: calc(2 * var(--date-dot-radius));
+  }
+  .story-measure-guide .claim-date-measure-filing { grid-column: 3 / 5; }
+}
+.claim-chart-scene {
   position: relative;
   z-index: 3;
-  padding-block: clamp(0.85rem, 2.5vw, 1.65rem) 0;
-  border-top: 1px solid var(--line);
+  background: #fff;
+  border-top: 1px solid #d9d4d3;
+}
+.claim-chart-scene > .claim-date-bridge { padding-block: clamp(1rem, 2.25vw, 1.65rem); }
+.claim-chart-companion {
+  align-self: start;
+  margin-inline: max(1.25rem, calc((100% - 1100px) / 2));
+  padding: 0.8rem 1rem;
+  border-inline-start: 2px solid var(--widow-color);
+}
+.claim-chart-companion h3 {
+  margin: 0;
+  color: var(--widow-color);
+  font: 600 1.1rem/1.2 var(--serif);
+}
+.claim-chart-companion h3 a { color: inherit; }
+.claim-chart-companion dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.7rem 0;
+}
+.claim-chart-companion dt {
+  color: var(--muted-ink);
+  font: 600 0.78rem/1.3 var(--sans);
+}
+.claim-chart-companion dd {
+  margin: 0.1rem 0 0;
+  font: 600 1.4rem/1.1 var(--serif);
+}
+.claim-chart-companion p { margin: 0; color: var(--muted-ink); font-size: 0.9rem; }
+@media (min-width: 900px) {
+  .claim-chart-scene {
+    display: grid;
+    grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 43rem) minmax(0, 25.75rem) minmax(2.5rem, 1fr);
+  }
+  .claim-chart-scene > .claim-date-bridge {
+    grid-column: 2;
+    padding-inline: 0;
+  }
+  .claim-chart-scene > .claim-chart-companion {
+    grid-column: 3;
+    margin: clamp(1rem, 2.25vw, 1.65rem) 0 0 clamp(0.9rem, 3vw, 2.5rem);
+  }
+  .claim-chart-scene > #findings { grid-column: 1 / -1; }
+}
+@media (min-width: 1536px) {
+  .claim-chart-scene {
+    grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 1180px) minmax(0, 15rem) minmax(2.5rem, 1fr);
+  }
+  .claim-chart-scene > .claim-date-bridge { padding-inline: 2.5rem; }
+  .claim-chart-scene > #findings { grid-column: 2; }
+  .claim-chart-scene > .claim-chart-companion {
+    position: sticky;
+    top: var(--timeline-anchor-offset);
+    grid-area: 1 / 3 / 3 / 4;
+    margin-inline-start: 0;
+  }
+}
+.claim-date-bridge .claim-date-context {
+  width: min(1100px, 100%);
+  margin: 0 auto 0.9rem;
+  color: var(--muted-ink);
+  font: 500 0.9rem/1.45 var(--sans);
 }
 .claim-date-bridge .story-measure-guide {
   margin-block-start: 0;
@@ -240,18 +312,13 @@ body > footer {
 html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #application-comparison):target) {
   scroll-behavior: auto;
 }
-.opening-beat {
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-}
-.opening-beat + .opening-beat { margin-top: 1.6rem; }
 .story-opening-lead p {
   margin: 0;
   color: var(--muted-ink);
   font-size: clamp(1rem, 1.8vw, 1.2rem);
 }
 .story-opening-lead p + p { margin-top: 0.55rem; }
-.story-opening-lead .story-lead {
+.opening-beat:not(.chronology-law-header) .story-lead {
   margin: 0 0 0.7rem;
   color: var(--ink);
   font-size: clamp(1.4rem, 2.6vw, 2rem);
@@ -275,27 +342,33 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
 .period-section, #application-comparison, .claim-experience, #stories {
   padding-block: clamp(1.5rem, 4vw, 3rem);
 }
+.period-section:has(+ #application-comparison) {
+  padding-block-end: clamp(0.85rem, 2vw, 1.55rem);
+}
+#application-comparison { padding-block-start: clamp(1.35rem, 2.4vw, 2rem); }
+#application-comparison .claim-chart-transition {
+  max-width: 38rem;
+  font: 400 1rem/1.5 var(--serif);
+}
+.claim-chart-transition a { color: var(--red-dark); }
 .period-section > :is(.narrative-heading, .period-chart-note, .law-background) {
   padding-inline-start: var(--chronology-copy-inset);
 }
-.story-chronology .early-cohort {
-  width: min(1100px, 100%);
-  margin: 0 auto clamp(1.4rem, 4vw, 2.5rem);
-  padding-inline-start: var(--widow-date-inset);
+.story-chronology #periods { padding-block-start: clamp(0.65rem, 1.7vw, 1.1rem); }
+.chronology-analysis-note {
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--line);
 }
-.early-cohort-content { max-width: 43rem; }
-.early-cohort h3 {
+.chronology-analysis-note p {
+  grid-column: 2;
+  max-width: 43rem;
   margin: 0;
-  font: 600 clamp(1.35rem, 3vw, 1.8rem)/1.15 var(--serif);
+  color: var(--muted-ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
-.early-cohort p { margin: 0.6rem 0; }
-.early-cohort summary {
-  width: fit-content;
-  color: var(--red-dark);
-  font-weight: 650;
-  cursor: pointer;
-}
-.early-cohort a { color: var(--red-dark); text-underline-offset: 0.15em; }
+.chronology-analysis-note strong { color: var(--ink); }
+.chronology-analysis-note a { color: var(--red-dark); }
 .early-cohort-records { margin: 0.7rem 0; }
 .early-cohort-records > div { padding: 0.5rem 0; border-top: 1px solid var(--line); }
 .early-cohort-records dt { font-weight: 700; }
@@ -454,31 +527,29 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
 .pension-documents .pension-document-pair figcaption { margin: 0.4rem 0 0; line-height: 1.35; }
 .pension-documents .pension-document-pair p { margin: 0.15rem 0 0; font-size: 0.9rem; color: var(--muted-ink); }
 
-.chronology-landmark {
-  padding-block: clamp(0.9rem, 3vw, 1.55rem);
-  border-top: 1px solid var(--line);
-}
 .chronology-landmark > div { max-width: 43rem; }
-.chronology-landmark h3 { margin: 0; font: 600 clamp(1.3rem, 2.8vw, 2rem)/1.12 var(--serif); }
 .chronology-landmark p { margin: 0.45rem 0 0.65rem; }
 .chronology-landmark a { color: var(--red-dark); text-underline-offset: 0.15em; }
 .chronology-law-header {
-  padding-block: clamp(1.1rem, 3vw, 1.85rem);
+  padding-block: clamp(0.95rem, 2vw, 1.4rem);
   border-top: 2px solid var(--rule);
 }
+.chronology-law-header .chronology-year { font-size: clamp(1.35rem, 3vw, 2.2rem); }
 .chronology-law-header > div > :is(h2, h3) {
+  margin: 0 0 0.5rem;
   color: var(--chronology-neutral);
   font: 600 clamp(1.5rem, 3vw, 2.2rem)/1.12 var(--serif);
 }
 .chronology-law-header p + p { margin-top: 0.65rem; }
 .chronology-story-date {
-  padding-block: 0.85rem;
+  padding-block: 0.75rem;
   border-top: 1px solid var(--line);
 }
 .chronology-story-date .chronology-year {
-  font-size: clamp(1rem, 2.5vw, 1.65rem);
+  font-size: clamp(1rem, 2vw, 1.45rem);
   line-height: 1.35;
 }
+.chronology-beat .chronology-year-range { font-size: clamp(0.85rem, 1.6vw, 1.2rem); }
 .chronology-story-date > div { max-width: 43rem; }
 .chronology-story-date > div > :is(h3, h4) {
   margin: 0;
@@ -503,10 +574,6 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
   padding-block: 0.55rem;
   color: var(--muted-ink);
 }
-.chronology-context .chronology-year {
-  color: inherit;
-  font-size: clamp(0.875rem, 1.6vw, 1.1rem);
-}
 .chronology-context > div > :is(h3, h4) {
   font: 600 clamp(0.95rem, 1.6vw, 1.15rem)/1.3 var(--serif);
 }
@@ -515,7 +582,7 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
   line-height: 1.5;
 }
 .chronology-wait {
-  padding-block: clamp(1rem, 2vw, 1.5rem);
+  padding-block: clamp(0.9rem, 1.6vw, 1.15rem);
   border-top: 2px solid var(--rule);
 }
 .chronology-wait > div > h4 {
@@ -523,6 +590,41 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
 }
 .chronology-wait > div > p strong {
   color: var(--red-dark);
+}
+.chronology-support {
+  margin-block-start: 0.28rem;
+  color: var(--muted-ink);
+}
+.chronology-support > summary {
+  width: fit-content;
+  cursor: pointer;
+  font: 600 0.85rem/1.4 var(--sans);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.15em;
+}
+.chronology-support > summary:is(:hover, :focus-visible) {
+  color: var(--red-dark);
+}
+.chronology-support > p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.chronology-wait-comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(1rem, 3vw, 2rem);
+  margin: 0.75rem 0;
+}
+.chronology-wait-comparison dt {
+  color: var(--muted-ink);
+  font: 600 0.85rem/1.4 var(--sans);
+}
+.chronology-wait-comparison dd {
+  margin: 0.1rem 0 0;
+  color: var(--red-dark);
+  font: 600 clamp(1.35rem, 3.25vw, 2.15rem)/1.1 var(--serif);
 }
 .timeline-source-pages {
   display: grid;
@@ -549,12 +651,7 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
   background: var(--white);
 }
 .claim-timeline-link { font-size: 0.9rem; }
-.chronology-ending {
-  padding: clamp(1rem, 3vw, 1.8rem) 0;
-  border-top: 1px solid var(--rule);
-  scroll-margin-top: 2rem;
-}
-.chronology-ending h3 { margin: 0 0 0.5rem; font: 600 clamp(1.35rem, 3vw, 2rem)/1.15 var(--serif); }
+.chronology-ending { scroll-margin-top: var(--timeline-anchor-offset); }
 
 .claim-experience { padding-bottom: 0; }
 .claim-experience .widow-claim { margin-bottom: 0; }
@@ -621,7 +718,6 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
   .story-opening h1 { max-width: 19ch; }
 }
 @media (min-height: 610px) and (prefers-reduced-motion: no-preference) {
-  .story-prologue.scroll-ready .opening-beat:not(:last-child) { min-height: 25vh; }
   .scroll-ready .scroll-graphic {
     position: sticky;
     top: max(var(--timeline-anchor-offset), clamp(1rem, 14vh, 7rem));
@@ -639,9 +735,17 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
     border-top: 1px solid var(--line);
     background: transparent;
   }
-  .law-scroll.scroll-ready .scroll-steps { padding-block: 1vh; }
-  .law-scroll.scroll-ready .scroll-step { min-height: 19vh; }
-  .law-scroll.scroll-ready .law-scroll-turn { min-height: 27vh; }
+  .law-scroll.scroll-ready .scroll-steps { padding-block: 0; }
+  .law-scroll.scroll-ready .chronology-law-header {
+    min-height: 0;
+    border-top: 2px solid var(--rule);
+  }
+  .law-scroll.scroll-ready .law-scroll-turn {
+    min-height: clamp(10rem, 23vh, 14rem);
+  }
+}
+@media (min-width: 681px) and (min-height: 610px) and (prefers-reduced-motion: no-preference) {
+  .filing-chapter.scroll-ready > .scroll-steps { padding-block-start: 0; }
 }
 @media (max-width: 680px) and (min-height: 610px) and (prefers-reduced-motion: no-preference) {
   .scroll-ready .scroll-graphic { top: var(--timeline-anchor-offset); }
