@@ -15,13 +15,13 @@ body { background: #fff; }
   --chronology-copy-inset: calc(var(--widow-date-inset) + var(--chronology-year-width) + var(--chronology-column-gap));
   position: relative;
 }
-.story-chronology [data-widow-thread="dinah"] { --widow-track: 1; --widow-color: #806000; }
-.story-chronology [data-widow-thread="chloe"] { --widow-track: 2; --widow-color: #0e6d61; }
-.story-chronology [data-widow-thread="pamela"] { --widow-track: 3; --widow-color: #a12b70; }
-.story-chronology [data-widow-thread="rebecca"] { --widow-track: 4; --widow-color: #325a9a; }
-.story-chronology [data-widow-thread="esther"] { --widow-track: 5; --widow-color: #72518a; }
-.story-chronology [data-widow-thread="catharine"] { --widow-track: 6; --widow-color: #4e681e; }
-.story-chronology [data-widow-thread="mary"] { --widow-track: 7; --widow-color: #41464d; }
+.story-chronology [data-widow-thread="esther"] { --widow-track: 1; --widow-color: #72518a; }
+.story-chronology [data-widow-thread="rebecca"] { --widow-track: 2; --widow-color: #325a9a; }
+.story-chronology [data-widow-thread="chloe"] { --widow-track: 3; --widow-color: #0e6d61; }
+.story-chronology [data-widow-thread="catharine"] { --widow-track: 4; --widow-color: #4e681e; }
+.story-chronology [data-widow-thread="dinah"] { --widow-track: 5; --widow-color: #806000; }
+.story-chronology [data-widow-thread="mary"] { --widow-track: 6; --widow-color: #41464d; }
+.story-chronology [data-widow-thread="pamela"] { --widow-track: 7; --widow-color: #a12b70; }
 .story-chronology [data-widow-thread] {
   --widow-track-position: calc(var(--chronology-axis) + var(--widow-track) * var(--widow-track-gap));
 }
