@@ -11,23 +11,35 @@ const scrollChapters = [...document.querySelectorAll("[data-scroll-chapter]")].m
 const scrollTabPlayback = window.matchMedia("(min-height: 610px) and (prefers-reduced-motion: no-preference)");
 
 const widowThreadKey = document.querySelector(".widow-thread-key");
-if (widowThreadKey) {
-  const timeline = widowThreadKey.closest(".story-chronology");
-  const rows = [...widowThreadKey.querySelectorAll("[data-widow-thread]")];
+const widowRails = document.querySelector(".widow-thread-rails");
+const widowTimeline = widowRails?.closest(".story-chronology");
+if (widowThreadKey && widowTimeline) {
+  const rails = [...widowRails.children].map((rail) => {
+    const thread = `[data-widow-thread="${rail.dataset.widowThread}"]`;
+    const first = widowTimeline.querySelector(`.widow-thread-start${thread}`);
+    const dates = widowTimeline.querySelectorAll(`.chronology-beat${thread} .chronology-year`);
+    return { rail, first, last: dates[dates.length - 1] };
+  });
   const alignWidowThreads = () => {
-    const timelineTop = timeline.getBoundingClientRect().top;
-    const starts = rows.map((row) => {
-      const bounds = row.getBoundingClientRect();
-      return bounds.top - timelineTop + bounds.height / 2;
+    const timelineTop = widowTimeline.getBoundingClientRect().top;
+    const keyHeight = widowThreadKey.getBoundingClientRect().height;
+    const markerY = (marker) => marker.getBoundingClientRect().top - timelineTop +
+      parseFloat(getComputedStyle(marker, "::before").insetBlockStart);
+    const spans = rails.map(({ rail, first, last }) => ({
+      rail, start: markerY(first), end: markerY(last),
+    }));
+    spans.forEach(({ rail, start, end }) => {
+      rail.style.setProperty("--widow-thread-start", `${start}px`);
+      rail.style.setProperty("--widow-thread-length", `${Math.max(0, end - start)}px`);
     });
-    rows.forEach((row, index) => row.style.setProperty("--widow-thread-start", `${starts[index]}px`));
-    widowThreadKey.setAttribute("data-rails-ready", "");
+    widowTimeline.style.setProperty("--widow-key-height", `${keyHeight}px`);
   };
 
   alignWidowThreads();
   if ("ResizeObserver" in window) {
     const threadLayout = new ResizeObserver(alignWidowThreads);
-    threadLayout.observe(widowThreadKey.closest(".story-masthead"));
+    threadLayout.observe(widowTimeline);
+    threadLayout.observe(widowThreadKey);
   }
 }
 

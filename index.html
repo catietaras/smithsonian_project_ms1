@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="./styles.css?v=96" />
     <link rel="stylesheet" href="./widow-comparison.css?v=24" />
     <link rel="stylesheet" href="./widow-claim.css?v=9" />
-    <link rel="stylesheet" href="./narrative.css?v=42" />
+    <link rel="stylesheet" href="./narrative.css?v=50" />
     <script src="./gap-screened.js?v=3" defer></script>
     <script src="./app.js?v=59" defer></script>
-    <script src="./narrative-scroll.js?v=6" defer></script>
+    <script src="./narrative-scroll.js?v=10" defer></script>
     <script src="./application-comparison.js?v=7" defer></script>
     <script src="./widow-claim.js?v=15" defer></script>
     <script src="./widow-period-browser.js?v=38" defer></script>
@@ -20,14 +20,13 @@
   <body>
     <a class="skip-link" href="#findings">Skip to findings</a>
     <main class="story-chronology" id="main">
-      <header class="section story-masthead" id="top" data-scroll-chapter data-scroll-reveal>
+      <header class="section story-masthead" id="top">
         <div class="story-opening">
           <div class="story-opening-heading">
             <h1>Why Revolutionary War Widows Waited for Pensions</h1>
             <p class="story-title-question">When could a widow first apply, and what happened after she filed?</p>
           </div>
-          <figure class="claim-date-diagram story-measure-guide" id="eligibility" aria-labelledby="claim-date-title">
-            <figcaption id="claim-date-title">Three dates in a pension claim</figcaption>
+          <figure class="claim-date-diagram story-measure-guide" id="eligibility" aria-label="Dates used in the pension charts">
             <ol class="claim-date-milestones" role="list">
               <li><strong>Benefit start</strong><span>Date benefits count from</span></li>
               <li><strong>Application date</strong><span>Claim or declaration dated</span></li>
@@ -40,60 +39,83 @@
               <a class="claim-date-measure claim-date-measure-filing" href="#application-comparison">Application to certificate</a>
             </div>
           </figure>
-          <nav class="eligibility-timeline timeline-contents" aria-labelledby="timeline-contents-title">
-            <h2 id="timeline-contents-title">Pension laws</h2>
-            <p>Select a year to jump to the law and its place in the story.</p>
-            <div class="eligibility-rail">
-              <p class="eligibility-era-label">Before 1836</p>
-              <p class="eligibility-era-label eligibility-era-label-main">1836 onward</p>
-              <ol role="list">
-                <li class="eligibility-rail-background"><a href="#law-in-opening"><span>1780</span></a></li>
-                <li class="eligibility-rail-background"><a class="eligibility-year-range" href="#law-1792" aria-label="1792 to 1794"><span>1792–1794</span></a></li>
-                <li class="eligibility-rail-turning-point"><a href="#law-scroll-1836"><span>1836</span></a></li>
-                <li><a href="#law-1837"><span>1837</span></a></li>
-                <li><a href="#law-1838"><span>1838</span></a></li>
-                <li><a href="#law-1842"><span>1842</span></a></li>
-                <li><a href="#chloe-renewal"><span>1843</span></a></li>
-                <li><a href="#law-1844-extension"><span>1844</span></a></li>
-                <li><a href="#law-1848"><span>1848</span></a></li>
-                <li><a href="#law-1853"><span>1853</span></a></li>
-                <li><a href="#law-1855"><span>1855</span></a></li>
-                <li><a href="#law-1878"><span>1878</span></a></li>
-                <li><a href="#esther-1905" aria-label="1905 special act for Esther Damon"><span>1905</span></a></li>
-              </ol>
-            </div>
-          </nav>
-          <nav class="widow-thread-key" aria-label="Follow a widow’s story">
-            <ul role="list">
-              <li data-widow-thread="dinah"><a href="#widow-comparison">Dinah Van Cleef</a></li>
-              <li data-widow-thread="chloe"><a href="#mccullar-marriage">Chloe McCullar</a></li>
-              <li data-widow-thread="pamela"><a href="#samuel-allen-death">Pamela Allen</a></li>
-              <li data-widow-thread="rebecca"><a href="#richard-goode-death">Rebecca Goode</a></li>
-              <li data-widow-thread="esther"><a href="#damon-marriage">Esther Damon</a></li>
-            </ul>
-          </nav>
+        </div>
+      </header>
+
+      <aside class="widow-thread-key" aria-label="Widow timeline key">
+        <ul role="list">
+          <li data-widow-thread="dinah">Dinah Van Cleef</li>
+          <li data-widow-thread="chloe">Chloe McCullar</li>
+          <li data-widow-thread="pamela">Pamela Allen</li>
+          <li data-widow-thread="rebecca">Rebecca Goode</li>
+          <li data-widow-thread="esther">Esther Damon</li>
+          <li data-widow-thread="catharine">Catharine Oakley</li>
+          <li data-widow-thread="mary">Mary Walden</li>
+        </ul>
+      </aside>
+      <div class="widow-thread-rails" aria-hidden="true">
+        <span data-widow-thread="dinah"></span>
+        <span data-widow-thread="chloe"></span>
+        <span data-widow-thread="pamela"></span>
+        <span data-widow-thread="rebecca"></span>
+        <span data-widow-thread="esther"></span>
+        <span data-widow-thread="catharine"></span>
+        <span data-widow-thread="mary"></span>
+      </div>
+
+      <div class="section story-prologue" data-scroll-chapter data-scroll-reveal>
+        <div class="story-opening">
           <div class="story-opening-lead">
             <article class="opening-beat chronology-beat chronology-story-date" id="war-begins">
               <span class="chronology-year chronology-year-range">1775–78</span>
               <div>
                 <h2 class="story-lead">Service and marriage dates would matter decades later</h2>
                 <p>Years after the war, widows would be asked when they married and when their husbands served. Those dates could determine which pension law they could claim under.</p>
-                <p>Noah Damon’s first recorded term began April 19, 1775, the day of Lexington and Concord. William McCullar reported enlisting that June and again on June 20, 1777, for a three-year term he said he completed. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=8" target="_blank" rel="noopener noreferrer">William’s service</a> · <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">Noah’s service record</a></p>
-                <p id="wartime-marriages">Rebecca Goode recalled marrying around the start of the war. Pamela Allen dated her marriage to Oct. 3, 1777. Dinah and Garret Van Cleef’s family record gives Jan. 1, 1778. Witnesses described Garret serving in separate militia tours from 1776 to as late as 1782. His pension record credits 21 months. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=3" target="_blank" rel="noopener noreferrer">Rebecca’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=4" target="_blank" rel="noopener noreferrer">Pamela’s testimony</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=9" target="_blank" rel="noopener noreferrer">Dinah’s marriage record</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=12" target="_blank" rel="noopener noreferrer">Garret’s later service</a></p>
+                <ul class="wartime-events" id="wartime-marriages" role="list">
+                  <li class="widow-thread-start" data-widow-thread="esther"><strong>April 19, 1775.</strong> Noah Damon’s first recorded term began on the day of Lexington and Concord. <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">Noah’s service record</a></li>
+                  <li class="widow-thread-start" data-widow-thread="rebecca"><strong>Around the start of the war.</strong> Rebecca Goode recalled marrying around this time. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=3" target="_blank" rel="noopener noreferrer">Rebecca’s declaration</a></li>
+                  <li class="widow-thread-start" data-widow-thread="chloe"><strong>June 1775.</strong> William McCullar reported enlisting that June and again on June 20, 1777, for a three-year term he said he completed. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=8" target="_blank" rel="noopener noreferrer">William’s service</a></li>
+                  <li class="widow-thread-start" data-widow-thread="catharine"><strong>Summer 1775.</strong> Catharine Oakley’s declaration dates William Douglass’s first enlistment to that summer. She married him on Jan. 1, 1778. She recalled that he returned to service after their marriage. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=21" target="_blank" rel="noopener noreferrer">Catharine’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=23" target="_blank" rel="noopener noreferrer">Church marriage record</a></li>
+                  <li class="widow-thread-start" data-widow-thread="dinah"><strong>1776.</strong> Witnesses described Garret Van Cleef serving in separate militia tours from 1776 to as late as 1782. His pension record credits 21 months. He and Dinah married Jan. 1, 1778, according to the family record. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=9" target="_blank" rel="noopener noreferrer">Dinah’s marriage record</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=12" target="_blank" rel="noopener noreferrer">Garret’s later service</a></li>
+                  <li class="widow-thread-start" data-widow-thread="mary"><strong>April 2, 1777.</strong> A Connecticut comptroller’s record gives this as the start of Andrew Baker’s service. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=13" target="_blank" rel="noopener noreferrer">Connecticut service record</a></li>
+                  <li class="widow-thread-start" data-widow-thread="pamela"><strong>Oct. 3, 1777.</strong> Pamela Allen gave this as the date of her marriage to Samuel. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=4" target="_blank" rel="noopener noreferrer">Pamela’s testimony</a></li>
+                </ul>
               </div>
             </article>
             <div class="opening-beat chronology-beat chronology-law-header" id="law-in-opening" data-scroll-step="first-provision">
               <time class="chronology-year" datetime="1780-08-24">1780</time>
               <div>
                 <h2 class="story-lead">Congress first authorizes widow pensions</h2>
-                <p>Three years before the Revolutionary War ended, the Continental Congress offered seven years of half pay to eligible widows of officers who died in service. That provision was for deaths in service. All five husbands whose families the main story follows survived the war. The date of the first widow pension payment remains unknown. <a href="https://www.archives.gov/files/research/microfilm/m804.pdf#page=3" target="_blank" rel="noopener noreferrer">National Archives guide</a></p>
+                <p>Three years before the Revolutionary War ended, the Continental Congress offered seven years of half pay to eligible widows of officers who died in service. That provision was for deaths in service. Most of the husbands whose families we follow survived the war. Mary Walden lost her first husband in battle the following year. The date of the first widow pension payment remains unknown. <a href="https://www.archives.gov/files/research/microfilm/m804.pdf#page=3" target="_blank" rel="noopener noreferrer">National Archives guide</a></p>
               </div>
             </div>
+            <article class="opening-beat chronology-beat chronology-story-date" id="walden-first-marriage" data-widow-thread="mary">
+              <time class="chronology-year" datetime="1781-01-10">1781</time>
+              <div>
+                <h3><span class="story-date-label">Jan. 10</span> Mary marries Andrew Baker</h3>
+                <p>Mary gave this date in her declaration. Andrew’s sister Eunice testified that she saw them marry. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=5" target="_blank" rel="noopener noreferrer">Mary’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=8" target="_blank" rel="noopener noreferrer">Eunice’s testimony</a></p>
+              </div>
+            </article>
             <article class="opening-beat chronology-beat chronology-story-date" id="moon-wartime-death">
               <time class="chronology-year" datetime="1781">1781</time>
               <div>
                 <h3>Jacob Moon is killed in battle</h3>
                 <p>Ann Hancock’s pension file records that her first husband, Jacob Moon, was killed at Guilford Court House. Her file, W-4691, is one of the 8,368 plotted. It documents a pension under the 1836 law, decades after his death. The chart measures pension dates and does not count wartime deaths. <a href="https://catalog.archives.gov/id/196271450?objectPage=114" target="_blank" rel="noopener noreferrer">Ann’s pension file</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date" id="walden-fort-griswold" data-widow-thread="mary">
+              <time class="chronology-year" datetime="1781-09-06">1781</time>
+              <div>
+                <h3><span class="story-date-label">Sept. 6</span> Andrew Baker is killed defending Fort Griswold</h3>
+                <p>Mary said Andrew returned to fight as a volunteer when the fort was attacked. They had been married less than eight months. She described being left without means of support. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">Mary’s account</a></p>
+                <div class="timeline-source-pages">
+                  <figure class="timeline-source-page">
+                    <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">
+                      <img src="./assets/mary-walden-declaration.jpg" width="1052" height="1650" alt="Handwritten declaration in which Mary Walden describes Andrew Baker volunteering at Fort Griswold" loading="lazy" decoding="async" />
+                      <span>Mary’s sworn declaration · Page 4</span>
+                    </a>
+                  </figure>
+                </div>
               </div>
             </article>
             <article class="opening-beat chronology-beat chronology-story-date" id="mccullar-marriage" data-widow-thread="chloe">
@@ -107,7 +129,7 @@
               <time class="chronology-year" datetime="1783-09-03">1783</time>
               <div>
                 <h2 class="story-lead">The war ends</h2>
-                <p>The conflict that began in 1775 was over. Pension claims continued for generations. We trace those claims in <strong>8,368 surviving files</strong> and follow five widows through the pension system.</p>
+                <p>The conflict that began in 1775 was over. Pension claims continued for generations. We trace those claims in <strong>8,368 surviving files</strong> and follow seven widows through the pension system.</p>
               </div>
             </div>
             <div class="opening-beat chronology-beat chronology-law-header" id="law-1792" data-scroll-step="claims-reopen">
@@ -119,7 +141,7 @@
             </div>
           </div>
         </div>
-      </header>
+      </div>
 
       <section class="section period-section" id="periods" aria-labelledby="pension-periods-title">
         <div class="section-heading narrative-heading">
@@ -157,6 +179,13 @@
                 <p>Garret died on July 22. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=4" target="_blank" rel="noopener noreferrer">Dinah’s declaration</a></p>
               </div>
             </article>
+            <article class="chronology-beat chronology-story-date" id="walden-second-widowhood" data-widow-thread="mary">
+              <time class="chronology-year" datetime="1825-09">1825</time>
+              <div>
+                <h4><span class="story-date-label">September</span> Mary is widowed a second time</h4>
+                <p>Mary recalled marrying Isaac Walden about four years and five months after Andrew’s death. She and a witness placed Isaac’s death in September 1825, giving different days. In 1837, another witness said she depended on friends and the town for support. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=5" target="_blank" rel="noopener noreferrer">Mary’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=15" target="_blank" rel="noopener noreferrer">Testimony about Isaac’s death</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=16" target="_blank" rel="noopener noreferrer">Testimony about Mary’s circumstances</a></p>
+              </div>
+            </article>
             <article class="chronology-beat chronology-story-date" id="backdated-starts">
               <time class="chronology-year" datetime="1831">1831</time>
               <div>
@@ -164,11 +193,25 @@
                 <p>William McCullar died in February. The certificates for Dinah, Pamela, and Rebecca all give March 4 as their benefit start, a date set under a law Congress would pass in 1836. That earlier date is where all three dots begin in the <a href="#findings">benefit-start chart</a>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">Chloe’s application</a></p>
               </div>
             </article>
+            <article class="chronology-beat chronology-story-date" id="oakley-douglass-death" data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1832-03-01">1832</time>
+              <div>
+                <h4><span class="story-date-label">March 1</span> Catharine’s first husband dies</h4>
+                <p>William Douglass died on March 1, 1832. Officials later used that day as the benefit start for Catharine’s award on his service. It is also the start used for her dot in the <a href="#findings">scatter plot</a>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=37" target="_blank" rel="noopener noreferrer">Pension roll entry</a></p>
+              </div>
+            </article>
             <article class="chronology-beat chronology-story-date" id="damon-marriage" data-widow-thread="esther">
               <time class="chronology-year" datetime="1835-09-06">1835</time>
               <div>
                 <h4><span class="story-date-label">Sept. 6</span> Esther and Noah Damon marry</h4>
                 <p>They married in Bridgewater, Vermont, on Sept. 6. Esther was 21 and Noah was about 75. Her mother said the town agreed to support Noah alone, Esther worked to support herself, and the town took some of Esther’s savings for his expenses. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">Esther’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=10" target="_blank" rel="noopener noreferrer">Her mother’s testimony</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="oakley-second-widowhood" data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1835">1835</time>
+              <div>
+                <h4><span class="story-date-label">1833–35 in the file</span> Catharine remarries and is widowed again</h4>
+                <p>Her 1837 declaration dates her marriage to William Oakley to 1834 and his death to 1835. Her 1855 declaration gives 1833 and 1834. Both accounts place her second widowhood before the July 1836 pension law. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=22" target="_blank" rel="noopener noreferrer">1837 declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=17" target="_blank" rel="noopener noreferrer">1855 declaration</a></p>
               </div>
             </article>
             <article class="scroll-step law-scroll-turn chronology-beat chronology-law-header" id="law-scroll-1836" data-scroll-step="law-1836">
@@ -211,6 +254,20 @@
               <div>
                 <h3>Widowed again after remarriage</h3>
                 <p class="law-rule">Under the March 3 amendment, remarried women could qualify if widowed again by July 4, 1836. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg187.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="walden-first-certificate" data-widow-thread="mary">
+              <time class="chronology-year" datetime="1837">1837</time>
+              <div>
+                <h4><span class="story-date-label">April 29–June 27</span> Mary files and receives a certificate</h4>
+                <p>Mary filed under the 1836 law on April 29 and officials issued her certificate on June 27 at $80 a year. Andrew had died almost 56 years before the certificate. The <a href="#findings">scatter plot</a> measures <strong>6.32 years</strong> from her backdated benefit start of March 4, 1831. From her declaration to the certificate, the interval was <strong>59 days</strong>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">Sworn declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=3" target="_blank" rel="noopener noreferrer">Certificate entry</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="oakley-first-award" data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1837">1837</time>
+              <div>
+                <h4><span class="story-date-label">May 12–July 10</span> Catharine’s first widow pension is awarded</h4>
+                <p>She applied on May 12 on William Douglass’s service. Officials issued a $30-a-year certificate on July 10 under the 1836 law. Later that month, the Secretary of War decided that the pension William Oakley had drawn while he was married to Catharine should not reduce her widow’s award on Douglass’s service. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=21" target="_blank" rel="noopener noreferrer">Sworn declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=80" target="_blank" rel="noopener noreferrer">First certificate</a> · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00365_00_00-066-0126-0000/pdf/SERIALSET-00365_00_00-066-0126-0000.pdf#page=109" target="_blank" rel="noopener noreferrer">The War Department decision</a></p>
               </div>
             </article>
             <article class="chronology-beat chronology-landmark chronology-story-date" id="widow-comparison" data-widow-thread="dinah">
@@ -362,6 +419,13 @@
               <div>
                 <h4><span class="story-date-label">March 30</span> A Senate report records the hold on Pamela’s claim</h4>
                 <p>A Senate report dated March 30 says the Pension Office had suspended her claim. The committee found that witnesses had established six months of Samuel’s service, with the evidence of his other service inconclusive. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00359_00_00-060-0337-0000/pdf/SERIALSET-00359_00_00-060-0337-0000.pdf" target="_blank" rel="noopener noreferrer">Senate report</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="walden-child-payment" data-widow-thread="mary">
+              <time class="chronology-year" datetime="1840-04-10">1840</time>
+              <div>
+                <h4><span class="story-date-label">April 10</span> The Treasury confirms a payment to Mary’s child</h4>
+                <p>An April 10 letter says that a child of Mary Walden, by then deceased, had been paid an outstanding amount from her pension. The letter records the period covered but gives no date for the payment itself. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=11" target="_blank" rel="noopener noreferrer">Treasury letter</a></p>
               </div>
             </article>
           </div>
@@ -626,6 +690,28 @@
                 </div>
               </div>
             </article>
+            <article class="chronology-beat chronology-story-date" id="oakley-second-award" data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1857">1857</time>
+              <div>
+                <h4><span class="story-date-label">Nov. 28–Dec. 4</span> Catharine is awarded a second widow pension</h4>
+                <p>The Secretary of the Interior approved the claim on William Oakley’s service on Nov. 28. The Dec. 4 certificate set her pension at $105.27 a year, starting Feb. 3, 1853, and deducted payments from her first award for the overlapping period. The certificate gives the award date. It does not establish when she received the money. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=70" target="_blank" rel="noopener noreferrer">Appeal decision</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=3" target="_blank" rel="noopener noreferrer">Second certificate entry</a></p>
+                <div class="timeline-source-pages">
+                  <figure class="timeline-source-page">
+                    <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=3" target="_blank" rel="noopener noreferrer">
+                      <img src="./assets/catharine-oakley-second-certificate.jpg" width="1350" height="1217" alt="Pension roll entry naming Catharine Oakley as William Oakley’s widow and noting payments under her first award" loading="lazy" decoding="async" />
+                      <span>Catharine’s second certificate entry · Page 3</span>
+                    </a>
+                  </figure>
+                </div>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="oakley-first-award-revised" data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1858-01-19">1858</time>
+              <div>
+                <h4><span class="story-date-label">Jan. 19</span> Catharine’s first award is revised</h4>
+                <p>The new certificate on Douglass’s service raised her earlier rate to $59.16 a year and ended that award where her second one began. The <a href="#findings">scatter plot</a> uses this revision, so her dot spans <strong>nearly 26 years</strong> from the 1832 benefit start. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=37" target="_blank" rel="noopener noreferrer">Plotted certificate entry</a></p>
+              </div>
+            </article>
             <article class="scroll-step chronology-beat chronology-law-header" id="law-1878" data-scroll-step="law-1878">
               <time class="chronology-year" datetime="1878">1878</time>
               <div>
@@ -710,7 +796,7 @@
           <time class="chronology-year" datetime="1905-02-28">1905</time>
           <div id="esther-damon-pension">
             <h3>Congress doubles Esther Damon’s pension</h3>
-            <p>On Feb. 28, a special act raised Esther’s own pension from <strong>$12 to $24 a month</strong>. Noah’s first service in 1775 and Esther’s death in 1906 span 131 years. She died at 92, the last Revolutionary War widow on the Pension Bureau’s roll. <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">The 1905 act</a> · <a href="https://www.govinfo.gov/content/pkg/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a/pdf/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a.pdf#page=38" target="_blank" rel="noopener noreferrer">Pension Bureau history</a></p>
+            <p>On Feb. 28, a special act raised Esther’s own pension from <strong>$12 to $24 a month</strong>. <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">The 1905 act</a></p>
             <div class="timeline-source-pages">
               <figure class="timeline-source-page">
                 <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=155" target="_blank" rel="noopener noreferrer">
@@ -719,6 +805,13 @@
                 </a>
               </figure>
             </div>
+          </div>
+        </article>
+        <article class="chronology-beat chronology-story-date" id="esther-1906" data-widow-thread="esther">
+          <time class="chronology-year" datetime="1906">1906</time>
+          <div>
+            <h4>Esther Damon dies at 92</h4>
+            <p>She was the last Revolutionary War widow on the Pension Bureau’s roll. Her death came 131 years after Noah’s first recorded service in 1775. <a href="https://www.govinfo.gov/content/pkg/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a/pdf/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a.pdf#page=38" target="_blank" rel="noopener noreferrer">Pension Bureau history</a></p>
             <a class="claim-timeline-link" href="#esther-timeline">View Esther’s full pension timeline</a>
           </div>
         </article>
