@@ -6,9 +6,10 @@ body { background: #fff; }
   --chronology-axis: max(0.6rem, calc((100vw - 1140px) / 2));
   --chronology-inset: max(2.5rem, calc((100vw - 1100px) / 2));
   --chronology-neutral: #41474f;
-  --widow-track-gap: 10px;
-  --widow-date-inset: 2.9rem;
+  --widow-track-gap: 9px;
+  --widow-date-inset: 3.5rem;
   --widow-marker-size: 0.55rem;
+  --timeline-anchor-offset: calc(var(--widow-key-height, 2.5rem) + 0.75rem);
   --chronology-year-width: clamp(4rem, 10vw, 6.75rem);
   --chronology-column-gap: clamp(0.6rem, 2.8vw, 1.75rem);
   --chronology-copy-inset: calc(var(--widow-date-inset) + var(--chronology-year-width) + var(--chronology-column-gap));
@@ -19,28 +20,32 @@ body { background: #fff; }
 .story-chronology [data-widow-thread="pamela"] { --widow-track: 3; --widow-color: #a12b70; }
 .story-chronology [data-widow-thread="rebecca"] { --widow-track: 4; --widow-color: #325a9a; }
 .story-chronology [data-widow-thread="esther"] { --widow-track: 5; --widow-color: #72518a; }
+.story-chronology [data-widow-thread="catharine"] { --widow-track: 6; --widow-color: #4e681e; }
+.story-chronology [data-widow-thread="mary"] { --widow-track: 7; --widow-color: #41464d; }
 .story-chronology [data-widow-thread] {
   --widow-track-position: calc(var(--chronology-axis) + var(--widow-track) * var(--widow-track-gap));
 }
-.story-chronology::before {
+.widow-thread-rails > span {
   position: absolute;
   z-index: 2;
-  inset-block: 0;
-  inset-inline-start: var(--chronology-axis);
-  border-inline-start: 1px solid #a8adb4;
+  inset-block-start: var(--widow-thread-start, 100%);
+  block-size: var(--widow-thread-length, 0px);
+  inset-inline-start: var(--widow-track-position);
+  border-inline-start: 2px solid var(--widow-color);
+  opacity: 0.63;
   pointer-events: none;
-  content: "";
 }
 .story-chronology > :is(#findings, #application-comparison) {
   position: relative;
   z-index: 3;
+  scroll-margin-top: var(--timeline-anchor-offset);
   box-shadow: inset 0 1px #d9d4d3, inset 0 -1px #d9d4d3;
 }
 @media (max-width: 900px) {
   .story-chronology {
     --chronology-inset: 1.25rem;
-    --widow-track-gap: 6px;
-    --widow-date-inset: 2rem;
+    --widow-track-gap: 5.5px;
+    --widow-date-inset: 2.5rem;
     --widow-marker-size: 0.4rem;
   }
 }
@@ -59,7 +64,8 @@ body { background: #fff; }
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
 }
-.chronology-beat[data-widow-thread] .chronology-year::before {
+.chronology-beat[data-widow-thread] .chronology-year::before,
+.widow-thread-start::before {
   position: absolute;
   z-index: 3;
   inset-block-start: 0.5em;
@@ -72,6 +78,19 @@ body { background: #fff; }
   background: var(--widow-color);
   transform: translate(-50%, -50%);
   content: "";
+}
+.wartime-events {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted-ink);
+}
+.widow-thread-start { position: relative; }
+.widow-thread-start::before {
+  inset-block-start: 0.65em;
+  inset-inline-start: calc(var(--widow-track-position) - var(--chronology-inset) - var(--chronology-copy-inset) + 1px);
 }
 .chronology-year-range { font-size: clamp(1rem, 2.45vw, 1.85rem); white-space: nowrap; }
 
@@ -96,9 +115,8 @@ body > footer {
 }
 
 .story-masthead {
-  border-bottom: 1px solid var(--rule);
   text-align: left;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(0.9rem, 2.5vw, 1.65rem);
 }
 .story-opening {
   width: min(1100px, 100%);
@@ -114,63 +132,68 @@ body > footer {
   text-wrap: balance;
 }
 .widow-thread-key {
-  --widow-label-inset: calc(var(--widow-date-inset) + 2.4rem);
-  margin-top: clamp(1.15rem, 3vw, 2rem);
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem clamp(0.8rem, 2vw, 1.4rem);
+  padding: 0.5rem var(--chronology-inset);
+  background: #fff;
+  border-block: 1px solid #d9d4d3;
 }
-.widow-thread-key ul { margin: 0; padding: 0; list-style: none; }
+.widow-thread-key ul {
+  display: flex;
+  flex: 1 1 34rem;
+  flex-wrap: wrap;
+  gap: 0.35rem clamp(0.75rem, 2.4vw, 1.65rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .widow-thread-key li {
   display: flex;
   align-items: center;
-  min-height: 1.9rem;
-  padding-inline-start: var(--widow-label-inset);
+  gap: 0.35rem;
+  white-space: nowrap;
+  color: var(--chronology-neutral);
+  font: 650 clamp(0.75rem, 1.5vw, 0.875rem)/1.25 var(--sans);
 }
 .widow-thread-key li::before {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: var(--widow-thread-start, auto);
-  inset-block-end: 0;
-  inset-inline-start: var(--widow-track-position);
-  width: calc(var(--chronology-inset) + var(--widow-label-inset) - var(--widow-track-position) - 0.35rem);
-  border-block-start: 2px solid var(--widow-color);
-  border-inline-start: 2px solid var(--widow-color);
-  border-start-start-radius: 0.9rem;
-  opacity: 0.63;
-  pointer-events: none;
-  content: none;
+  width: 0.85rem;
+  height: 0.16rem;
+  border-radius: 2px;
+  background: var(--widow-color);
+  content: "";
 }
-.widow-thread-key[data-rails-ready] li::before { content: ""; }
-.widow-thread-key li:is(:hover, :focus-within)::before { opacity: 1; }
-.widow-thread-key a {
-  color: var(--widow-color);
-  font: 650 0.9rem/1.25 var(--sans);
-  text-underline-offset: 0.15em;
-}
-.story-opening-lead { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.story-prologue { padding-block: clamp(0.9rem, 2.7vw, 1.8rem); }
 .story-opening-lead .chronology-beat > div { max-width: 43rem; }
-.story-title-question {
+.story-masthead .story-title-question {
   max-width: 55ch;
   margin: clamp(0.8rem, 2vw, 1.4rem) 0 0;
   color: var(--muted-ink);
   font: 450 clamp(1rem, 2.1vw, 1.4rem)/1.4 var(--sans);
 }
 .story-measure-guide {
-  width: min(34rem, 100%);
+  --date-dot-radius: 0.275rem;
+  width: min(37rem, 100%);
   margin: clamp(1rem, 2.5vw, 1.6rem) 0 0;
-  padding: 0.55rem 0.5rem 0.65rem;
-  border: 1px solid var(--line);
-}
-.story-measure-guide figcaption {
-  margin: 0 0 0.5rem;
-  color: var(--ink);
-  font: 600 1rem/1.2 var(--serif);
+  padding: 0;
+  border: 0;
+  text-align: start;
 }
 .story-measure-guide .claim-date-milestones { margin-bottom: 0.35rem; }
-.story-measure-guide .claim-date-milestones::before { top: 0.25rem; }
+.story-measure-guide .claim-date-milestones::before {
+  inset-block-start: var(--date-dot-radius);
+  inset-inline: var(--date-dot-radius) calc(100% / 3 - var(--date-dot-radius));
+}
+.story-measure-guide .claim-date-milestones li { padding-inline: 0 0.55rem; }
 .story-measure-guide .claim-date-milestones li::before {
   box-sizing: border-box;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-bottom: 0.28rem;
+  width: calc(2 * var(--date-dot-radius));
+  height: calc(2 * var(--date-dot-radius));
+  margin: 0 0 0.28rem;
   background: var(--chronology-neutral);
 }
 .story-measure-guide .claim-date-milestones strong { font-size: 0.85rem; }
@@ -179,47 +202,29 @@ body > footer {
   color: var(--muted-ink);
   font-size: 0.75rem;
 }
-.story-measure-guide .claim-date-bracket { height: 0.32rem; border-width: 1px; }
+.story-measure-guide .claim-date-bracket {
+  position: relative;
+  inset-inline-start: var(--date-dot-radius);
+  grid-column: 1 / 5;
+  height: 0.32rem;
+  border-width: 1px;
+}
 .story-measure-guide .claim-date-bracket-filing {
+  grid-column: 3 / 5;
   margin-top: 0.3rem;
   border-style: dashed;
   border-top: 0;
 }
-.story-measure-guide .claim-date-measure { font-size: 0.8rem; text-underline-offset: 0.13em; }
-.timeline-contents.eligibility-timeline {
-  width: 100%;
-  margin-top: clamp(1.25rem, 3vw, 2rem);
-  padding: 0.9rem 0 0;
-  border-block: 1px solid var(--rule);
+.story-measure-guide .claim-date-measure {
+  justify-self: start;
+  font-size: 0.8rem;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.17em;
 }
-.timeline-contents h2 { margin: 0; font: 600 clamp(1.2rem, 2.6vw, 1.6rem)/1.2 var(--serif); }
-.timeline-contents > p { margin: 0.2rem 0 0.75rem; color: var(--muted-ink); font-size: 0.95rem; }
-.timeline-contents .eligibility-rail {
-  --eligibility-year-columns: minmax(0, 1fr) minmax(5rem, 1.6fr) repeat(11, minmax(0, 1fr));
-}
-.timeline-contents .eligibility-rail a::before {
-  border: 0;
-  background: var(--chronology-neutral);
-}
-.timeline-contents .eligibility-rail-turning-point a {
-  color: var(--chronology-neutral);
-}
-.timeline-contents .eligibility-rail-turning-point a span {
-  border-color: var(--chronology-neutral);
-}
-@media (max-width: 880px) {
-  .timeline-contents .eligibility-rail { display: block; }
-  .timeline-contents .eligibility-rail ol {
-    grid-template-columns: repeat(auto-fit, minmax(4.9rem, 1fr));
-    gap: 0.4rem;
-    margin-bottom: 0.85rem;
-  }
-  .timeline-contents .eligibility-rail::after,
-  .timeline-contents .eligibility-era-label,
-  .timeline-contents .eligibility-rail :is(ol, a)::before { display: none; }
-  .timeline-contents .eligibility-rail a span { inline-size: 100%; min-block-size: 2.1rem; }
-}
-.chronology-beat[id] { scroll-margin-top: 2rem; }
+.story-measure-guide .claim-date-measure:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.chronology-beat[id],
+#periods { scroll-margin-top: var(--timeline-anchor-offset); }
 html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #application-comparison):target) {
   scroll-behavior: auto;
 }
@@ -330,7 +335,7 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
 }
 .law-scroll.scroll-ready { display: block; }
 .law-scroll .chronology-beat > div { max-width: 43rem; }
-.law-scroll .chronology-beat[id] { scroll-margin-top: 2rem; }
+.law-scroll .chronology-beat[id] { scroll-margin-top: var(--timeline-anchor-offset); }
 .law-scroll .scroll-step.chronology-beat { padding-inline-start: 0; border-inline-start: 0; }
 .law-scroll .law-rule { margin-bottom: 0.65rem; }
 .law-scroll .eligibility-date-pair { margin: 0.7rem 0 0.85rem; max-width: 25rem; }
@@ -581,10 +586,10 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
   .story-opening h1 { max-width: 19ch; }
 }
 @media (min-height: 610px) and (prefers-reduced-motion: no-preference) {
-  .story-masthead.scroll-ready .opening-beat:not(:last-child) { min-height: 25vh; }
+  .story-prologue.scroll-ready .opening-beat:not(:last-child) { min-height: 25vh; }
   .scroll-ready .scroll-graphic {
     position: sticky;
-    top: clamp(1rem, 14vh, 7rem);
+    top: max(var(--timeline-anchor-offset), clamp(1rem, 14vh, 7rem));
     z-index: 1;
   }
   .scroll-ready .scroll-steps {
@@ -604,7 +609,7 @@ html:has(:is(.chronology-beat, .claim-timeline-library figure, #findings, #appli
   .law-scroll.scroll-ready .law-scroll-turn { min-height: 27vh; }
 }
 @media (max-width: 680px) and (min-height: 610px) and (prefers-reduced-motion: no-preference) {
-  .scroll-ready .scroll-graphic { top: 0.45rem; }
+  .scroll-ready .scroll-graphic { top: var(--timeline-anchor-offset); }
   .scroll-ready .scroll-steps { padding-block: 10vh 5vh; }
   .scroll-ready .scroll-step { min-height: 24vh; }
 }
