@@ -17,7 +17,8 @@
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
   const number = new Intl.NumberFormat("en-US");
-  const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+  const ordinal = new Intl.PluralRules("en-US", { type: "ordinal" });
+  const ordinalSuffixes = { one: "st", two: "nd", few: "rd", other: "th" };
   // The index sometimes transcribes an office heading along with the widow's name.
   const locationPrefix = /^(?:New[ -](?:Hampshire|Jersey|York)|North Hampshire|(?:North|South) Carolina|Rhode Island|West Virginia|Alabama|Connecticut|Delaware|Georgia|Illinois|Indiana|Kentucky|Maine|Maryland|Massachusetts|Michigan|Missouri|New Albany|Ohio|Pennsylvania|Tennessee|Vermont|Virginia|Wisconsin|Concord|Montpelier|Burlington|Portsmouth|Philadelphia|Phila\.?|Pittsburg[h]?|Cincinnati|Cinc\.?|Cleveland|Clev\.?|Fayetteville|Indianapolis|Nashville|Albany|Chicago|Mobile|Savannah?|Trenton|Tuscaloosa|Wheeling|Wilmington|City)(?:[.,]*\s+|[.,]*$)/i;
   const key = (claim, archive) => `${claim}|${archive}`;
@@ -39,6 +40,11 @@
     let cleaned = name;
     while (locationPrefix.test(cleaned)) cleaned = cleaned.replace(locationPrefix, "");
     return cleaned;
+  }
+
+  function formatPercentile(share) {
+    const rank = Math.round(share * 1000) / 10;
+    return `${number.format(rank)}${ordinalSuffixes[ordinal.select(rank)]} percentile`;
   }
 
   async function prepare() {
@@ -233,7 +239,7 @@
             ["Benefit start date", date(item.date - item.days * millisecondsPerDay)],
             ["Certificate date", date(item.date)],
             ["Years between", item.years.toFixed(2)],
-            ["Percentile", percent.format(shorterGapShares.get(item.days))],
+            ["Gap rank", formatPercentile(shorterGapShares.get(item.days))],
           ];
       if (item.claim) rows.unshift(["File number", item.claim]);
       tooltip.querySelector("strong").textContent = point.person?.name || displayWidowName(item.name) || "Pension file";
