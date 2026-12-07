@@ -88,7 +88,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=18";
+    style.href = "./plot-opening.css?v=19";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -149,11 +149,10 @@
     const introduction = document.createElement("div");
     introduction.className = "plot-introduction";
     introduction.append(introductionHeading, roster);
-    const benefitCaption = document.createElement("p");
-    benefitCaption.className = "plot-benefit-caption";
-    benefitCaption.setAttribute("aria-hidden", "true");
-    benefitCaption.textContent =
-      `Each dot is one of ${total} pension files. The higher the dot, the longer the gap between the date benefits began on paper and the date a certificate was issued.`;
+    const benefitHeading = document.createElement("h2");
+    benefitHeading.className = "plot-benefit-heading";
+    benefitHeading.setAttribute("aria-hidden", "true");
+    benefitHeading.textContent = `Years from benefit start to certificate across ${total} pension files`;
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
@@ -171,7 +170,7 @@
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, introduction, benefitCaption, filingCopy, peopleCopy, cue, highlight, tooltip);
+    stage.append(canvas, introduction, benefitHeading, filingCopy, peopleCopy, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
@@ -394,8 +393,8 @@
       handoffContext.setTransform(scale, 0, 0, scale, 0, 0);
       const left = width < 550 ? 35 : 70;
       const right = width - (width < 550 ? 13 : 32);
-      benefitCaption.style.left = `${left}px`;
-      const top = Math.max(70, height * 0.14, benefitCaption.offsetTop + benefitCaption.offsetHeight + 12);
+      benefitHeading.style.left = `${left}px`;
+      const top = Math.max(70, height * 0.14, benefitHeading.offsetTop + benefitHeading.offsetHeight + 12);
       const bottom = height - 55;
       const column = (right - left) / periodLabels.length;
       const y = (value, measure) => {
@@ -453,7 +452,7 @@
         context.fillStyle = "#374c56";
         context.strokeStyle = "#d9d5cb";
         context.textAlign = "left";
-        context.fillText(unitLabel, left, 23);
+        if (unitLabel) context.fillText(unitLabel, left, 23);
         context.textAlign = "right";
         for (const [value, tick] of ticks) {
           const at = y(value, measure);
@@ -464,7 +463,7 @@
           context.fillText(tick, left - 6, at);
         }
       };
-      drawTicks(benefitTicks, 0, 1 - morph, "Years from benefit start to certificate");
+      drawTicks(benefitTicks, 0, 1 - morph);
       drawTicks(filingTicks, 1, morph, "Time from filing to certificate");
       context.globalAlpha = visibility;
       context.textAlign = "center";
@@ -606,9 +605,8 @@
       const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
       const filingAxes = progressBetween(step, 0.68, 0.73) * (1 - isolate);
       const benefitOpacity = mix(0.29, 0.77, entry) * (1 - morph);
-      const captionOpacity = progressBetween(step, 0.24, 0.255) * (1 - progressBetween(step, 0.33, 0.38));
-      benefitCaption.style.opacity = captionOpacity;
-      benefitCaption.setAttribute("aria-hidden", String(captionOpacity < 0.01));
+      benefitHeading.style.opacity = benefitAxes;
+      benefitHeading.setAttribute("aria-hidden", String(benefitAxes < 0.01));
       context.clearRect(0, 0, width, height);
       chartAxes(step < 0.47 ? 0 : 1, Math.max(benefitAxes, filingAxes));
 
