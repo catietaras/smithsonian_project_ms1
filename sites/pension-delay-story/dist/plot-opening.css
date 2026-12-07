@@ -70,11 +70,15 @@
   pointer-events: none;
 }
 
-.plot-roster {
+.plot-introduction {
   position: absolute;
   right: clamp(1rem, 5vw, 6rem);
   bottom: clamp(1.5rem, 6svh, 4rem);
   left: clamp(1rem, 5vw, 6rem);
+  pointer-events: none;
+}
+
+.plot-roster {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.8rem clamp(0.55rem, 1.4vw, 1.35rem);
@@ -83,6 +87,7 @@
   list-style: none;
   opacity: var(--roster-opacity, 1);
   isolation: isolate;
+  pointer-events: auto;
 }
 
 .plot-roster::before {
@@ -127,9 +132,9 @@
 }
 
 @media (max-width: 600px) {
+  .plot-introduction { bottom: 1rem; }
   .plot-roster {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    bottom: 1rem;
   }
   .plot-roster-dot { margin-bottom: 0.08rem; }
   .plot-roster .plot-roster-full { display: none; }
@@ -137,7 +142,6 @@
 }
 
 @media (max-width: 600px) and (max-height: 740px) {
-  .plot-opening-copy[data-phase="benefit"] { top: 1rem; }
   .plot-opening-copy[data-phase="benefit"] h2 { font-size: clamp(1.55rem, 6vw, 2rem); }
   .plot-roster { gap: 0.5rem 0.65rem; }
   .plot-roster p { font-size: 0.72rem; }
@@ -154,6 +158,14 @@
   opacity: var(--copy-opacity, 0);
   transform: translateY(var(--copy-offset, 0));
   pointer-events: none;
+}
+
+.plot-opening-copy[data-phase="benefit"] {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  margin-bottom: clamp(0.85rem, 2svh, 1.35rem);
 }
 
 .plot-benefit-caption {
@@ -276,12 +288,6 @@
 
 @media (max-width: 550px) {
   .plot-opening-copy { top: 2.7rem; }
-  .plot-opening-copy[data-phase="benefit"] {
-    right: 1rem;
-    left: 1rem;
-    width: auto;
-    max-width: none;
-  }
   .plot-opening-scroll-cue { display: none; }
 }
 

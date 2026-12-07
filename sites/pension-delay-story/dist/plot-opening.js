@@ -77,7 +77,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=13";
+    style.href = "./plot-opening.css?v=14";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -135,6 +135,9 @@
     const peopleCopy = makeCopy("people", "From the records to the timeline",
       "Follow each dot back to the events that shaped her pension.");
     const benefitCopy = makeCopy("benefit", "Meet the seven widows");
+    const introduction = document.createElement("div");
+    introduction.className = "plot-introduction";
+    introduction.append(benefitCopy, roster);
     const benefitCaption = document.createElement("p");
     benefitCaption.className = "plot-benefit-caption";
     benefitCaption.setAttribute("aria-hidden", "true");
@@ -156,7 +159,7 @@
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, benefitCopy, roster, benefitCaption, filingCopy, peopleCopy, cue, highlight, tooltip);
+    stage.append(canvas, introduction, benefitCaption, filingCopy, peopleCopy, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
@@ -542,7 +545,7 @@
       roster.setAttribute("aria-hidden", String(rosterOpacity < 0.01));
 
       for (const [copy, opacity, offset] of [
-        [benefitCopy, 1 - titleOut, -titleOut * height * 0.57],
+        [benefitCopy, 1 - titleOut, 0],
         [filingCopy, filingVisibility, -progressBetween(step, 0.61, 0.68) * height * 0.28],
         [peopleCopy, peopleVisibility, 0],
       ]) {
