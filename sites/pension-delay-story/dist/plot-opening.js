@@ -244,8 +244,12 @@
     const tooltip = document.createElement("div");
     tooltip.className = "plot-open-tooltip";
     tooltip.hidden = true;
-    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" hidden></p><a target="_blank" rel="noopener noreferrer">Open pension file</a>';
+    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" hidden></p>';
     const rankNote = tooltip.querySelector(".plot-open-rank-note");
+    const fileLink = document.createElement("a");
+    fileLink.textContent = "Open pension file";
+    fileLink.target = "_blank";
+    fileLink.rel = "noopener noreferrer";
     const highlight = document.createElement("span");
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
@@ -334,8 +338,13 @@
       }));
       rankNote.hidden = filingView;
       rankNote.textContent = filingView ? "" : `Longer than about ${number.format(Math.round(gapRank))}% of plotted gaps.`;
-      const page = filingView ? filing.certificate.page : item.page;
-      tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
+      if (filingView) {
+        const page = filing.certificate.page;
+        fileLink.href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
+        tooltip.append(fileLink);
+      } else {
+        fileLink.remove();
+      }
       tooltip.hidden = false;
       highlight.hidden = false;
       highlight.style.color = point.person?.color ?? (filingView ? filingColor : point.color);
