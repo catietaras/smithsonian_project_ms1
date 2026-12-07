@@ -51,9 +51,12 @@
     copy.dataset.phase = phase;
     const title = document.createElement("h2");
     title.textContent = heading;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = description;
-    copy.append(title, paragraph);
+    copy.append(title);
+    if (description) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = description;
+      copy.append(paragraph);
+    }
     return copy;
   }
 
@@ -74,7 +77,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=12";
+    style.href = "./plot-opening.css?v=13";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -131,8 +134,12 @@
       `In ${matched} files, a filing date could be matched to a certificate. The other dots fade. In ${differentCertificateCount} of the matched files, this measure uses a different certificate from the same file.`);
     const peopleCopy = makeCopy("people", "From the records to the timeline",
       "Follow each dot back to the events that shaped her pension.");
-    const benefitCopy = makeCopy("benefit", "Meet the seven widows",
-      `In ${total} pension files, we can measure the time from the date benefits counted to the date a certificate was issued.`);
+    const benefitCopy = makeCopy("benefit", "Meet the seven widows");
+    const benefitCaption = document.createElement("p");
+    benefitCaption.className = "plot-benefit-caption";
+    benefitCaption.setAttribute("aria-hidden", "true");
+    benefitCaption.textContent =
+      `In ${total} pension files, we can measure the time from the date benefits counted to the date a certificate was issued.`;
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
@@ -149,7 +156,7 @@
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, benefitCopy, roster, filingCopy, peopleCopy, cue, highlight, tooltip);
+    stage.append(canvas, benefitCopy, roster, benefitCaption, filingCopy, peopleCopy, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
@@ -306,7 +313,8 @@
       handoffContext.setTransform(scale, 0, 0, scale, 0, 0);
       const left = width < 550 ? 35 : 70;
       const right = width - (width < 550 ? 13 : 32);
-      const top = Math.max(70, height * 0.14);
+      benefitCaption.style.left = `${left}px`;
+      const top = Math.max(70, height * 0.14, benefitCaption.offsetTop + benefitCaption.offsetHeight + 12);
       const bottom = height - 55;
       const column = (right - left) / periodLabels.length;
       const y = (value, measure) => {
@@ -513,6 +521,9 @@
       const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
       const filingAxes = progressBetween(step, 0.68, 0.73) * (1 - isolate);
       const benefitOpacity = mix(0.29, 0.77, entry) * (1 - morph);
+      const captionOpacity = progressBetween(step, 0.24, 0.255) * (1 - progressBetween(step, 0.33, 0.38));
+      benefitCaption.style.opacity = captionOpacity;
+      benefitCaption.setAttribute("aria-hidden", String(captionOpacity < 0.01));
       context.clearRect(0, 0, width, height);
       chartAxes(step < 0.47 ? 0 : 1, Math.max(benefitAxes, filingAxes));
 
