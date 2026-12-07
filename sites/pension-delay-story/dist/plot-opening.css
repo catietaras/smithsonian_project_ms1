@@ -334,12 +334,8 @@
   display: none;
 }
 
-.plot-opening-stage:has(.plot-open-tooltip[data-measure="benefit"]:not([hidden])) {
-  z-index: 4;
-}
-
 .plot-open-tooltip[data-measure="benefit"] {
-  width: min(16.5rem, calc(100% - 3.5rem));
+  width: min(18rem, calc(100% - 3.5rem));
   overflow-wrap: anywhere;
 }
 

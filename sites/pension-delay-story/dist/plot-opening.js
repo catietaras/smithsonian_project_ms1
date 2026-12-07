@@ -99,7 +99,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=24";
+    style.href = "./plot-opening.css?v=25";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -302,6 +302,7 @@
     function closeTooltip() {
       clearTimeout(hideTimer);
       tooltip.hidden = true;
+      handoff.style.clipPath = "";
       highlight.hidden = true;
       selectedPoint = undefined;
       selectedMeasure = null;
@@ -372,9 +373,21 @@
         markerX <= x - gap || markerX >= x + width + gap ||
         markerY <= y - gap || markerY >= y + height + gap;
       const clearOfSelection = positions.filter((position) => clearsDot(position, dotX, dotY, clearance));
-      return clearOfSelection.find((position) => featuredPoints.every((point) =>
+      const clearPosition = clearOfSelection.find((position) => featuredPoints.every((point) =>
         point === selectedPoint || clearsDot(position, point.ringX, point.ringY, 14)
-      )) ?? clearOfSelection[0] ?? positions[0];
+      ));
+      const position = clearPosition ?? clearOfSelection[0] ?? positions[0];
+      handoff.style.clipPath = "";
+      if (!clearPosition) {
+        // The rings are painted on a fixed layer above the chart.
+        const stageBounds = stage.getBoundingClientRect();
+        const boxLeft = stageBounds.left + position[0];
+        const boxTop = stageBounds.top + position[1];
+        const boxRight = boxLeft + width;
+        const boxBottom = boxTop + height;
+        handoff.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${boxLeft}px ${boxTop}px, ${boxRight}px ${boxTop}px, ${boxRight}px ${boxBottom}px, ${boxLeft}px ${boxBottom}px, ${boxLeft}px ${boxTop}px)`;
+      }
+      return position;
     }
 
     function positionTooltip() {
