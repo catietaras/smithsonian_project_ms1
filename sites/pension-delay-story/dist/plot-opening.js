@@ -17,6 +17,9 @@
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
   const number = new Intl.NumberFormat("en-US");
+  const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+  // The index sometimes transcribes an office heading along with the widow's name.
+  const locationPrefix = /^(?:New[ -](?:Hampshire|Jersey|York)|North Hampshire|(?:North|South) Carolina|Rhode Island|West Virginia|Alabama|Connecticut|Delaware|Georgia|Illinois|Indiana|Kentucky|Maine|Maryland|Massachusetts|Michigan|Missouri|New Albany|Ohio|Pennsylvania|Tennessee|Vermont|Virginia|Wisconsin|Concord|Montpelier|Burlington|Portsmouth|Philadelphia|Phila\.?|Pittsburg[h]?|Cincinnati|Cinc\.?|Cleveland|Clev\.?|Fayetteville|Indianapolis|Nashville|Albany|Chicago|Mobile|Savannah?|Trenton|Tuscaloosa|Wheeling|Wilmington|City)(?:[.,]*\s+|[.,]*$)/i;
   const key = (claim, archive) => `${claim}|${archive}`;
   const clamp = (value) => Math.min(Math.max(value, 0), 1);
   const mix = (a, b, step) => a + (b - a) * step;
@@ -30,6 +33,12 @@
     });
     colorPensionFiles(points, summarizeGaps(points));
     return points;
+  }
+
+  function displayWidowName(name = "") {
+    let cleaned = name;
+    while (locationPrefix.test(cleaned)) cleaned = cleaned.replace(locationPrefix, "");
+    return cleaned;
   }
 
   async function prepare() {
@@ -74,7 +83,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=16";
+    style.href = "./plot-opening.css?v=17";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -116,6 +125,11 @@
     }
 
     const total = number.format(benefitPoints.length);
+    const shorterGapShares = new Map();
+    const sortedBenefitDays = benefitPoints.map(({ days }) => days).sort((a, b) => a - b);
+    sortedBenefitDays.forEach((gap, index) => {
+      if (!shorterGapShares.has(gap)) shorterGapShares.set(gap, index / sortedBenefitDays.length);
+    });
     const matched = number.format(records.length);
     const days = records.map((record) => record.days).sort((a, b) => a - b);
     const median = (days[Math.floor((days.length - 1) / 2)] + days[Math.floor(days.length / 2)]) / 2;
@@ -146,7 +160,7 @@
     const tooltip = document.createElement("div");
     tooltip.className = "plot-open-tooltip";
     tooltip.hidden = true;
-    tooltip.innerHTML = '<strong></strong><p aria-live="polite"></p><a target="_blank" rel="noopener noreferrer">Open pension file</a>';
+    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><a target="_blank" rel="noopener noreferrer">Open pension file</a>';
     const highlight = document.createElement("span");
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
@@ -213,11 +227,25 @@
       const { item, filing } = point;
       const filingView = selectedMeasure === 1;
       const date = (value) => fullDate.format(new Date(value));
-      const dateRows = filingView
-        ? [`Filed: ${date(filing.filing.date)}`, `Certificate: ${date(filing.certificate.date)}`, `${number.format(filing.days)} days from filing to certificate`]
-        : [`Benefits counted from: ${date(item.date - item.days * millisecondsPerDay)}`, `Certificate: ${date(item.date)}`, `${item.years.toFixed(2)} years from benefit start to certificate`];
-      tooltip.querySelector("strong").textContent = point.person?.name || item.name || `Pension file ${item.claim}`;
-      tooltip.querySelector("p").textContent = dateRows.join("\n");
+      const rows = filingView
+        ? [["Filed", date(filing.filing.date)], ["Certificate date", date(filing.certificate.date)], ["Days between", number.format(filing.days)]]
+        : [
+            ["Benefit start date", date(item.date - item.days * millisecondsPerDay)],
+            ["Certificate date", date(item.date)],
+            ["Years between", item.years.toFixed(2)],
+            ["Percentile", percent.format(shorterGapShares.get(item.days))],
+          ];
+      if (item.claim) rows.unshift(["File number", item.claim]);
+      tooltip.querySelector("strong").textContent = point.person?.name || displayWidowName(item.name) || "Pension file";
+      tooltip.querySelector("dl").replaceChildren(...rows.map(([label, value]) => {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        const detail = document.createElement("dd");
+        term.textContent = label;
+        detail.textContent = value;
+        row.append(term, detail);
+        return row;
+      }));
       const page = filingView ? filing.certificate.page : item.page;
       tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
       tooltip.hidden = false;
