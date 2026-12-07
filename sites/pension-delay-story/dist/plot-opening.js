@@ -256,7 +256,7 @@
         return row;
       }));
       rankNote.hidden = filingView;
-      rankNote.textContent = filingView ? "" : `Longer than about ${percent.format(shorterGapShare)} of gaps in this plot.`;
+      rankNote.textContent = filingView ? "" : `Longer than about ${percent.format(shorterGapShare)} of plotted gaps.`;
       const page = filingView ? filing.certificate.page : item.page;
       tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
       tooltip.hidden = false;
