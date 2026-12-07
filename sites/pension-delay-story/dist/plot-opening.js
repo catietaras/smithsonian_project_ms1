@@ -166,7 +166,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=28";
+    style.href = "./plot-opening.css?v=29";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -386,6 +386,7 @@
       const { item, filing } = point;
       const filingView = selectedMeasure === 1;
       tooltip.dataset.measure = filingView ? "filing" : "benefit";
+      tooltip.style.setProperty("--record-ink", point.person?.color ?? "var(--story-law)");
       const gapRank = Math.round(shorterGapShares.get(item.days) * 1000) / 10;
       const date = (value) => fullDate.format(new Date(value));
       const benefitStart = new Date(item.date - item.days * millisecondsPerDay);
