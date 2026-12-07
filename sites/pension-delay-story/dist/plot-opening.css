@@ -245,6 +245,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.plot-open-rank-note {
+  margin: 0.4rem 0 0.55rem;
+  color: #61584f;
+}
+
 .plot-open-highlight {
   position: absolute;
   z-index: 1;

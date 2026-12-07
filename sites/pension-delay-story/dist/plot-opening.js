@@ -17,6 +17,7 @@
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
   const number = new Intl.NumberFormat("en-US");
+  const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
   const ordinal = new Intl.PluralRules("en-US", { type: "ordinal" });
   const ordinalSuffixes = { one: "st", two: "nd", few: "rd", other: "th" };
   // The index sometimes transcribes an office heading along with the widow's name.
@@ -89,7 +90,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=17";
+    style.href = "./plot-opening.css?v=18";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -166,7 +167,8 @@
     const tooltip = document.createElement("div");
     tooltip.className = "plot-open-tooltip";
     tooltip.hidden = true;
-    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><a target="_blank" rel="noopener noreferrer">Open pension file</a>';
+    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" hidden></p><a target="_blank" rel="noopener noreferrer">Open pension file</a>';
+    const rankNote = tooltip.querySelector(".plot-open-rank-note");
     const highlight = document.createElement("span");
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
@@ -232,6 +234,7 @@
       selectedMeasure = point.person ? featuredMeasure : inspectMeasure;
       const { item, filing } = point;
       const filingView = selectedMeasure === 1;
+      const shorterGapShare = shorterGapShares.get(item.days);
       const date = (value) => fullDate.format(new Date(value));
       const rows = filingView
         ? [["Filed", date(filing.filing.date)], ["Certificate date", date(filing.certificate.date)], ["Days between", number.format(filing.days)]]
@@ -239,7 +242,7 @@
             ["Benefit start date", date(item.date - item.days * millisecondsPerDay)],
             ["Certificate date", date(item.date)],
             ["Years between", item.years.toFixed(2)],
-            ["Gap rank", formatPercentile(shorterGapShares.get(item.days))],
+            ["Gap rank", formatPercentile(shorterGapShare)],
           ];
       if (item.claim) rows.unshift(["File number", item.claim]);
       tooltip.querySelector("strong").textContent = point.person?.name || displayWidowName(item.name) || "Pension file";
@@ -252,6 +255,8 @@
         row.append(term, detail);
         return row;
       }));
+      rankNote.hidden = filingView;
+      rankNote.textContent = filingView ? "" : `Longer than about ${percent.format(shorterGapShare)} of gaps in this plot.`;
       const page = filingView ? filing.certificate.page : item.page;
       tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
       tooltip.hidden = false;
