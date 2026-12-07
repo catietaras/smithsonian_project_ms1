@@ -153,7 +153,7 @@
     const benefitHeading = document.createElement("h2");
     benefitHeading.className = "plot-benefit-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
-    benefitHeading.textContent = "Pension certificates typically came about three and a half years after benefits began on paper.";
+    benefitHeading.textContent = "Widows’ pension awards typically reached back about 3.5 years";
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
