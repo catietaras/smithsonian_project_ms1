@@ -167,21 +167,12 @@
   position: absolute;
   top: 1rem;
   right: 1rem;
-  max-width: 64ch;
   margin: 0;
   color: #28241f;
-  pointer-events: none;
-}
-
-.plot-benefit-heading h2 {
-  margin: 0;
   font: 500 clamp(1.25rem, 2.6vw, 2.2rem)/1.1 var(--serif, Georgia);
   letter-spacing: -0.025em;
-}
-
-.plot-benefit-heading p {
-  margin: 0.4rem 0 0;
-  font: 500 clamp(0.85rem, 1.4vw, 1rem)/1.3 var(--sans, system-ui);
+  text-wrap: balance;
+  pointer-events: none;
 }
 
 .plot-benefit-heading[aria-hidden="true"] {

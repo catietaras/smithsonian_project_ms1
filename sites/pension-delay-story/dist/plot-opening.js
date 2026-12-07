@@ -88,7 +88,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=20";
+    style.href = "./plot-opening.css?v=21";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -149,14 +149,10 @@
     const introduction = document.createElement("div");
     introduction.className = "plot-introduction";
     introduction.append(introductionHeading, roster);
-    const benefitHeading = document.createElement("div");
+    const benefitHeading = document.createElement("h2");
     benefitHeading.className = "plot-benefit-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
-    const benefitTitle = document.createElement("h2");
-    benefitTitle.textContent = "How did the seven widows’ pension gaps compare?";
-    const benefitSubtitle = document.createElement("p");
-    benefitSubtitle.textContent = `Each dot represents one of ${total} pension files.`;
-    benefitHeading.append(benefitTitle, benefitSubtitle);
+    benefitHeading.textContent = "How did the seven widows’ pension gaps compare?";
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
@@ -487,7 +483,12 @@
         context.fill();
       });
       context.fillStyle = "#374c56";
-      context.fillText("Longer gaps", legendStart + 45, bottom + 39);
+      const longerLabel = "Longer gaps";
+      const longerLabelX = legendStart + 45;
+      context.fillText(longerLabel, longerLabelX, bottom + 39);
+      const countX = longerLabelX + context.measureText(longerLabel).width + 16;
+      context.fillStyle = "#61584f";
+      context.fillText(`${total} pension files`, countX, bottom + 39);
       if (morph > 0) {
         context.globalAlpha = morph * visibility;
         context.strokeStyle = "#854342";
