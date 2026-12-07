@@ -38,6 +38,26 @@
   const ordinalSuffixes = { one: "st", two: "nd", few: "rd", other: "th" };
   // The index sometimes transcribes an office heading along with the widow's name.
   const locationPrefix = /^(?:New[ -](?:Hampshire|Jersey|York)|North Hampshire|(?:North|South) Carolina|Rhode Island|West Virginia|Alabama|Connecticut|Delaware|Georgia|Illinois|Indiana|Kentucky|Maine|Maryland|Massachusetts|Michigan|Missouri|New Albany|Ohio|Pennsylvania|Tennessee|Vermont|Virginia|Wisconsin|Concord|Montpelier|Burlington|Portsmouth|Philadelphia|Phila\.?|Pittsburg[h]?|Cincinnati|Cinc\.?|Cleveland|Clev\.?|Fayetteville|Indianapolis|Nashville|Albany|Chicago|Mobile|Savannah?|Trenton|Tuscaloosa|Wheeling|Wilmington|City)(?:[.,]*\s+|[.,]*$)/i;
+  const benefitHeadingPrefix = /^(?:Rhode[ .-]+Island|R\.?[ ]+Island|York[ .-]+City|N\.?[ .-]+York|N\.?Y\.?|N\.?H(?:amp)?\.?|Mass\.?|Penn(?:a)?\.?|Phil(?:ad)?\.?|Richmond|Bellows Falls|Island|Agency|Report(?:ed)?|Repd?\.?|Record|Pensions?|Mrs\.?|Miss\.?)(?:[.,]*\s+|[.,]*$)/iu;
+  const officeWord = /\b(?:agency|agent|arrears|certificate|city|claim|clerk|county|department|district|file|former|heirs?|island|office|pensions?|rep|reported|state|wid|widow|wife|died|mrs|comm|conc)\b/iu;
+  const officeSuffix = /(?:^|\s)(?:Albany|Co|Con(?:n)?|Mass|N\.?[ ]?[HYJ]|Pa|Phil(?:ad)?|Va)\.?$/iu;
+  const unclearEnding = /\s(?:Ke|Mad|Maf|Mah|Map|Maz|Pen|Res)$/iu;
+  const nameWord = /^\p{L}[\p{L}\p{M}]*(?:['’-]\p{L}[\p{L}\p{M}]*)*$/u;
+  // A conservative screen for OCR candidates. Unclear readings use the original W identifier.
+  const widowGivenNames = new Set(`
+    Abby Abiah Abigail Achsah Adah Agnes Alice Amanda Amelia Amy Angelica Ann Anna Annah Anne Annis Asenath Avis Azubah
+    Barbara Bathsheba Bethia Bethiah Betsey Betsy Betty Bridget Caroline Carrie Catharine Catherine Cathy Cecilia Celia
+    Charity Charlotte Chloe Christiana Christina Clarissa Comfort Cynthia Deborah Delia Desire Diana Dinah Dolly Dorcas
+    Dorothy Drusilla Edith Eleanor Eliza Elizabeth Elizabetta Ellen Emilia Emily Emma Ester Esther Eunice Eve Experience
+    Fanny Frances Franky Freelove Grace Hannah Harriet Hebe Helena Henrietta Hepsibah Hester Huldah Hulda Irene Isabel
+    Isabella Jane Janet Jemima Jerusha Joanna Johanna Judith Julia Juliana Katharine Keziah Levina Linda Lois Louisa
+    Lovina Lucinda Lucretia Lucy Lydia Mabel Magdalen Magdalena Magdalene Malinda Marcy Margaret Margaretta Maria Marian
+    Marion Martha Mary Matilda Mehitable Mercy Meriam Milly Mindwell Miriam Molly Nabby Nancy Naomi Nelly Olive Olivia
+    Pamela Pamelia Patience Patsey Patsy Patty Peggy Penelope Phebe Phoebe Polly Priscilla Prudence Rachael Rachel Rebecca
+    Relief Rhoda Rosanna Roxana Ruth Ruthsheba Sabra Sally Salome Sara Sarah Savina Sheba Sibbel Sibel Silence Simona Sophia
+    Susa Susan Susanah Susanna Susannah Susy Sybil Sydia Sylvia Tabitha Tamar Thankful Thebe Tryphena Wannah Welthy
+    Winifred Zeruah Zilpha Zipporah
+  `.toLowerCase().trim().split(/\s+/));
   const key = (claim, archive) => `${claim}|${archive}`;
   const clamp = (value) => Math.min(Math.max(value, 0), 1);
   const mix = (a, b, step) => a + (b - a) * step;
@@ -58,6 +78,26 @@
     let cleaned = name;
     while (locationPrefix.test(cleaned)) cleaned = cleaned.replace(locationPrefix, "");
     return cleaned;
+  }
+
+  function benefitWidowName(name) {
+    let candidate = name?.trim() || "";
+    let previous;
+    do {
+      previous = candidate;
+      candidate = displayWidowName(candidate.replace(benefitHeadingPrefix, ""));
+    } while (candidate !== previous);
+
+    candidate = candidate.replace(/^[.,–— -]+|[.,–— -]+$/g, "");
+    if (officeWord.test(candidate) || officeSuffix.test(candidate) || unclearEnding.test(candidate)) return "";
+    const parts = candidate.split(/\s+/);
+    const first = parts[0].toLowerCase();
+    if (parts.length < 2 || parts.length > 4 || !widowGivenNames.has(first)) return "";
+    if (!nameWord.test(parts.at(-1)) || parts.at(-1).length < 2) return "";
+    if (parts.some((part) => !nameWord.test(part) && !/^\p{L}\.$/u.test(part))) return "";
+    if (new Set(parts.map((part) => part.toLowerCase())).size !== parts.length) return "";
+    if (parts.length === 4 && widowGivenNames.has(parts[2].toLowerCase())) return "";
+    return parts.join(" ");
   }
 
   function formatPercentile(rank) {
@@ -334,10 +374,10 @@
             ["Years between", item.years.toFixed(2)],
             ["Gap rank", formatPercentile(gapRank)],
           ];
-      const widowName = point.person?.name || displayWidowName(item.name);
+      const widowName = point.person?.name || (filingView ? displayWidowName(item.name) : benefitWidowName(item.name));
       const headingFileNumber = !filingView && !widowName ? item.claim : "";
       if (item.claim && !headingFileNumber) rows.unshift(["File number", item.claim]);
-      tooltip.querySelector("strong").textContent = widowName || headingFileNumber || "Pension file";
+      tooltip.querySelector("strong").textContent = widowName || (filingView ? "Pension file" : item.claim || item.archiveId);
       tooltip.querySelector("dl").replaceChildren(...rows.map(([label, value]) => {
         const row = document.createElement("div");
         const term = document.createElement("dt");
