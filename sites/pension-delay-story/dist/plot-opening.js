@@ -1,0 +1,571 @@
+(() => {
+  if (new URLSearchParams(location.search).get("view") !== "plot-opening") return;
+
+  const story = document.querySelector(".seven-story");
+  const opening = story?.querySelector(".seven-opening > .story-opening-heading");
+  if (!opening) return;
+
+  const monthDays = 365.2425 / 12;
+  const filingColor = "#854342";
+  const benefitTicks = [0, 0.5, 1, 2, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
+  const filingTicks = [
+    [0, "0"], [monthDays, "1 mo"], [monthDays * 6, "6 mo"],
+    [monthDays * 12, "1 yr"], [monthDays * 24, "2 yr"],
+    [monthDays * 60, "5 yr"], [monthDays * 120, "10 yr"], [monthDays * 360, "30 yr"],
+  ];
+  const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
+  const number = new Intl.NumberFormat("en-US");
+  const key = (claim, archive) => `${claim}|${archive}`;
+  const clamp = (value) => Math.min(Math.max(value, 0), 1);
+  const mix = (a, b, step) => a + (b - a) * step;
+  const ease = (value) => value * value * (3 - 2 * value);
+  const progressBetween = (value, start, end) => ease(clamp((value - start) / (end - start)));
+
+  function readBenefitPoints() {
+    const points = periods.flatMap((period, index) => {
+      const group = screenedGapDataByPeriod[period.label];
+      return decodeGapPoints(group.points, group.records, index);
+    });
+    colorPensionFiles(points, summarizeGaps(points));
+    return points;
+  }
+
+  async function prepare() {
+    const response = await fetch("./assets/widow-filing-to-certificate.json?v=2");
+    if (!response.ok) throw new Error("Filing records unavailable.");
+    const records = await response.json();
+    const benefitPoints = readBenefitPoints();
+    const filingByFile = new Map(records.map((record) => [key(record.claim_id, record.archive_id), record]));
+    const benefitKeys = new Set(benefitPoints.map((point) => key(point.claim, point.archiveId)));
+    if (records.some((record) => !benefitKeys.has(key(record.claim_id, record.archive_id)))) {
+      throw new Error("A filing record does not have a corresponding benefit record.");
+    }
+    return { benefitPoints, filingByFile, records };
+  }
+
+  function makeCopy(phase, heading, description) {
+    const copy = document.createElement("div");
+    copy.className = "plot-opening-copy";
+    copy.dataset.phase = phase;
+    const title = document.createElement("h2");
+    title.textContent = heading;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = description;
+    copy.append(title, paragraph);
+    return copy;
+  }
+
+  function mount({ benefitPoints, filingByFile, records }) {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    const handoff = document.createElement("canvas");
+    const handoffContext = handoff.getContext("2d");
+    if (!context || !handoffContext) return;
+    canvas.setAttribute("role", "img");
+    canvas.tabIndex = 0;
+    handoff.className = "plot-handoff-canvas";
+    handoff.setAttribute("aria-hidden", "true");
+
+    const scene = document.createElement("section");
+    scene.className = "plot-opening";
+    scene.id = "top";
+    const stage = document.createElement("div");
+    stage.className = "plot-opening-stage";
+    const style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = "./plot-opening.css?v=11";
+
+    const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
+      const thread = profile.dataset.widowThread;
+      const claim = story.querySelector(`.widow-thread-key [data-widow-thread="${thread}"]`).dataset.followClaim;
+      return {
+        claim,
+        thread,
+        profile,
+        name: profile.querySelector("h2").textContent,
+        color: getComputedStyle(profile).getPropertyValue("--widow-color").trim(),
+        marker: profile.closest(".seven-event").querySelector(".seven-dot"),
+      };
+    });
+    const womenByClaim = new Map(women.map((person) => [person.claim, person]));
+    if (!women.every(({ claim }) => records.some((item) => item.claim_id === claim))) return;
+    for (const { thread } of women) {
+      for (const path of story.querySelectorAll(`.seven-threads path[data-widow-thread="${thread}"]`)) {
+        path.style.setProperty("--plot-thread-opacity", `var(--plot-${thread}-opacity, 1)`);
+      }
+    }
+
+    const roster = document.createElement("ul");
+    roster.className = "plot-roster";
+    roster.setAttribute("aria-label", "The seven widows");
+    roster.setAttribute("role", "list");
+    for (const woman of women) {
+      const { profile } = woman;
+      const year = profile.querySelector(".seven-year");
+      profile.parentElement.append(year);
+      const entry = document.createElement("li");
+      entry.dataset.widowThread = woman.thread;
+      const placeholder = document.createElement("span");
+      placeholder.className = "plot-roster-dot";
+      placeholder.setAttribute("aria-hidden", "true");
+      woman.rosterDot = placeholder;
+      entry.append(placeholder, ...profile.children);
+      if (profile.dataset.brief) {
+        const brief = document.createElement("p");
+        brief.className = "plot-roster-brief";
+        brief.textContent = profile.dataset.brief;
+        entry.querySelector("p").classList.add("plot-roster-full");
+        entry.append(brief);
+      }
+      profile.remove();
+      roster.append(entry);
+    }
+
+    const total = number.format(benefitPoints.length);
+    const matched = number.format(records.length);
+    const days = records.map((record) => record.days).sort((a, b) => a - b);
+    const median = (days[Math.floor((days.length - 1) / 2)] + days[Math.floor(days.length / 2)]) / 2;
+    const differentCertificateCount = records.filter((record) => !record.uses_plotted_certificate_date).length;
+    const filingCopy = makeCopy("filing", `After filing, a median wait of ${median} days`,
+      `In ${matched} files, a filing date could be matched to a certificate. The other dots fade. In ${differentCertificateCount} of the matched files, this measure uses a different certificate from the same file.`);
+    const peopleCopy = makeCopy("people", "From the records to the timeline",
+      "Follow each dot back to the events that shaped her pension.");
+    opening.className = "plot-opening-copy";
+    opening.dataset.phase = "benefit";
+    opening.querySelector(".story-title-question").textContent =
+      `In ${total} pension files, we can measure the time from the date benefits counted to the date a certificate was issued.`;
+    const cue = document.createElement("span");
+    cue.className = "plot-opening-scroll-cue";
+    cue.setAttribute("aria-hidden", "true");
+    cue.textContent = "Scroll to compare ↓";
+    const tooltip = document.createElement("div");
+    tooltip.className = "plot-open-tooltip";
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><p aria-live="polite"></p><a target="_blank" rel="noopener noreferrer">Open pension file</a>';
+    const highlight = document.createElement("span");
+    highlight.className = "plot-open-highlight";
+    highlight.setAttribute("aria-hidden", "true");
+    highlight.hidden = true;
+    stage.append(canvas, opening, roster, filingCopy, peopleCopy, cue, highlight, tooltip);
+    scene.append(stage, handoff);
+    const anchors = new Map([
+      [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
+      [0.88, "opening-people"], [1.05, "opening-handoff"],
+    ]);
+    anchors.forEach((id) => {
+      const anchor = document.createElement("span");
+      anchor.className = "plot-opening-anchor";
+      anchor.id = id;
+      anchor.setAttribute("aria-hidden", "true");
+      scene.append(anchor);
+    });
+    story.querySelector("#top").removeAttribute("id");
+    story.prepend(scene);
+    document.head.append(style);
+    document.documentElement.classList.add("plot-opening-view");
+
+    // Keep the filing research available after the story without repeating the chart.
+    story.after(document.getElementById("application-comparison"));
+    const replacements = new Map([
+      ["#findings", "#opening-benefit"], ["#gap-distribution", "#opening-benefit"],
+      ["#eligibility", "#opening-benefit"], ["#application-comparison", "#opening-filing"],
+    ]);
+    for (const link of document.querySelectorAll("a[href^='#']")) {
+      const destination = replacements.get(link.getAttribute("href"));
+      if (destination) link.setAttribute("href", destination);
+    }
+    const skip = document.querySelector(".skip-link");
+    skip.href = "#story-start";
+    skip.textContent = "Skip to the seven widows";
+
+    const ratios = [Math.max(70, ...benefitPoints.map((point) => point.years)), Math.max(monthDays * 360, days.at(-1))];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let layout;
+    let frame = 0;
+    let renderedPhase;
+    let inspectMeasure = null;
+    let selectedPoint;
+    let pinned = false;
+    let hideTimer;
+
+    function closeTooltip() {
+      clearTimeout(hideTimer);
+      tooltip.hidden = true;
+      highlight.hidden = true;
+      selectedPoint = undefined;
+      pinned = false;
+    }
+
+    function showPoint(point) {
+      clearTimeout(hideTimer);
+      if (selectedPoint === point && !tooltip.hidden) return;
+      selectedPoint = point;
+      const { item, filing } = point;
+      const filingView = inspectMeasure === 1;
+      const dotX = filingView ? point.filingX : point.x;
+      const dotY = filingView ? point.filingY : point.y;
+      const date = (value) => fullDate.format(new Date(value));
+      const dateRows = filingView
+        ? [`Filed: ${date(filing.filing.date)}`, `Certificate: ${date(filing.certificate.date)}`, `${number.format(filing.days)} days from filing to certificate`]
+        : [`Benefits counted from: ${date(item.date - item.days * millisecondsPerDay)}`, `Certificate: ${date(item.date)}`, `${item.years.toFixed(2)} years from benefit start to certificate`];
+      tooltip.querySelector("strong").textContent = item.name || `Pension file ${item.claim}`;
+      tooltip.querySelector("p").textContent = dateRows.join("\n");
+      const page = filingView ? filing.certificate.page : item.page;
+      tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
+      tooltip.hidden = false;
+      const width = tooltip.offsetWidth;
+      const height = tooltip.offsetHeight;
+      tooltip.style.left = `${Math.max(8, Math.min(dotX + 13, layout.width - width - 8))}px`;
+      tooltip.style.top = `${dotY + height + 13 < layout.height ? dotY + 11 : Math.max(8, dotY - height - 11)}px`;
+      highlight.hidden = false;
+      highlight.style.left = `${dotX}px`;
+      highlight.style.top = `${dotY}px`;
+      highlight.style.color = point.person?.color ?? (filingView ? filingColor : point.color);
+    }
+
+    function pointAt(pointer) {
+      const bounds = canvas.getBoundingClientRect();
+      const clientX = pointer.clientX;
+      const clientY = pointer.clientY;
+      const copy = inspectMeasure === 1 ? filingCopy : opening;
+      const copyBounds = copy.getBoundingClientRect();
+      if (Number(copy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
+        clientX >= copyBounds.left && clientX <= copyBounds.right &&
+        clientY >= copyBounds.top && clientY <= copyBounds.bottom) return;
+      let nearest;
+      let distance = 12 ** 2;
+      const source = inspectMeasure === 1 ? layout.filingPoints : layout.points;
+      for (const point of source) {
+        const x = inspectMeasure === 1 ? point.filingX : point.x;
+        const y = inspectMeasure === 1 ? point.filingY : point.y;
+        const candidate = (clientX - bounds.left - x) ** 2 + (clientY - bounds.top - y) ** 2;
+        if (candidate < distance) {
+          nearest = point;
+          distance = candidate;
+        }
+      }
+      return nearest;
+    }
+
+    stage.addEventListener("pointermove", (pointer) => {
+      if (inspectMeasure === null || pinned || pointer.pointerType === "touch") return;
+      clearTimeout(hideTimer);
+      if (tooltip.contains(pointer.target)) return;
+      const point = pointAt(pointer);
+      if (point) showPoint(point);
+      else hideTimer = setTimeout(closeTooltip, 160);
+    });
+    stage.addEventListener("pointerleave", () => {
+      if (!pinned) closeTooltip();
+    });
+    canvas.addEventListener("click", (pointer) => {
+      if (inspectMeasure === null) return;
+      const point = pointAt(pointer);
+      if (!point || (pinned && selectedPoint === point)) closeTooltip();
+      else {
+        showPoint(point);
+        pinned = true;
+      }
+    });
+    stage.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !tooltip.hidden) {
+        closeTooltip();
+        canvas.focus({ preventScroll: true });
+        return;
+      }
+      if (event.target !== canvas || inspectMeasure === null ||
+          !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const points = inspectMeasure === 1 ? layout.filingPoints : layout.points;
+      const current = points.indexOf(selectedPoint);
+      const delta = event.key === "ArrowLeft" ? -1 : 1;
+      const next = event.key === "Home" ? 0 : event.key === "End" ? points.length - 1
+        : current < 0 && delta < 0 ? points.length - 1 : (current + delta + points.length) % points.length;
+      showPoint(points[next]);
+      pinned = true;
+    });
+    stage.addEventListener("focusout", (event) => {
+      if (!stage.contains(event.relatedTarget)) closeTooltip();
+    });
+
+    function resize() {
+      const width = stage.clientWidth;
+      const height = stage.clientHeight;
+      if (!width || !height) return;
+      closeTooltip();
+      const scale = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      handoff.width = canvas.width;
+      handoff.height = canvas.height;
+      handoffContext.setTransform(scale, 0, 0, scale, 0, 0);
+      const left = width < 550 ? 35 : 70;
+      const right = width - (width < 550 ? 13 : 32);
+      const top = Math.max(70, height * 0.14);
+      const bottom = height - 55;
+      const column = (right - left) / periodLabels.length;
+      const y = (value, measure) => {
+        const unit = measure === 0 ? 1 : monthDays;
+        return bottom - Math.log1p(value / unit) / Math.log1p(ratios[measure] / unit) * (bottom - top);
+      };
+      const x = (period, fraction) => left + (period + 0.055 + fraction * 0.89) * column;
+      const radius = width < 550 ? 1.05 : 1.65;
+      const points = benefitPoints.map((item) => {
+        const filing = filingByFile.get(key(item.claim, item.archiveId));
+        const fraction = (Math.imul(Number(item.archiveId), 0x9e3779b1) >>> 0) / 0x100000000;
+        return {
+          item,
+          x: x(item.periodIndex, fraction),
+          y: y(item.years, 0),
+          color: item.color,
+          filing,
+          filingX: filing ? x(filing.period, fraction) : 0,
+          filingY: filing ? y(filing.days, 1) : 0,
+          person: womenByClaim.get(item.claim),
+        };
+      });
+      for (const woman of women) {
+        const dot = getComputedStyle(woman.marker, "::before");
+        woman.ringWidth = parseFloat(dot.borderTopWidth);
+        const diameter = parseFloat(dot.width) + (dot.boxSizing === "border-box" ? 0 : 2 * woman.ringWidth);
+        woman.ringRadius = (diameter - woman.ringWidth) / 2;
+        woman.ringBackground = dot.backgroundColor;
+      }
+      const runway = scene.offsetHeight - height;
+      anchors.forEach((id, fraction) => {
+        document.getElementById(id).style.setProperty("--spot", `${runway * fraction}px`);
+      });
+      const byColor = quartileColors.map((color) => ({
+        color,
+        unmatched: points.filter((point) => point.color === color && !point.filing && !point.person),
+        matched: points.filter((point) => point.color === color && point.filing && !point.person),
+      }));
+      layout = { width, height, left, right, top, bottom, column, y, radius, byColor, runway, points,
+        filingPoints: points.filter((point) => point.filing),
+        backgroundFilingPoints: points.filter((point) => point.filing && !point.person),
+        featuredPoints: points.filter((point) => point.person && point.filing) };
+      queueFrame();
+    }
+
+    function chartAxes(morph, visibility) {
+      const { width, left, right, top, bottom, column, y } = layout;
+      context.font = `${width < 550 ? 9 : 12}px system-ui, sans-serif`;
+      context.textBaseline = "middle";
+      context.lineWidth = 1;
+      const drawTicks = (ticks, measure, opacity, unitLabel) => {
+        context.globalAlpha = opacity * visibility;
+        context.fillStyle = "#374c56";
+        context.strokeStyle = "#d9d5cb";
+        context.textAlign = "left";
+        context.fillText(unitLabel, left, 23);
+        context.textAlign = "right";
+        for (const [value, tick] of ticks) {
+          const at = y(value, measure);
+          context.beginPath();
+          context.moveTo(left, at);
+          context.lineTo(right, at);
+          context.stroke();
+          context.fillText(tick, left - 6, at);
+        }
+      };
+      drawTicks(benefitTicks, 0, 1 - morph, "Years from benefit start to certificate");
+      drawTicks(filingTicks, 1, morph, "Time from filing to certificate");
+      context.globalAlpha = visibility;
+      context.textAlign = "center";
+      const labels = width < 620 ? compactPeriods : periodLabels;
+      labels.forEach((text, index) => context.fillText(text, left + column * (index + 0.5), bottom + 19));
+      context.globalAlpha = (1 - morph) * visibility;
+      context.textAlign = "left";
+      context.fillStyle = "#374c56";
+      context.fillText("Shorter gaps", left, bottom + 39);
+      const legendStart = left + (width < 550 ? 57 : 81);
+      quartileColors.forEach((color, index) => {
+        context.fillStyle = color;
+        context.beginPath();
+        context.arc(legendStart + index * 11, bottom + 39, 3, 0, Math.PI * 2);
+        context.fill();
+      });
+      context.fillStyle = "#374c56";
+      context.fillText("Longer gaps", legendStart + 45, bottom + 39);
+      if (morph > 0) {
+        context.globalAlpha = morph * visibility;
+        context.strokeStyle = "#854342";
+        context.fillStyle = "#854342";
+        const at = y(median, 1);
+        context.setLineDash([4, 4]);
+        context.beginPath();
+        context.moveTo(left, at);
+        context.lineTo(right, at);
+        context.stroke();
+        context.setLineDash([]);
+      }
+      context.globalAlpha = 1;
+    }
+
+    function batchDots(points, color, opacity, radius, coordinates) {
+      if (opacity <= 0) return;
+      context.fillStyle = color;
+      context.globalAlpha = opacity;
+      context.beginPath();
+      for (const point of points) {
+        const [x, y] = coordinates(point);
+        context.moveTo(x + radius, y);
+        context.arc(x, y, radius, 0, Math.PI * 2);
+      }
+      context.fill();
+      context.globalAlpha = 1;
+    }
+
+    function paintRing(person, x, y) {
+      handoffContext.globalAlpha = 1;
+      handoffContext.strokeStyle = person.color;
+      handoffContext.fillStyle = person.ringBackground;
+      handoffContext.lineWidth = person.ringWidth;
+      handoffContext.beginPath();
+      handoffContext.arc(x, y, person.ringRadius, 0, Math.PI * 2);
+      handoffContext.fill();
+      handoffContext.stroke();
+    }
+
+    function clearHandoff() {
+      handoffContext.clearRect(0, 0, layout.width, layout.height);
+      for (const { thread, marker } of women) {
+        marker.classList.remove("plot-anchor-in-flight");
+        story.style.removeProperty(`--plot-${thread}-opacity`);
+      }
+    }
+
+    function drawHandoff(isolate, scroll, entry, morph) {
+      const { width, height, featuredPoints, runway } = layout;
+      const stageBox = stage.getBoundingClientRect();
+      const start = runway * 0.86;
+      const lockHeight = height - 40;
+      const align = reduced.matches ? 0 : progressBetween(scroll, start, runway);
+      const reducedCut = reduced.matches && scroll >= runway;
+      handoffContext.clearRect(0, 0, width, height);
+      if (reducedCut) return clearHandoff();
+
+      for (const { person, filingX, filingY, x: benefitX, y: benefitY } of featuredPoints) {
+        const opacity = `--plot-${person.thread}-opacity`;
+        if (isolate <= 0) {
+          person.marker.classList.remove("plot-anchor-in-flight");
+          story.style.setProperty(opacity, "0");
+          const chartX = stageBox.left + mix(benefitX, filingX, morph);
+          const chartY = stageBox.top + mix(benefitY, filingY, morph);
+          if (entry >= 1) {
+            paintRing(person, chartX, chartY);
+          } else {
+            const seat = person.rosterDot.getBoundingClientRect();
+            paintRing(person, mix(seat.left + seat.width / 2, chartX, entry),
+              mix(seat.top + seat.height / 2, chartY, entry));
+          }
+          continue;
+        }
+        const target = person.marker.getBoundingClientRect();
+        const targetX = target.left + target.width / 2;
+        const targetY = target.top + target.height / 2;
+        // Land in timeline order as each real event dot enters the viewport.
+        const landing = scroll + targetY - lockHeight;
+        const travel = reduced.matches ? 0 : progressBetween(scroll, start, landing);
+        const inFlight = reduced.matches || scroll < landing;
+        person.marker.classList.toggle("plot-anchor-in-flight", inFlight);
+        const reveal = inFlight ? 0 : progressBetween(scroll, landing, landing + height * 0.13);
+        story.style.setProperty(opacity, reveal);
+        if (!inFlight) continue;
+        paintRing(person, mix(stageBox.left + filingX, targetX, align), mix(filingY, lockHeight, travel));
+      }
+    }
+
+    function render() {
+      frame = 0;
+      if (!layout) return;
+      const { width, height, byColor, backgroundFilingPoints, radius, runway } = layout;
+      const scroll = -scene.getBoundingClientRect().top;
+      const lastMarkerReached = women.at(-1).marker.getBoundingClientRect().top < 0;
+      if (scroll < -height || (scroll > runway && lastMarkerReached)) {
+        if (inspectMeasure !== null) closeTooltip();
+        inspectMeasure = null;
+        clearHandoff();
+        return;
+      }
+      const progress = clamp(scroll / runway);
+      const step = reduced.matches
+        ? (progress < 0.18 ? 0 : progress < 0.4 ? 0.26 : progress < 0.66 ? 0.57 : progress < 0.82 ? 0.74 : 0.9)
+        : progress;
+      const morph = progressBetween(step, 0.33, 0.51);
+      const entry = progressBetween(step, 0.075, 0.24);
+      const rosterOpacity = 1 - progressBetween(step, 0.065, 0.15);
+      const isolate = progressBetween(step, 0.80, 0.90);
+      const nextMeasure = entry === 1 && morph === 0 ? 0 : morph === 1 && isolate === 0 ? 1 : null;
+      if (nextMeasure !== inspectMeasure) {
+        closeTooltip();
+        inspectMeasure = nextMeasure;
+      }
+      const travel = reduced.matches ? 0 : progressBetween(scroll, runway * 0.88, runway + height * 0.92);
+      const titleOut = progressBetween(step, 0.015, 0.18);
+      const filingVisibility = progressBetween(step, 0.47, 0.53) * (1 - progressBetween(step, 0.61, 0.68));
+      const peopleVisibility = progressBetween(step, 0.83, 0.89) * (1 - progressBetween(travel, 0.24, 0.57));
+      const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
+      const filingAxes = progressBetween(step, 0.68, 0.73) * (1 - isolate);
+      const benefitOpacity = mix(0.29, 0.77, entry) * (1 - morph);
+      context.clearRect(0, 0, width, height);
+      chartAxes(step < 0.47 ? 0 : 1, Math.max(benefitAxes, filingAxes));
+
+      const filingPosition = (point) => [
+        mix(point.x, point.filingX, morph),
+        mix(point.y, point.filingY, morph),
+      ];
+      for (const { color, unmatched, matched } of byColor) {
+        batchDots(unmatched, color, benefitOpacity, radius, (point) => [point.x, point.y]);
+        batchDots(matched, color, benefitOpacity, radius, filingPosition);
+      }
+      batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.8, radius * 1.12, filingPosition);
+
+      drawHandoff(isolate, scroll, entry, morph);
+      roster.style.setProperty("--roster-opacity", rosterOpacity);
+      roster.setAttribute("aria-hidden", String(rosterOpacity < 0.01));
+
+      for (const [copy, opacity, offset] of [
+        [opening, 1 - titleOut, -titleOut * height * 0.57],
+        [filingCopy, filingVisibility, -progressBetween(step, 0.61, 0.68) * height * 0.28],
+        [peopleCopy, peopleVisibility, 0],
+      ]) {
+        copy.style.setProperty("--copy-opacity", opacity);
+        copy.style.setProperty("--copy-offset", `${offset}px`);
+        copy.setAttribute("aria-hidden", String(copy !== opening && opacity < 0.01));
+      }
+      const phase = step < 0.47 ? "benefit" : step < 0.82 ? "filing" : "people";
+      if (phase !== renderedPhase) {
+        renderedPhase = phase;
+        scene.dataset.stage = phase;
+        cue.textContent = {
+          benefit: "Scroll to follow the dots ↓",
+          filing: "Scroll to follow their claims ↓",
+          people: "Follow their stories ↓",
+        }[phase];
+        canvas.setAttribute("aria-label", {
+          benefit: `${total} pension files showing years from benefit start to certificate. Use the arrow keys to inspect a dot.`,
+          filing: `${matched} matched files showing time from filing to certificate. The median is ${median} days. Use the arrow keys to inspect a dot.`,
+          people: `Seven highlighted claims: ${women.map(({ name }) => name).join(", ")}. The timeline follows below.`,
+        }[phase]);
+      }
+    }
+
+    function queueFrame() {
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+
+    style.addEventListener("load", () => {
+      resize();
+      const alias = replacements.get(location.hash);
+      const target = document.getElementById((alias ?? location.hash).slice(1));
+      if (target) target.scrollIntoView();
+    }, { once: true });
+    new ResizeObserver(resize).observe(stage);
+    addEventListener("scroll", queueFrame, { passive: true });
+    reduced.addEventListener("change", queueFrame);
+  }
+
+  prepare().then(mount).catch((error) => console.warn("Plot opening preview unavailable:", error));
+})();
