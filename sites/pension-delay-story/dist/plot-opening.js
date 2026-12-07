@@ -9,7 +9,7 @@
 
   const monthDays = 365.2425 / 12;
   const filingColor = "#6b6465";
-  const benefitColors = ["#777270", "#6a6462", "#5d5755", "#514b49"];
+  const benefitColors = ["#676260", "#55504e", "#45403f", "#342f2e"];
   const openingColorsByQuartile = new Map(quartileColors.map((color, index) => [color, benefitColors[index]]));
   const palette = getComputedStyle(story);
   const axisColor = palette.getPropertyValue("--story-navy").trim();
@@ -166,7 +166,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=32";
+    style.href = "./plot-opening.css?v=33";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;

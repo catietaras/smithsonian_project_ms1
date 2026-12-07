@@ -262,27 +262,36 @@
 .plot-benefit-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
+  gap: 0.5rem 1.4rem;
+  color: var(--story-ink);
+  font: 600 0.875rem/1.25 var(--sans, system-ui);
 }
 
 .plot-benefit-legend > span,
 .plot-benefit-legend-colors {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
+}
+
+.plot-benefit-legend-colors {
+  gap: 0.25rem;
 }
 
 .plot-benefit-legend-ring,
 .plot-benefit-legend-colors i {
-  width: 0.4rem;
-  height: 0.4rem;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
   border-radius: 50%;
 }
 
 .plot-benefit-legend-ring {
-  width: 0.65rem;
-  height: 0.65rem;
-  border: 2px solid var(--story-label);
+  box-sizing: border-box;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--story-heading);
+  background: var(--sheet);
 }
 
 .plot-benefit-footer .plot-benefit-count {
@@ -294,7 +303,8 @@
 @media (max-width: 440px) {
   .plot-benefit-legend {
     flex-basis: 100%;
-    justify-content: space-between;
+    gap: 0.4rem 0.8rem;
+    font-size: 0.8125rem;
   }
 }
 
