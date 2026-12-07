@@ -364,6 +364,9 @@
     let renderedPhase;
     let inspectMeasure = null;
     let featuredMeasure = null;
+    let chartMorph = 0;
+    const dataDotX = (point) => point.filing ? mix(point.x, point.filingX, chartMorph) : point.x;
+    const dataDotY = (point) => point.filing ? mix(point.y, point.filingY, chartMorph) : point.y;
     let selectedPoint;
     let selectedMeasure = null;
     let pinned = false;
@@ -476,8 +479,8 @@
     function positionTooltip() {
       const point = selectedPoint;
       const filingView = selectedMeasure === 1;
-      const dotX = point.person ? point.ringX : filingView ? point.filingX : point.x;
-      const dotY = point.person ? point.ringY : filingView ? point.filingY : point.y;
+      const dotX = point.person ? point.ringX : dataDotX(point);
+      const dotY = point.person ? point.ringY : dataDotY(point);
       const width = tooltip.offsetWidth;
       const height = tooltip.offsetHeight;
       highlight.style.left = `${dotX}px`;
@@ -491,8 +494,8 @@
       let nearest;
       let distance = radius ** 2;
       for (const point of points) {
-        const x = useRingPosition ? point.ringX : inspectMeasure === 1 ? point.filingX : point.x;
-        const y = useRingPosition ? point.ringY : inspectMeasure === 1 ? point.filingY : point.y;
+        const x = useRingPosition ? point.ringX : dataDotX(point);
+        const y = useRingPosition ? point.ringY : dataDotY(point);
         const candidate = (plotX - x) ** 2 + (plotY - y) ** 2;
         if (candidate < distance) {
           nearest = point;
@@ -808,10 +811,12 @@
         ? (progress < 0.18 ? 0 : progress < 0.4 ? 0.26 : progress < 0.66 ? 0.57 : progress < 0.82 ? 0.74 : 0.9)
         : progress;
       const morph = progressBetween(step, 0.33, 0.51);
+      chartMorph = morph;
       const entry = progressBetween(step, 0.075, 0.24);
       const introductionOpacity = 1 - progressBetween(step, 0.075, 0.15);
       const isolate = progressBetween(step, 0.80, 0.90);
-      const nextMeasure = step >= 0.18 && morph === 0 ? 0 : morph === 1 && isolate === 0 ? 1 : null;
+      // Keep ordinary dots inspectable while they are shown, including during the morph.
+      const nextMeasure = step >= 0.18 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
       const nextFeatured = introductionOpacity < 0.01 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
       if (selectedPoint && selectedMeasure !== (selectedPoint.person ? nextFeatured : nextMeasure)) closeTooltip();
       inspectMeasure = nextMeasure;
@@ -830,10 +835,7 @@
       context.clearRect(0, 0, width, height);
       chartAxes(step < 0.47 ? 0 : 1, Math.max(benefitAxes, filingAxes));
 
-      const filingPosition = (point) => [
-        mix(point.x, point.filingX, morph),
-        mix(point.y, point.filingY, morph),
-      ];
+      const filingPosition = (point) => [dataDotX(point), dataDotY(point)];
       for (const { color, unmatched, matched } of byColor) {
         batchDots(unmatched, color, benefitOpacity, radius, (point) => [point.x, point.y]);
         batchDots(matched, color, benefitOpacity, radius, filingPosition);
@@ -841,7 +843,7 @@
       batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.94, radius * 1.12, filingPosition);
 
       drawHandoff(isolate, scroll, entry, morph);
-      if (selectedPoint?.person) positionTooltip();
+      if (selectedPoint) positionTooltip();
       introduction.style.opacity = introductionOpacity;
       introduction.setAttribute("aria-hidden", String(introductionOpacity < 0.01));
 
