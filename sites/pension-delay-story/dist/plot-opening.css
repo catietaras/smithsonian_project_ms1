@@ -193,6 +193,53 @@
   margin: 0;
 }
 
+.plot-benefit-periods {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  pointer-events: auto;
+}
+
+.plot-benefit-periods button {
+  min-height: 1.9rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #374c56;
+  cursor: pointer;
+  font: 500 0.75rem/1.2 var(--sans, system-ui);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.22em;
+}
+
+.plot-benefit-periods button[aria-expanded="true"] {
+  background: #f6f4ef;
+  text-decoration-style: solid;
+}
+
+.plot-benefit-periods button:focus-visible {
+  outline: 2px solid #514a42;
+  outline-offset: -2px;
+}
+
+.plot-period-summary {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  width: min(19rem, 100%);
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d9d5cb;
+  background: #fff;
+  color: #28241f;
+  box-shadow: 0 5px 16px rgb(34 31 28 / 12%);
+  font: 500 0.85rem/1.4 var(--sans, system-ui);
+}
+
+@media (max-width: 619px) {
+  .plot-benefit-periods button { font-size: 0.625rem; }
+}
+
 .plot-benefit-period-label {
   text-align: center;
   color: #374c56;

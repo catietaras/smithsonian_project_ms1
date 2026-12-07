@@ -17,6 +17,12 @@
     [monthDays * 60, "5 yr"], [monthDays * 120, "10 yr"], [monthDays * 360, "30 yr"],
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
+  const periodSummaryOverrides = {
+    "1836-1838": "The 1836 law let qualifying widows apply if they had married before their husbands finished serving.",
+    "1838-1843": "The 1838 law extended pensions to qualifying widows who married after their husbands’ service and before 1794.",
+    "1848-1853": "The July 1848 law extended pensions to qualifying widows who married before January 2, 1800.",
+    "after-1853": "The 1853 law let widows of Revolutionary Army veterans qualify regardless of when they married.",
+  };
   const number = new Intl.NumberFormat("en-US");
   const ordinal = new Intl.PluralRules("en-US", { type: "ordinal" });
   const ordinalSuffixes = { one: "st", two: "nd", few: "rd", other: "th" };
@@ -89,7 +95,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=22";
+    style.href = "./plot-opening.css?v=23";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -158,7 +164,8 @@
     benefitFooter.className = "plot-benefit-footer";
     benefitFooter.setAttribute("aria-hidden", "true");
     benefitFooter.innerHTML = `
-      <p class="plot-benefit-period-label">Certificate dates by legal period</p>
+      <div class="plot-benefit-periods" role="group" aria-labelledby="plot-benefit-period-label"></div>
+      <p class="plot-benefit-period-label" id="plot-benefit-period-label">Certificate dates by legal period</p>
       <div class="plot-benefit-footer-details">
         <div class="plot-benefit-legend">
           <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven widows</span>
@@ -166,6 +173,56 @@
         </div>
         <p class="plot-benefit-count">${total} pension files</p>
       </div>`;
+    const periodRow = benefitFooter.querySelector(".plot-benefit-periods");
+    let activePeriod;
+    function hidePeriodSummary() {
+      if (!activePeriod) return;
+      activePeriod.summary.hidden = true;
+      activePeriod.button.setAttribute("aria-expanded", "false");
+      activePeriod = undefined;
+    }
+    periods.forEach((period, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", periodLabels[index]);
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = periodLabels[index];
+      const summary = document.createElement("p");
+      summary.className = "plot-period-summary";
+      summary.id = `plot-period-summary-${period.id}`;
+      summary.textContent = periodSummaryOverrides[period.id] ?? period.law;
+      summary.hidden = true;
+      button.setAttribute("aria-controls", summary.id);
+      button.setAttribute("aria-describedby", summary.id);
+      function showPeriodSummary() {
+        if (activePeriod?.button === button) return;
+        hidePeriodSummary();
+        summary.hidden = false;
+        const center = button.offsetLeft + button.offsetWidth / 2;
+        const left = Math.max(0, Math.min(center - summary.offsetWidth / 2, periodRow.clientWidth - summary.offsetWidth));
+        summary.style.left = `${left}px`;
+        button.setAttribute("aria-expanded", "true");
+        activePeriod = { button, summary };
+      }
+      button.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "touch") showPeriodSummary();
+      });
+      button.addEventListener("focus", showPeriodSummary);
+      button.addEventListener("click", showPeriodSummary);
+      periodRow.append(button, summary);
+    });
+    periodRow.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "touch" && document.activeElement !== activePeriod?.button) hidePeriodSummary();
+    });
+    periodRow.addEventListener("focusout", (event) => {
+      if (!periodRow.contains(event.relatedTarget)) hidePeriodSummary();
+    });
+    periodRow.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hidePeriodSummary();
+    });
+    stage.addEventListener("pointerdown", (event) => {
+      if (!periodRow.contains(event.target)) hidePeriodSummary();
+    });
     const legendColors = benefitFooter.querySelector(".plot-benefit-legend-colors");
     for (const color of quartileColors) {
       const swatch = document.createElement("i");
@@ -403,6 +460,11 @@
       const height = stage.clientHeight;
       if (!width || !height) return;
       closeTooltip();
+      hidePeriodSummary();
+      const labels = width < 620 ? compactPeriods : periodLabels;
+      [...periodRow.querySelectorAll("button")].forEach((button, index) => {
+        button.textContent = labels[index];
+      });
       const scale = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
@@ -418,7 +480,7 @@
       const filingTop = Math.max(70, height * 0.14);
       const benefitTop = Math.max(filingTop, benefitHeading.offsetTop + benefitHeading.offsetHeight + 32);
       const filingBottom = height - 55;
-      const benefitBottom = benefitFooter.offsetTop - 32;
+      const benefitBottom = benefitFooter.offsetTop - 3;
       const column = (right - left) / periodLabels.length;
       const y = (value, measure) => {
         const unit = measure === 0 ? 1 : monthDays;
@@ -503,9 +565,9 @@
       }
       context.globalAlpha = visibility;
       context.textAlign = "center";
-      const labels = width < 620 ? compactPeriods : periodLabels;
-      labels.forEach((text, index) => context.fillText(text, left + column * (index + 0.5), bottom + 19));
       if (morph > 0) {
+        const labels = width < 620 ? compactPeriods : periodLabels;
+        labels.forEach((text, index) => context.fillText(text, left + column * (index + 0.5), bottom + 19));
         context.globalAlpha = morph * visibility;
         context.strokeStyle = "#854342";
         context.fillStyle = "#854342";
@@ -632,6 +694,7 @@
       benefitHeading.setAttribute("aria-hidden", String(benefitAxes < 0.01));
       benefitFooter.style.opacity = benefitAxes;
       benefitFooter.setAttribute("aria-hidden", String(benefitAxes < 0.01));
+      if (benefitAxes < 0.01) hidePeriodSummary();
       context.clearRect(0, 0, width, height);
       chartAxes(step < 0.47 ? 0 : 1, Math.max(benefitAxes, filingAxes));
 
