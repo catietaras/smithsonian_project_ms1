@@ -114,13 +114,13 @@
     const lastDay = new Date(Date.UTC(endYear, endMonth + 1, 0)).getUTCDate();
     let months = (endYear - start.getUTCFullYear()) * 12 + endMonth - start.getUTCMonth();
     if (end.getUTCDate() < Math.min(start.getUTCDate(), lastDay)) months -= 1;
-    if (months === 0) return durationUnits.day.format(days);
+    if (months === 0) return durationUnits.day.format(days).replaceAll(" ", "\u00a0");
 
     const years = Math.floor(months / 12);
     const remainingMonths = months % 12;
     const parts = [];
-    if (years) parts.push(durationUnits.year.format(years));
-    if (remainingMonths) parts.push(durationUnits.month.format(remainingMonths));
+    if (years) parts.push(durationUnits.year.format(years).replaceAll(" ", "\u00a0"));
+    if (remainingMonths) parts.push(durationUnits.month.format(remainingMonths).replaceAll(" ", "\u00a0"));
     return parts.join(", ");
   }
 
@@ -166,7 +166,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=30";
+    style.href = "./plot-opening.css?v=31";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
