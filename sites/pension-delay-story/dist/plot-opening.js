@@ -1,5 +1,7 @@
 (() => {
-  if (new URLSearchParams(location.search).get("view") !== "plot-opening") return;
+  const options = new URLSearchParams(location.search);
+  const view = options.get("view");
+  if (view !== "plot-opening" && (view !== null || options.has("preview"))) return;
 
   const story = document.querySelector(".seven-story");
   const opening = story?.querySelector(".seven-opening > .story-opening-heading");
