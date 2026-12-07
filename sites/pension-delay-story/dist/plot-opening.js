@@ -9,7 +9,7 @@
 
   const monthDays = 365.2425 / 12;
   const filingColor = "#6b6465";
-  const benefitColors = ["#676260", "#55504e", "#45403f", "#342f2e"];
+  const benefitColors = ["#657e9a", "#707e5f", "#a36f80", "#a2784d"];
   const openingColorsByQuartile = new Map(quartileColors.map((color, index) => [color, benefitColors[index]]));
   const palette = getComputedStyle(story);
   const axisColor = palette.getPropertyValue("--story-navy").trim();
