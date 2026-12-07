@@ -4,7 +4,7 @@
 
 .seven-story {
   --sheet: #fcf5f0;
-  --story-paper-grain: url("./assets/paper-grain.png");
+  --story-paper-grain: url("./assets/paper-grain.png?v=2");
   --story-ink: #33242d;
   --story-heading: #542739;
   --story-label: #695561;

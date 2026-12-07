@@ -340,7 +340,7 @@
 
 .plot-open-tooltip[data-measure="benefit"] {
   width: min(18rem, calc(100% - 3.5rem));
-  border-top: 2px solid var(--record-ink, var(--story-law));
+  border-top: 3px solid var(--record-ink, var(--story-law));
   overflow-wrap: anywhere;
 }
 
@@ -357,8 +357,8 @@
 }
 
 .plot-open-tooltip[data-measure="benefit"] dl {
+  gap: 0;
   border-top: 1px solid var(--story-border);
-  padding-top: 0.45rem;
 }
 
 .plot-open-tooltip dl > div {
@@ -369,7 +369,19 @@
 
 .plot-open-tooltip[data-measure="benefit"] dl > div {
   grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  gap: 0;
+  padding-block: 0.24rem;
+  border-bottom: 1px solid var(--story-grid);
   align-items: baseline;
+}
+
+.plot-open-tooltip[data-measure="benefit"] dt {
+  padding-inline-end: 0.45rem;
+}
+
+.plot-open-tooltip[data-measure="benefit"] dd {
+  border-inline-start: 1px solid var(--story-grid);
+  padding-inline-start: 0.55rem;
 }
 
 .plot-open-tooltip dt {
@@ -386,6 +398,11 @@
   padding-top: 0.5rem;
   border-top: 1px solid var(--story-grid);
   color: var(--story-label);
+}
+
+.plot-open-tooltip[data-measure="benefit"] .plot-open-rank-note {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .plot-open-percentile {
