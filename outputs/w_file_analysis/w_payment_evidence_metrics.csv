@@ -1,0 +1,15 @@
+﻿metric,value
+Primary W files in inventory,19967
+Primary W files found in full OCR,19967
+OCR pages scanned,974862
+Files with at least one payment-related clue,4385
+Focused review pages (first-payment or arrears),5684
+Possible actual first-payment evidence pages,77
+Possible actual first-payment pages with a machine-readable linked date,3
+Widow first-payment gap candidates using dates from the same OCR page,1
+Scheduled first-payment pages (not proof of receipt),569
+Other first-payment reference pages,170
+Arrears/payment evidence pages,4868
+Generic payment mention pages,119854
+Final or later-payment evidence pages,7863
+Certificate-routing-only pages,66522

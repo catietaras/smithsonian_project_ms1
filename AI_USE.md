@@ -41,7 +41,7 @@ Researcher review included:
 - comparing calculated chart totals with source checkpoints;
 - checking selected NARA file pages and statutory sources;
 - revising labels that implied verified payments or rates;
-- keeping application dates limited to selected, manually reviewed cases; and
+- reviewing selected application dates and using likely same-award matches for the application-to-certificate chart; and
 - revising the site after instructor feedback about narrative focus, speculative text, and over-designed interface elements.
 
 The scripts under `analysis/` and `sites/pension-delay-story/scripts/` show the implemented transformations. Validation outputs are stored under `outputs/` and `validation/`. Known limitations and unresolved questions are documented in `README.md`.
@@ -52,4 +52,6 @@ Work was completed through OpenAI conversational coding tools, including Codex/C
 
 ## Reproducibility note
 
-The public site is a static build under `sites/pension-delay-story/dist/`. Its central visualization uses all 4,921 files with usable pension-start and certificate dates. The broader OCR-derived dataset contains 40,058 candidate pages and supports different, more limited comparisons. Those two denominators should not be combined.
+The static site is under `sites/pension-delay-story/dist/`. Its benefit-start-to-certificate scatter plot contains **8,368 files** that passed an automated date screen. The application-to-certificate chart contains **1,427 files** from that cohort with a recorded filing date and a likely matching certificate, including 44 pairs checked against the scans. The matches are provisional, and the date of a sworn declaration can differ from the date the Pension Office received the claim.
+
+An earlier prototype plotted 4,921 files. The earlier extraction of 40,058 candidate pages was used for separate research on pension rates and military service. The current charts count files.

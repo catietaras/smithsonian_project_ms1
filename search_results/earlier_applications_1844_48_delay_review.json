@@ -1,0 +1,449 @@
+{
+  "files_reviewed": 30,
+  "page_records_searched": 1525,
+  "file_counts": {
+    "documented obstacle": 15,
+    "date or award concern": 6,
+    "partial clue": 5,
+    "no linked reason located": 4
+  },
+  "documented_obstacles_by_main_type": {
+    "proof": 9,
+    "paperwork": 2,
+    "eligibility": 4
+  },
+  "criteria": "Counted a file when an office record, correspondence, or a linked sworn statement identified a specific obstacle for at least part of the interval leading to the matched award. Status notes, submissions of proof without a reason, unrelated awards, and unresolved date conflicts were set aside. Counts are for this 30-file group only. The record review used the available transcriptions.",
+  "files": [
+    {
+      "archive_id": "111709835",
+      "claim_id": "W-18449",
+      "matched_application_date": "1837-03-02",
+      "matched_certificate_date": "1846-02-12",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "The Pension Office required better marriage evidence and fuller proof of the husband’s service. A later letter says an earlier packet had not been received and duplicate papers were sent.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/111709835?objectPage=35",
+        "https://catalog.archives.gov/id/111709835?objectPage=36",
+        "https://catalog.archives.gov/id/111709835?objectPage=28"
+      ]
+    },
+    {
+      "archive_id": "54047014",
+      "claim_id": "W-15989",
+      "matched_application_date": "1837-04-04",
+      "matched_certificate_date": "1845-02-07",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "Officials could not find company rolls for portions of the claimed service and returned a town clerk’s certificate for a sworn affidavit. Later evidence of service and the timing of marriage were still at issue in January 1845.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54047014?objectPage=17",
+        "https://catalog.archives.gov/id/54047014?objectPage=30"
+      ]
+    },
+    {
+      "archive_id": "196715034",
+      "claim_id": "W-19106",
+      "matched_application_date": "1837-04-14",
+      "matched_certificate_date": "1845-06-02",
+      "finding": "date or award concern",
+      "main_obstacle": null,
+      "review_note": "The 1837 application was initially rejected over service length. A separate original certificate was issued in October 1837. The plotted 1845 certificate raised the rate, so the full interval does not describe a wait for the original certificate.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196715034?objectPage=32",
+        "https://catalog.archives.gov/id/196715034?objectPage=38",
+        "https://catalog.archives.gov/id/196715034?objectPage=67",
+        "https://catalog.archives.gov/id/196715034?objectPage=68"
+      ]
+    },
+    {
+      "archive_id": "111478348",
+      "claim_id": "W-18293",
+      "matched_application_date": "1837-09-06",
+      "matched_certificate_date": "1845-03-14",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "The recorded marriage date made it appear that the husband’s service ended before the marriage. The family supplied corrected affidavits, and a son said he had only recently learned further proof was needed.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/111478348?objectPage=36",
+        "https://catalog.archives.gov/id/111478348?objectPage=41"
+      ]
+    },
+    {
+      "archive_id": "111718571",
+      "claim_id": "W-6512",
+      "matched_application_date": "1839-04-22",
+      "matched_certificate_date": "1847-01-19",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "The Pension Office asked for better marriage proof. The family record was with a daughter who had moved away, and the widow’s representative said poverty prevented her from obtaining further evidence until the daughter returned.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/111718571?objectPage=9",
+        "https://catalog.archives.gov/id/111718571?objectPage=34",
+        "https://catalog.archives.gov/id/111718571?objectPage=37"
+      ]
+    },
+    {
+      "archive_id": "196222177",
+      "claim_id": "W-24601",
+      "matched_application_date": "1840-02-15",
+      "matched_certificate_date": "1844-09-06",
+      "finding": "partial clue",
+      "main_obstacle": null,
+      "review_note": "The son reports that the claim was suspended and admitted after his mother died. His later disagreement over the rate and start date does not identify why officials first suspended the claim.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196222177?objectPage=12",
+        "https://catalog.archives.gov/id/196222177?objectPage=19",
+        "https://catalog.archives.gov/id/196222177?objectPage=39",
+        "https://catalog.archives.gov/id/196222177?objectPage=42"
+      ]
+    },
+    {
+      "archive_id": "54808391",
+      "claim_id": "W-2934",
+      "matched_application_date": "1840-03-20",
+      "matched_certificate_date": "1846-05-02",
+      "finding": "date or award concern",
+      "main_obstacle": null,
+      "review_note": "Letters describe more than one benefit period, and by March 1845 her agent describes a pension already allowed. Readings of the certificate page conflict on the year and include a separate certificate under the 1845 resolution.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54808391?objectPage=23",
+        "https://catalog.archives.gov/id/54808391?objectPage=24",
+        "https://catalog.archives.gov/id/54808391?objectPage=26",
+        "https://catalog.archives.gov/id/54808391?objectPage=29"
+      ]
+    },
+    {
+      "archive_id": "196298814",
+      "claim_id": "W-17195",
+      "matched_application_date": "1840-03-26",
+      "matched_certificate_date": "1846-11-11",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "The Pension Office required proof of the husband’s rank and that he was in active service when captured. The applicant and the official records gave conflicting dates.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196298814?objectPage=66",
+        "https://catalog.archives.gov/id/196298814?objectPage=70",
+        "https://catalog.archives.gov/id/196298814?objectPage=51",
+        "https://catalog.archives.gov/id/196298814?objectPage=52"
+      ]
+    },
+    {
+      "archive_id": "54630980",
+      "claim_id": "W-7505",
+      "matched_application_date": "1841-08-07",
+      "matched_certificate_date": "1844-10-21",
+      "finding": "documented obstacle",
+      "main_obstacle": "paperwork",
+      "review_note": "Her attorney said the pension papers had been sent to a House committee instead of the Pension Office. A subsequent letter supplied an affidavit after the original discharge was destroyed.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54630980?objectPage=14",
+        "https://catalog.archives.gov/id/54630980?objectPage=17"
+      ]
+    },
+    {
+      "archive_id": "54841006",
+      "claim_id": "W-19758",
+      "matched_application_date": "1842-04-14",
+      "matched_certificate_date": "1844-12-04",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "The Pension Office said it could not verify the full length of the husband’s service and offered a pension based on six months. A witness also corrected a marriage date entered in an earlier affidavit.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54841006?objectPage=31",
+        "https://catalog.archives.gov/id/54841006?objectPage=33"
+      ]
+    },
+    {
+      "archive_id": "196304046",
+      "claim_id": "W-8483",
+      "matched_application_date": "1842-08-30",
+      "matched_certificate_date": "1847-08-13",
+      "finding": "documented obstacle",
+      "main_obstacle": "eligibility",
+      "review_note": "The application was initially rejected because the husband was alive when the 1838 law passed. The Pension Office later requested a copy of the marriage bond before issuing a certificate.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196304046?objectPage=33",
+        "https://catalog.archives.gov/id/196304046?objectPage=47",
+        "https://catalog.archives.gov/id/196304046?objectPage=48"
+      ]
+    },
+    {
+      "archive_id": "54657438",
+      "claim_id": "W-7512",
+      "matched_application_date": "1843-05-17",
+      "matched_certificate_date": "1844-12-11",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "The Pension Office questioned whether witnesses were describing overlapping tours of service and returned a deposition for authentication.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54657438?objectPage=23",
+        "https://catalog.archives.gov/id/54657438?objectPage=30",
+        "https://catalog.archives.gov/id/54657438?objectPage=32"
+      ]
+    },
+    {
+      "archive_id": "111782652",
+      "claim_id": "W-6380",
+      "matched_application_date": "1843-05-23",
+      "matched_certificate_date": "1845-08-19",
+      "finding": "partial clue",
+      "main_obstacle": null,
+      "review_note": "An earlier claim under the 1838 act faced an eligibility rejection. The plotted application and award refer to the 1843 continuation. The file also shows a request for marriage proof, but how these events affected the plotted interval remains uncertain.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/111782652?objectPage=3",
+        "https://catalog.archives.gov/id/111782652?objectPage=29",
+        "https://catalog.archives.gov/id/111782652?objectPage=48",
+        "https://catalog.archives.gov/id/111782652?objectPage=54"
+      ]
+    },
+    {
+      "archive_id": "111665763",
+      "claim_id": "W-18330",
+      "matched_application_date": "1843-06-27",
+      "matched_certificate_date": "1844-06-20",
+      "finding": "partial clue",
+      "main_obstacle": null,
+      "review_note": "The office requested a Connecticut comptroller certificate for her 1838 claim. The letter separately enclosed the application under the 1843 renewal, which is the plotted claim.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/111665763?objectPage=32",
+        "https://catalog.archives.gov/id/111665763?objectPage=45",
+        "https://catalog.archives.gov/id/111665763?objectPage=46",
+        "https://catalog.archives.gov/id/111665763?objectPage=47"
+      ]
+    },
+    {
+      "archive_id": "144277060",
+      "claim_id": "W-19398",
+      "matched_application_date": "1843-07-14",
+      "matched_certificate_date": "1845-04-14",
+      "finding": "documented obstacle",
+      "main_obstacle": "eligibility",
+      "review_note": "A rejection note cites the husband’s death in February 1843. The claim was marked suspended in 1843 and the subsequent certificate cites the 1838 act and January 1845 resolution.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/144277060?objectPage=7",
+        "https://catalog.archives.gov/id/144277060?objectPage=43",
+        "https://catalog.archives.gov/id/144277060?objectPage=19"
+      ]
+    },
+    {
+      "archive_id": "196129087",
+      "claim_id": "W-26770",
+      "matched_application_date": "1843-07-28",
+      "matched_certificate_date": "1846-03-29",
+      "finding": "date or award concern",
+      "main_obstacle": null,
+      "review_note": "The certificate page reads March 1844 in one text version and March 1846 in another. The additional-proof notation located in the file names the veteran rather than the widow’s matched claim.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196129087?objectPage=3",
+        "https://catalog.archives.gov/id/196129087?objectPage=20",
+        "https://catalog.archives.gov/id/196129087?objectPage=26"
+      ]
+    },
+    {
+      "archive_id": "54518113",
+      "claim_id": "W-5270",
+      "matched_application_date": "1843-08-17",
+      "matched_certificate_date": "1846-05-16",
+      "finding": "date or award concern",
+      "main_obstacle": null,
+      "review_note": "Officials directed the widow to file under the 1838 act and give up the 1836 route. The plotted declaration cites the 1836 act and the certificate cites the 1838 act, so the interval spans the change in claim.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54518113?objectPage=13",
+        "https://catalog.archives.gov/id/54518113?objectPage=27",
+        "https://catalog.archives.gov/id/54518113?objectPage=39",
+        "https://catalog.archives.gov/id/54518113?objectPage=42",
+        "https://catalog.archives.gov/id/54518113?objectPage=43"
+      ]
+    },
+    {
+      "archive_id": "144047940",
+      "claim_id": "W-21442",
+      "matched_application_date": "1843-08-18",
+      "matched_certificate_date": "1844-10-11",
+      "finding": "no linked reason located",
+      "main_obstacle": null,
+      "review_note": "The suspension and missing service records located in the file concern the veteran’s earlier application. No specific obstacle was established for the widow’s matched award.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/144047940?objectPage=9",
+        "https://catalog.archives.gov/id/144047940?objectPage=17",
+        "https://catalog.archives.gov/id/144047940?objectPage=33",
+        "https://catalog.archives.gov/id/144047940?objectPage=37"
+      ]
+    },
+    {
+      "archive_id": "54473177",
+      "claim_id": "W-286",
+      "matched_application_date": "1843-09-27",
+      "matched_certificate_date": "1846-01-09",
+      "finding": "date or award concern",
+      "main_obstacle": null,
+      "review_note": "The certificate page is read as January 1844 and January 1846. The recorded 1842 rejection concerns an earlier claim under the 1836 act.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54473177?objectPage=3",
+        "https://catalog.archives.gov/id/54473177?objectPage=4",
+        "https://catalog.archives.gov/id/54473177?objectPage=23",
+        "https://catalog.archives.gov/id/54473177?objectPage=74",
+        "https://catalog.archives.gov/id/54473177?objectPage=84"
+      ]
+    },
+    {
+      "archive_id": "196617096",
+      "claim_id": "W-19346",
+      "matched_application_date": "1843-10-18",
+      "matched_certificate_date": "1845-07-15",
+      "finding": "date or award concern",
+      "main_obstacle": null,
+      "review_note": "Earlier certificates and an office note identify a pension increase and deduction of what had been paid. The plotted date is attached to the higher rate.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196617096?objectPage=36",
+        "https://catalog.archives.gov/id/196617096?objectPage=38",
+        "https://catalog.archives.gov/id/196617096?objectPage=39",
+        "https://catalog.archives.gov/id/196617096?objectPage=46",
+        "https://catalog.archives.gov/id/196617096?objectPage=56"
+      ]
+    },
+    {
+      "archive_id": "53896455",
+      "claim_id": "W-23504",
+      "matched_application_date": "1843-11-01",
+      "matched_certificate_date": "1844-10-07",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "Correspondence says the Pension Office found the evidence insufficient to show that the marriage predated January 1, 1794. The representative called attention to an eyewitness affidavit.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/53896455?objectPage=54",
+        "https://catalog.archives.gov/id/53896455?objectPage=55",
+        "https://catalog.archives.gov/id/53896455?objectPage=65"
+      ]
+    },
+    {
+      "archive_id": "196661262",
+      "claim_id": "W-6117",
+      "matched_application_date": "1843-11-09",
+      "matched_certificate_date": "1844-07-27",
+      "finding": "no linked reason located",
+      "main_obstacle": null,
+      "review_note": "Lost military papers and a request for additional proof concern the veteran’s 1832 application. No specific obstacle was established for the widow’s claim.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196661262?objectPage=8",
+        "https://catalog.archives.gov/id/196661262?objectPage=13",
+        "https://catalog.archives.gov/id/196661262?objectPage=19"
+      ]
+    },
+    {
+      "archive_id": "196340952",
+      "claim_id": "W-26834",
+      "matched_application_date": "1843-11-20",
+      "matched_certificate_date": "1844-08-07",
+      "finding": "no linked reason located",
+      "main_obstacle": null,
+      "review_note": "The forwarding letter estimated the husband’s service and listed evidence already supplied. It did not identify an obstacle to the widow’s certificate.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196340952?objectPage=25",
+        "https://catalog.archives.gov/id/196340952?objectPage=26",
+        "https://catalog.archives.gov/id/196340952?objectPage=28"
+      ]
+    },
+    {
+      "archive_id": "54067399",
+      "claim_id": "W-20787",
+      "matched_application_date": "1843-12-25",
+      "matched_certificate_date": "1846-07-06",
+      "finding": "documented obstacle",
+      "main_obstacle": "paperwork",
+      "review_note": "A forwarding letter explains that after the family moved, the widow’s papers remained unfinished until 1846. The December 1843 declaration bears a June 1846 clerk’s certification.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54067399?objectPage=34",
+        "https://catalog.archives.gov/id/54067399?objectPage=11",
+        "https://catalog.archives.gov/id/54067399?objectPage=37"
+      ]
+    },
+    {
+      "archive_id": "54468646",
+      "claim_id": "W-353",
+      "matched_application_date": "1844-02-06",
+      "matched_certificate_date": "1844-12-03",
+      "finding": "partial clue",
+      "main_obstacle": null,
+      "review_note": "The agent sent additional proof in June 1844 and enclosed the declaration and proof again for the 1843 benefit in November. The record does not specify what was missing or establish that this caused a hold.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54468646?objectPage=36",
+        "https://catalog.archives.gov/id/54468646?objectPage=37",
+        "https://catalog.archives.gov/id/54468646?objectPage=40"
+      ]
+    },
+    {
+      "archive_id": "196286394",
+      "claim_id": "W-20264",
+      "matched_application_date": "1844-02-08",
+      "matched_certificate_date": "1846-04-30",
+      "finding": "documented obstacle",
+      "main_obstacle": "proof",
+      "review_note": "A September 1844 Pension Office letter accepted the marriage evidence but required official proof of the husband’s service. The file includes a new witness affidavit about his service from February 1846.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/196286394?objectPage=46",
+        "https://catalog.archives.gov/id/196286394?objectPage=35",
+        "https://catalog.archives.gov/id/196286394?objectPage=36"
+      ]
+    },
+    {
+      "archive_id": "54785742",
+      "claim_id": "W-794",
+      "matched_application_date": "1844-03-30",
+      "matched_certificate_date": "1845-04-19",
+      "finding": "partial clue",
+      "main_obstacle": null,
+      "review_note": "The file marks the widow’s claim rejected and later identifies the March 1844 declaration as the basis of her eventual award. It supplies no explicit reason for rejection in the located records.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54785742?objectPage=13",
+        "https://catalog.archives.gov/id/54785742?objectPage=18",
+        "https://catalog.archives.gov/id/54785742?objectPage=21",
+        "https://catalog.archives.gov/id/54785742?objectPage=22"
+      ]
+    },
+    {
+      "archive_id": "54083176",
+      "claim_id": "W-5879",
+      "matched_application_date": "1844-04-06",
+      "matched_certificate_date": "1845-06-23",
+      "finding": "documented obstacle",
+      "main_obstacle": "eligibility",
+      "review_note": "Correspondence records that the 1838 claim was blocked because her husband’s pension ran past the benefit period covered by that act. The later certificate cites the January 1845 resolution and the 1838 act.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54083176?objectPage=33",
+        "https://catalog.archives.gov/id/54083176?objectPage=38",
+        "https://catalog.archives.gov/id/54083176?objectPage=31"
+      ]
+    },
+    {
+      "archive_id": "54099092",
+      "claim_id": "W-23719",
+      "matched_application_date": "1844-04-22",
+      "matched_certificate_date": "1844-07-25",
+      "finding": "no linked reason located",
+      "main_obstacle": null,
+      "review_note": "Later obstacles concerned the family’s application after the widow’s death. The file separately confirms the July 1844 certificate without explaining the earlier interval.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54099092?objectPage=30",
+        "https://catalog.archives.gov/id/54099092?objectPage=32",
+        "https://catalog.archives.gov/id/54099092?objectPage=35"
+      ]
+    },
+    {
+      "archive_id": "54415706",
+      "claim_id": "W-352",
+      "matched_application_date": "1844-05-02",
+      "matched_certificate_date": "1845-03-15",
+      "finding": "documented obstacle",
+      "main_obstacle": "eligibility",
+      "review_note": "The file records rejection and later admission under the January 1845 resolution. The widow’s affidavit identifies the 1844 restriction on overlapping payments as the obstacle to the pension period covered by the March 1845 certificate. The office also refers to another declaration in its admission note.",
+      "source_pages": [
+        "https://catalog.archives.gov/id/54415706?objectPage=9",
+        "https://catalog.archives.gov/id/54415706?objectPage=30",
+        "https://catalog.archives.gov/id/54415706?objectPage=31",
+        "https://catalog.archives.gov/id/54415706?objectPage=37"
+      ]
+    }
+  ]
+}

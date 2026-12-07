@@ -1,0 +1,14 @@
+check,observed,expected,status
+Source checkpoint rows preserved,40058,40058,PASS
+Inventory has one row per digital file_id,20191,20191,PASS
+Inventory covers all source file_ids,20191,20191,PASS
+Primary W file inventory rows,19967,19967,PASS
+File-rate table equals sum of distinct included rates,11890,11890,PASS
+Single-rate queue has one row per single-rate file,8869,8869,PASS
+Multiple-rate queue covers every multiple-rate file,1398,1398,PASS
+Collision review contains only repeated claim identifiers,140,140,PASS
+Parse-review queue contains all nonstandard W parses,28,28,PASS
+No-rate queue contains every W file without an included rate,9700,9700,PASS
+Analysis cohort contains only eligible single-rate files,5856,5856,PASS
+Analysis cohort has one usable period per file,5856,5856,PASS
+Single-rate files reconcile to ready and excluded cohorts,8869,8869,PASS

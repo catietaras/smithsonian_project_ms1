@@ -196,7 +196,7 @@
     if (!response.ok) throw new Error("Widow records are unavailable");
     const people = await response.json();
     records = new Map(people.map((person) => [person.id, person]));
-    if (typeof setupWidowClaimExplorer === "function") followClaim = await setupWidowClaimExplorer(people);
+    if (typeof setupWidowClaimExplorer === "function") followClaim = await setupWidowClaimExplorer();
 
     const names = new Set();
     duplicateNames = new Set();

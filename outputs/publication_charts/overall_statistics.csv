@@ -1,0 +1,2 @@
+input_file,candidate_page_records,columns,distinct_pension_files,numeric_amount_candidates,missing_amounts,zero_amounts,negative_amounts,usable_certificate_dates,unresolved_certificate_dates,numeric_amount_and_usable_date,provisional_widow_ids,widow_groups_with_numeric_amounts,widow_groups_with_multiple_distinct_amounts,mean,median,minimum,maximum,p99
+search_results/widow_pension_cleaning_checkpoint_20261115_100002.csv,40058,70,20191,15991,24067,42,0,27718,12340,11104,15518,7703,858,75.2234031642799,50.0,0.0,2100.0,525.0

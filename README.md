@@ -1,4 +1,11 @@
 Smithsonian widow-pension awards
+
+## Current prototype
+
+The benefit-start-to-certificate scatter plot uses **8,368 pension files**, with one date pair per file after screening. The application-to-certificate chart uses **1,427 of those files** with a recorded filing date and a likely matching certificate, including 44 pairs checked against the scans. The date of a sworn declaration can differ from the date the Pension Office received the claim.
+
+The earlier prototype plotted 4,921 files. The research notes below describe earlier stages, including a separate analysis that counted candidate pages.
+
 Part 1: Project documentation: November 5, 2026
 Research objective
 Identify unusually high or low annual pension-rate candidates and investigate their relationship to veteran rank, service duration, and historical period. Flagged values are research leads, not findings of error or fraud.
@@ -7,7 +14,7 @@ The project uses OCR of NARA Revolutionary War pension and bounty-land applicati
 
 That search favors standardized annual-rate certificates. It does not establish complete coverage of early claims, private acts, orphan claims, or unpaid veteran balances. Broader corpus discovery remains unfinished.
 Chronology and analytical periods
-The project’s historical framework begins with the Continental Congress resolution of August 24, 1780. It distinguishes 21 chronological periods covering early claims and subsequent legal and administrative changes. The summary tables reviewed here use a narrower seven-period grouping beginning in 1836, with earlier and unresolved records listed separately.
+The project’s proposed historical framework begins with the Continental Congress resolution of August 24, 1780. It distinguishes 21 chronological periods covering early claims and subsequent legal and administrative changes. Those 21 periods have not been implemented in the current analysis. The summary tables reviewed here use a narrower seven-period grouping beginning in 1836, with earlier and unresolved records listed separately.
 
 Certificate issue date, pension commencement date, and governing law remain separate. A later certificate may concern an earlier law. The earliest certificate found is not necessarily an initial award.
 
@@ -42,16 +49,17 @@ Copied the analysis table into name_review and retained the original name fields
    - Added 10,424 provisional cleaned-name candidates.
    - Retained all 40,058 working records. No people were merged.
 Two user inspections clarified location headings for the Elizabeth Jesse and Belinda Stoughton records. These did not verify every spelling or relationship. Further manual verification was paused.
+The intermediate additions and refinements listed above are documented process results. They cannot be independently reproduced from the final checkpoint alone. The final counts of present and missing provisional widow IDs can be checked directly against the checkpoint.
 Date endpoint
-March 27, 1899 appears in the OCR for NARA file 196142829, page 64. In the uploaded award-history CSV, its parsed date is blank. The scan was not checked, so the date remains unresolved rather than established as an OCR error.
+March 27, 1899 appears in the OCR for NARA file 196142829, page 64. In the uploaded award-history CSV, its parsed date is blank. The current cleaning checkpoint separately contains 1899-03-27 in its certificate-issue-date field and assigns the row to the open-ended “1853-02-03 onward” period. The scan was not checked, so the parsed value remains unverified. It is not established as an OCR error or a confirmed project endpoint.
 
-The latest populated parsed date found in that CSV was June 12, 1898, also unverified. No latest source-confirmed date has been established.
+The latest populated parsed date found in the award-history CSV was June 12, 1898, also unverified. This differs from the cleaning checkpoint because the two files contain different date-processing results. No latest source-confirmed date has been established.
 Initial visualizations and story
 Three preliminary charts were collected in a PDF: mean and median candidates by certificate period; numeric-amount availability by period; and mean and median candidates for selected service-duration groups in the earliest displayed period. Earlier pipeline documentation also lists histograms, which were not regenerated from the current checkpoint.
 
 The comparisons establish baselines for identifying unusual amounts. The availability chart shows where those baselines rest on incomplete evidence. Mean/median bars summarize differences but do not identify individual anomalies. An interactive distribution chart with period, rank, and duration filters and a source-record detail panel is planned, not built. It will connect unusual values to comparable records and source documents.
 
-The PDF charts were relabeled “Feb 1853–Mar 1899,” with an unverified-endpoint note. Values were not recalculated, and the unresolved 1899 record does not contribute to the period bars. The notebook retains the open-ended bin “1853-02-03 onward.”
+The earlier PDF charts were relabeled “Feb 1853 to Mar 1899,” with an unverified-endpoint note. Values were not recalculated, and the unresolved 1899 record does not contribute to those earlier period bars. The notebook retains the open-ended bin “1853-02-03 onward.”
 Part 3: Cleaning, summaries, and anomaly analysis: November 15, 2026
 Consistency checks completed
 All 40,058 records were preserved. Checks found:
@@ -84,7 +92,7 @@ Numeric pages with provisional widow IDs	10,777	$70.68	$47.76
 One mean candidate per provisional widow group	7,703	$70.31	$50.00
 
 
-The first comparison changes coverage; the second changes weighting. The higher overall mean than median suggests right skew. The complete candidate range is $0–$2,100. $525 is the 99th percentile, not the maximum. Values are interpreted as annual historical-dollar amounts and are not inflation-adjusted.
+The first comparison changes coverage; the second changes weighting. The higher overall mean than median suggests right skew. The complete candidate range is $0 to $2,100. $525 is the 99th percentile, not the maximum. Values are interpreted as annual historical-dollar amounts and are not inflation-adjusted.
 
 Of 15,518 provisional widow groups, 7,703 have numeric amounts, 7,815 have none, and 858 have multiple distinct amounts. These are not verified identities or confirmed pension histories.
 Measure within each group with amounts	Mean across groups	Median across groups
@@ -96,7 +104,37 @@ Median extracted annual-rate candidate	$70.12	$50.00
 
 $72.89 is the average of group maxima, not the dataset maximum. Group summaries do not establish initial or final entitlements, lifetime payments, or time-weighted averages. Repeated paperwork may affect within-group means.
 
-Within the 1836–1838 certificate period, median candidates are $30 for 6–under 12 months of service, $57.56 for 12–under 24 months, and $80 for 24 months or more. These groups combine ranks, so duration alone cannot explain the differences. The Captain group in the same period has a median of $273.33 across 16 numeric records. Some combined groups are too small for stable comparisons. These patterns are descriptive, not causal.
+Within the 1836 to 1838 certificate period, median candidates are $30 for 6 to under 12 months of service, $57.56 for 12 to under 24 months, and $80 for 24 months or more. These groups combine ranks, so duration alone cannot explain the differences. The Captain group in the same period has a median of $273.33 across 16 numeric records. Some combined groups are too small for stable comparisons. These patterns are descriptive, not causal.
+
+Publication chart regeneration
+The publication charts were regenerated directly from search_results/widow_pension_cleaning_checkpoint_20261115_100002.csv with analysis/generate_publication_charts.py. The script recomputes every plotted statistic, writes the supporting summary tables, and checks each chart total against the 40,058-row checkpoint before saving output.
+
+Reproduce the outputs with `.venv/bin/python analysis/generate_publication_charts.py`. The script requires pandas, NumPy, and Matplotlib.
+
+The current checkpoint implements the legacy seven certificate-date periods beginning July 4, 1836, plus a pre-1836 group and an unresolved-date group. It does not implement the proposed 21-period historical framework. The final displayed period remains “1853-02-03 onward.” The regenerated charts include the checkpoint row dated 1899-03-27 within that open-ended period because they follow the checkpoint’s certificate-issue-date field. They do not use March 27, 1899 as a confirmed endpoint.
+
+The four charts show:
+1. Mean and median extracted annual-rate candidates for all nine certificate-period groups.
+2. Numeric-amount availability and missingness for all nine groups.
+3. Mean and median candidates for resolved service-duration groups in three selected periods. The complete source table retains every period and the unresolved-duration group.
+4. Candidate distributions by period with a full $0 to $2,100 view and a separate $0 to $525 detail view. Values above $525 remain visible in the full-range panel and in the source table.
+
+All event statuses are retained. Missing amounts are excluded from numeric statistics and are not treated as zero. Zeros and extremes are preserved. Rows remain candidate pages, widow IDs remain provisional and file-scoped, and amounts remain extracted annual-rate candidates rather than verified rates or confirmed payments. Certificate issue dates define chart periods; commencement dates and governing law remain separate. These charts do not generate or update an anomaly-candidate table.
+
+Saved chart outputs:
+- outputs/publication_charts/01_mean_median_by_period.png
+- outputs/publication_charts/02_amount_availability_by_period.png
+- outputs/publication_charts/03_duration_groups_selected_periods.png
+- outputs/publication_charts/04_distribution_full_and_detail.png
+- output/pdf/widow_pension_publication_charts.pdf
+
+Saved source and validation tables:
+- outputs/publication_charts/overall_statistics.csv
+- outputs/publication_charts/period_summary.csv
+- outputs/publication_charts/period_duration_summary.csv
+- outputs/publication_charts/chart_validation.csv
+
+All 19 recorded validation checks passed. The regenerated overall statistics are a mean of $75.22, median of $50, minimum of $0, maximum of $2,100, and 99th percentile of $525.
 
 Older columns named lowest_observed_rate, highest_observed_rate, mean_observed_rate, and median_observed_rate mean these extracted-candidate measures. A rename/export cell was provided, but its execution has not been confirmed.
 Anomaly-candidate analysis: next step
@@ -115,6 +153,8 @@ AI assistance and researcher review
 I directed the notebook work by describing in plain English what I wanted the code to do. AI generated Python code for name-cleaning suggestions, consistency checks, statistical summaries, and CSV exports. I checked the code, ran it in my notebook, reviewed the outputs, and requested revisions.
 
 My review included record counts, sample transformations, summary labels, and preservation of original values and anomalies. I also inspected selected source pages to distinguish location headings from names. These checks do not establish the historical accuracy of every extracted value. Results remain exploratory.
+
+A fuller disclosure of AI-assisted tasks, recurring instructions, human review, and evidence boundaries is in [AI_USE.md](AI_USE.md).
 Saved outputs
 Saved under search_results/:
 File	Contents

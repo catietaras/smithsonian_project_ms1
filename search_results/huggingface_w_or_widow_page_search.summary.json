@@ -1,0 +1,91 @@
+{
+  "dataset": "RevolutionCrossroads/nara_revolutionary_war_pension_files",
+  "shards": [
+    {
+      "file": "0000.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0001.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0001.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0002.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0002.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0003.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0003.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0004.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0004.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0005.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0005.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0006.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0006.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0007.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0007.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0008.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0008.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0009.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0009.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0010.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0010.parquet",
+      "rows": 182972
+    },
+    {
+      "file": "0011.parquet",
+      "url": "https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files/resolve/refs%2Fconvert%2Fparquet/default/train/0011.parquet",
+      "rows": 182971
+    }
+  ],
+  "page_rows_searched": 2195663,
+  "page_rows_without_file_id": 0,
+  "distinct_archival_file_ids": 78745,
+  "matching_file_ids": 47499,
+  "match_categories": {
+    "widow_only": 21940,
+    "w_prefix_only": 3291,
+    "both": 22268
+  },
+  "previous_file_level_matches": 47499,
+  "matched_in_both_searches": 47499,
+  "matches_added_by_page_search": 0,
+  "added_by_page_search_by_category": {},
+  "previous_matches_not_flagged_by_page_search": 0,
+  "previous_matching_file_ids_absent_from_page_dataset": 0,
+  "union_of_both_searches": 47499,
+  "rules": {
+    "w_prefix_in_title": "\\bfiles?\\s*[:#]?\\s*W\\s*[-.#:]?\\s*\\d[\\d,]*",
+    "widow_word": "\\bwidow\\b",
+    "widow_fields": [
+      "title",
+      "RevX_OCR_text",
+      "fs_extractedText",
+      "transcriptionText"
+    ]
+  }
+}

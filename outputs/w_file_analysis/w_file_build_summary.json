@@ -1,0 +1,16 @@
+{
+  "source_rows": 40058,
+  "digital_files": 20191,
+  "primary_w_files": 19967,
+  "parsed_unique_w_claim_ids": 19897,
+  "w_claim_ids_with_multiple_digital_files": 70,
+  "w_files_with_no_included_numeric_rate": 9700,
+  "single_rate_w_files": 8869,
+  "multiple_rate_w_files": 1398,
+  "deduplicated_file_rate_rows": 11890,
+  "w_files_requiring_parse_review": 28,
+  "analysis_ready_single_rate_files": 5856,
+  "single_rate_files_excluded_from_cohort": 3013,
+  "validation_checks": 13,
+  "validation_passes": 13
+}

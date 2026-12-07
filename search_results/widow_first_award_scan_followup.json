@@ -1,0 +1,472 @@
+{
+  "scope": "The 675 claim files in the previous application chart that dropped out of the first-certificate chart. A file with no decision here still needs scan review.",
+  "decisions": {
+    "111403885": {
+      "pages": [
+        2,
+        38
+      ],
+      "note": "Abigail Torrey explicitly says she already received a widow's pension under the 1838 act. These pages are her 1843 follow-on claim.",
+      "followup": true
+    },
+    "111409207": {
+      "match": [
+        "Miriam Townsend",
+        "1838-07-25",
+        "1838-12-24",
+        9,
+        69
+      ],
+      "note": "The declaration and first certificate identify Jonathan Townsend and the 1836 act. Page 2 gives a later increase from the first certificate's rate."
+    },
+    "111411321": {
+      "match": [
+        "Mercy Tracy",
+        "1848-09-11",
+        "1849-05-21",
+        11,
+        2
+      ],
+      "note": "The declaration and first certificate name James Tracy and cite the July 1848 act. Page 3 lists the July 1848 roll entry."
+    },
+    "111412995": {
+      "match": [
+        "Rachel Trask",
+        "1837-06-13",
+        "1838-06-20",
+        4,
+        2
+      ],
+      "note": "The declaration and roll entry name Peter Trask, both under Section 3 of the 1836 act."
+    },
+    "111418739": {
+      "match": [
+        "Catharine Troutman",
+        "1855-05-15",
+        "1856-04-29",
+        9,
+        8
+      ],
+      "note": "Both widow documents cite the 1853 act and name Peter Troutman. Page 2 records the veteran's own 1833 certificate."
+    },
+    "111425226": {
+      "match": [
+        "Huldah Tucker",
+        "1836-11-09",
+        "1842-07-23",
+        14,
+        2
+      ],
+      "note": "The declaration and its copy on page 5 give the same date under the 1836 act. The first certificate names Huldah as Zephaniah Tucker's widow."
+    },
+    "111429373": {
+      "match": [
+        "Judith Turner",
+        "1838-03-08",
+        "1838-04-02",
+        11,
+        2
+      ],
+      "note": "The sworn declaration and the roll entry both name James Turner and cite the 1836 act."
+    },
+    "111429407": {
+      "match": [
+        "Mary Turner",
+        "1837-03-20",
+        "1838-01-02",
+        14,
+        2
+      ],
+      "note": "Both pages concern her claim on Jeremiah Turner's service under the 1836 act. Page 3 is the veteran's own certificate."
+    },
+    "111438982": {
+      "match": [
+        "Elizabeth Underwood",
+        "1841-12-13",
+        "1842-06-29",
+        3,
+        2
+      ],
+      "note": "The declaration and first roll certificate name Howell Underwood and cite the 1836 act."
+    },
+    "111448643": {
+      "pages": [
+        2,
+        23,
+        46
+      ],
+      "note": "Gertrude Vanderpoel says she is already on the roll; the certificate on page 23 is marked as an increase. Her first award still needs a date pair.",
+      "followup": true
+    },
+    "111450675": {
+      "match": [
+        "Jane Van Doren",
+        "1837-12-23",
+        "1841-02-01",
+        3,
+        2
+      ],
+      "note": "The declaration and first roll entry both identify Jacob Van Doren and the 1836 act."
+    },
+    "111473195": {
+      "pages": [
+        2,
+        3,
+        5,
+        40
+      ],
+      "note": "The 1854 declaration and roll entry match for Amy Vrooman. A second widow certificate on page 3 is faint and its date needs a firmer reading.",
+      "followup": true
+    },
+    "111475085": {
+      "match": [
+        "Rosanna Wade",
+        "1853-06-10",
+        "1853-11-04",
+        9,
+        4
+      ],
+      "note": "The sworn declaration and widow roll entry both cite the 1853 act and identify John Wade. Page 2 is John's own certificate."
+    },
+    "111478348": {
+      "pages": [
+        2,
+        3,
+        21
+      ],
+      "note": "The 1837 declaration and 1845 certificate identify Freelove Waid. The certificate has no arrears filled in and page 3 has a possible earlier pension reference to resolve.",
+      "followup": true
+    },
+    "111486060": {
+      "match": [
+        "Hannah Walker",
+        "1837-01-09",
+        "1837-04-12",
+        13,
+        2
+      ],
+      "note": "The widow's declaration and first certificate cite the 1836 act and name Matthias Walker. The 1819 certificate on page 3 is Matthias's."
+    },
+    "111486119": {
+      "match": [
+        "Elizabeth Walker",
+        "1840-08-04",
+        "1840-09-22",
+        17,
+        2
+      ],
+      "note": "The declaration and first certificate cite the July 1838 act and identify John Walker."
+    },
+    "111500018": {
+      "pages": [
+        2,
+        3,
+        24
+      ],
+      "note": "Phoebe Ward explicitly filed for the 1843 continuation covering widows who had already received a pension under the 1838 act. Her first award still needs a date pair.",
+      "followup": true
+    },
+    "111507139": {
+      "pages": [
+        2,
+        4
+      ],
+      "note": "The date in Elizabeth Warner's declaration is faint. The July 1836 date in the prior match is the law cited on the page.",
+      "followup": true
+    },
+    "111513152": {
+      "pages": [
+        2,
+        3,
+        14
+      ],
+      "note": "Mary Waterbury's 1843 declaration reports her earlier pension under the July 1838 act. Her first award still needs a date pair.",
+      "followup": true
+    },
+    "111516864": {
+      "match": [
+        "Molly Watkins",
+        "1837-01-27",
+        "1837-03-11",
+        8,
+        3
+      ],
+      "note": "The declaration and widow's first certificate identify Edward Watkins and cite the 1836 act. Page 2 is Edward's 1833 certificate."
+    },
+    "111523464": {
+      "pages": [
+        2,
+        3,
+        35
+      ],
+      "note": "Lucy Way's 1843 declaration says she already had a pension under the 1838 act. Her first award still needs a date pair.",
+      "followup": true
+    },
+    "111532176": {
+      "match": [
+        "Margaret Webster",
+        "1836-08-19",
+        "1837-11-04",
+        15,
+        2
+      ],
+      "note": "The sworn declaration and widow's roll entry both identify Samuel Webster and cite the 1836 act. Page 3 records Samuel's own certificate."
+    },
+    "111533390": {
+      "match": [
+        "Rebecca Weed",
+        "1853-05-04",
+        "1853-08-11",
+        15,
+        3
+      ],
+      "note": "Both papers identify Henry Weed. The certificate corrects the printed benefit start to February 3, 1853 and records an August 11, 1853 issue date."
+    },
+    "111423360": {
+      "pages": [
+        2,
+        11,
+        28
+      ],
+      "note": "Eunice Tucker's 1843 declaration reports she already received a pension under the July 1838 act. The 1844 certificate is for the 1843 act. Her first award still needs a date pair.",
+      "followup": true
+    },
+    "111644877": {
+      "match": [
+        "Hannah Young",
+        "1861-07-30",
+        "1862-05-28",
+        24,
+        10
+      ],
+      "note": "Both pages identify John Young and cite the 1853 act. Pages 2–3 are his service declaration."
+    },
+    "111650158": {
+      "match": [
+        "Magdalena Zimmerman",
+        "1838-09-05",
+        "1839-04-16",
+        5,
+        3
+      ],
+      "note": "The declaration and widow roll entry name Jacob Zimmerman under the 1838 act. Page 2 is Jacob's certificate."
+    },
+    "111656626": {
+      "match": [
+        "Rachel Wells",
+        "1839-07-13",
+        "1840-05-04",
+        6,
+        3
+      ],
+      "note": "Her declaration and first certificate name Benjamin Wells and cite the 1836 act. Page 2 is Benjamin's certificate."
+    },
+    "111674058": {
+      "match": [
+        "Hannah Wheeler",
+        "1839-11-23",
+        "1840-09-26",
+        4,
+        2
+      ],
+      "note": "The declaration and certificate name Josiah Wheeler and cite the 1836 act. Her declaration explains she had not applied earlier because she did not know where to obtain proof."
+    },
+    "111674103": {
+      "match": [
+        "Ellen Wheeler",
+        "1837-10-24",
+        "1838-06-09",
+        3,
+        2
+      ],
+      "note": "Both records identify Nathaniel Wheeler and cite the 1836 act."
+    },
+    "111678592": {
+      "match": [
+        "Levina Whipple",
+        "1836-10-18",
+        "1837-05-19",
+        3,
+        2
+      ],
+      "note": "The sworn declaration and first certificate identify Simon Whipple and cite the 1836 act."
+    },
+    "111680336": {
+      "match": [
+        "Eleanor Whitcomb",
+        "1855-12-18",
+        "1856-04-09",
+        23,
+        14
+      ],
+      "note": "The body of the declaration names the 1853 act, which also appears on the certificate. Both identify Paul Whitcomb. Page 2 is Paul's certificate."
+    },
+    "111681970": {
+      "match": [
+        "Mary White",
+        "1838-08-30",
+        "1838-10-18",
+        13,
+        12
+      ],
+      "note": "Both widow documents cite the July 1838 act and identify Christopher White. Page 2 is Christopher's certificate."
+    },
+    "111687586": {
+      "match": [
+        "Esther White",
+        "1839-11-30",
+        "1840-04-13",
+        4,
+        2
+      ],
+      "note": "The declaration, roll entry, and clerk's notes on page 3 name Nathaniel White and the 1838 act."
+    },
+    "111698902": {
+      "match": [
+        "Ruth Whitney",
+        "1836-11-08",
+        "1837-01-03",
+        10,
+        2
+      ],
+      "note": "Both pages identify Ebenezer Whitney. The widow's declaration invokes the 1836 act, and the roll form has that law corrected by hand."
+    },
+    "111645303": {
+      "pages": [
+        2,
+        3,
+        54
+      ],
+      "note": "Cynthia Young's declaration says she had already received a pension under the 1838 act. Page 3 is an 1843 award.",
+      "followup": true
+    },
+    "111658233": {
+      "pages": [
+        2,
+        3,
+        52
+      ],
+      "note": "Rebecca Wells's 1843 declaration seeks arrears and describes prior payments on her widow pension. Page 2 is a later 1843 award.",
+      "followup": true
+    },
+    "111702842": {
+      "match": [
+        "Elizabeth Widener",
+        "1853-06-28",
+        "1854-10-11",
+        7,
+        4
+      ],
+      "note": "The declaration and widow's roll entry name Michael Widener and cite the 1853 act. Page 3 is Michael's certificate."
+    },
+    "111706630": {
+      "match": [
+        "Rebecca Wilcox",
+        "1836-12-12",
+        "1837-03-30",
+        14,
+        2
+      ],
+      "note": "The declaration and widow's certificate name Billy Wilcox and cite the 1836 act. Page 3 is Billy's certificate."
+    },
+    "111709193": {
+      "match": [
+        "Relief Wilder",
+        "1839-04-23",
+        "1839-08-02",
+        4,
+        2
+      ],
+      "note": "The sworn declaration and widow's roll entry name Willis Wilder and cite the 1836 act."
+    },
+    "111709763": {
+      "match": [
+        "Polly Wildman",
+        "1838-08-13",
+        "1838-09-29",
+        4,
+        2
+      ],
+      "note": "Both records identify Matthew Wildman and cite the 1836 act. The note about later payments on page 2 cites a different act."
+    },
+    "111717795": {
+      "match": [
+        "Mary Williams",
+        "1853-03-17",
+        "1853-07-18",
+        9,
+        4
+      ],
+      "note": "Her sworn filing and widow roll entry identify Bartholomew Williams and the February 1853 act. Page 2 is Bartholomew's certificate."
+    },
+    "111718571": {
+      "match": [
+        "Hannah Williams",
+        "1839-04-22",
+        "1847-01-19",
+        4,
+        24
+      ],
+      "note": "The declaration and certificate name Daniel Williams and cite the July 1838 act. A concurrent certificate under the 1843 and 1844 acts on page 2 carries the same issue date."
+    },
+    "111721140": {
+      "match": [
+        "Abigail Williams",
+        "1838-09-07",
+        "1849-08-28",
+        6,
+        25
+      ],
+      "note": "The declaration and first documented widow certificate both cite the July 1838 act and name Hiel Williams. Page 2 is Hiel's certificate."
+    },
+    "111727451": {
+      "match": [
+        "Mary Williams",
+        "1860-10-26",
+        "1861-03-15",
+        33,
+        3
+      ],
+      "note": "The declaration and first documented widow roll entry identify Stephen Williams under the 1853 act. Page 2 is Stephen's certificate."
+    },
+    "111729636": {
+      "match": [
+        "Margaret Williams",
+        "1849-06-08",
+        "1849-09-20",
+        5,
+        2
+      ],
+      "note": "Her declaration and widow's roll entry name William Williams and cite the July 1848 act. Page 3 is William's certificate."
+    },
+    "111730496": {
+      "match": [
+        "Susannah Williamson",
+        "1838-11-30",
+        "1839-11-04",
+        6,
+        2
+      ],
+      "note": "Both records identify Cuthbert Williamson and cite Section 3 of the 1836 act."
+    },
+    "111709835": {
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "followup": true,
+      "note": "Elizabeth Wiles's declaration and 1846 certificate agree on the 1836 law. The certificate leaves arrears blank and the undated widow record on page 3 needs to be resolved."
+    },
+    "111714969": {
+      "pages": [
+        2,
+        3,
+        6,
+        75
+      ],
+      "followup": true,
+      "note": "Mary Willbanks's 1866 certificate is marked Restoration and page 3 is dated 1869. Neither is the original award for the 1854 filing."
+    }
+  }
+}
