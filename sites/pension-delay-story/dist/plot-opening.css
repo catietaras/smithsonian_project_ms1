@@ -381,6 +381,14 @@
   color: var(--story-label);
 }
 
+.plot-open-percentile {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--story-ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 .plot-open-highlight {
   position: absolute;
   z-index: 1;

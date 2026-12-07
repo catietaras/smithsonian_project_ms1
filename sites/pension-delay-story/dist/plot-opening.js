@@ -166,7 +166,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=27";
+    style.href = "./plot-opening.css?v=28";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -311,8 +311,10 @@
     const tooltip = document.createElement("div");
     tooltip.className = "plot-open-tooltip";
     tooltip.hidden = true;
-    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" hidden></p>';
+    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite" hidden><span class="plot-open-percentile"></span><span class="plot-open-rank-comparison"></span></p>';
     const rankNote = tooltip.querySelector(".plot-open-rank-note");
+    const percentile = rankNote.querySelector(".plot-open-percentile");
+    const rankComparison = rankNote.querySelector(".plot-open-rank-comparison");
     const fileLink = document.createElement("a");
     fileLink.textContent = "Open pension file";
     fileLink.target = "_blank";
@@ -393,7 +395,6 @@
             ["Benefit start date", date(benefitStart)],
             ["Certificate date", date(item.date)],
             ["Time between", formatBenefitDuration(benefitStart, new Date(item.date), item.days)],
-            ["Gap rank", formatPercentile(gapRank)],
           ];
       const widowName = point.person?.name || (filingView ? displayWidowName(item.name) : benefitWidowName(item.name));
       const headingFileNumber = !filingView && !widowName ? item.claim : "";
@@ -409,7 +410,8 @@
         return row;
       }));
       rankNote.hidden = filingView;
-      rankNote.textContent = filingView ? "" : `Longer than about ${number.format(Math.round(gapRank))}% of plotted gaps.`;
+      percentile.textContent = filingView ? "" : formatPercentile(gapRank);
+      rankComparison.textContent = filingView ? "" : `Longer than about ${number.format(Math.round(gapRank))}% of gaps in this plot.`;
       if (filingView) {
         const page = filing.certificate.page;
         fileLink.href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
