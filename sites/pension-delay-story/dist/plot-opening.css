@@ -344,6 +344,30 @@
   overflow-wrap: anywhere;
 }
 
+.plot-open-close {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.35rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--story-label);
+  font: 500 1.25rem/1 var(--sans, system-ui);
+  cursor: pointer;
+}
+
+.plot-open-close:is(:hover, :focus-visible) {
+  background: var(--story-selection);
+  color: var(--story-ink);
+}
+
+.plot-open-tooltip:has(.plot-open-close:not([hidden])) > strong {
+  padding-inline-end: 1.5rem;
+}
+
 .plot-open-tooltip strong {
   display: block;
   color: var(--story-ink);
