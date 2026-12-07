@@ -17,7 +17,7 @@
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
   const number = new Intl.NumberFormat("en-US");
-  const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+  const approximatePercent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
   const ordinal = new Intl.PluralRules("en-US", { type: "ordinal" });
   const ordinalSuffixes = { one: "st", two: "nd", few: "rd", other: "th" };
   // The index sometimes transcribes an office heading along with the widow's name.
@@ -256,7 +256,7 @@
         return row;
       }));
       rankNote.hidden = filingView;
-      rankNote.textContent = filingView ? "" : `Longer than about ${percent.format(shorterGapShare)} of plotted gaps.`;
+      rankNote.textContent = filingView ? "" : `Longer than about ${approximatePercent.format(shorterGapShare)} of plotted gaps.`;
       const page = filingView ? filing.certificate.page : item.page;
       tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
       tooltip.hidden = false;
