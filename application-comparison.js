@@ -1,6 +1,40 @@
 (() => {
   const canvas = document.querySelector("#application-certificate-dots");
   const status = document.querySelector(".application-comparison-status");
+  const followRing = document.querySelector("#filing-follow-ring");
+  const followNote = document.querySelector("#filing-follow-note");
+  let followedWidow;
+  let positions = new Map();
+
+  function updateFollowedDot() {
+    const dot = followedWidow && positions.get(followedWidow.claim);
+    followRing.hidden = !dot;
+    followNote.hidden = !dot;
+    if (!dot) {
+      followNote.textContent = "";
+      return;
+    }
+    followRing.style.left = `${dot.x}px`;
+    followRing.style.top = `${dot.y}px`;
+    followRing.style.setProperty("--widow-follow-color", followedWidow.color);
+    if (followedWidow.claim === "W-8855") {
+      followNote.textContent = `${followedWidow.name} · ${dot.filing.date.slice(0, 4)} filing to ${dot.certificate.date.slice(0, 4)} first certificate · ${dot.days.toLocaleString("en-US")} days`;
+      return;
+    }
+    const filing = formatDate(dot.filing.date);
+    const certificate = formatDate(dot.certificate.date);
+    followNote.textContent = `${followedWidow.name} · ${dot.days.toLocaleString("en-US")} days from filing (${filing}) to certificate (${certificate})`;
+  }
+
+  const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+  function formatDate(value) {
+    return dateFormat.format(new Date(value));
+  }
+
+  document.addEventListener("widow-follow-change", (event) => {
+    followedWidow = event.detail;
+    updateFollowedDot();
+  });
   const yearDays = 365.2425;
   const monthDays = yearDays / 12;
   const ticks = [
@@ -78,6 +112,7 @@
     }
     context.setLineDash([]);
 
+    const dots = new Map();
     context.textAlign = "left";
     pointsByPeriod.forEach((points, index) => {
       const top = plotTop + rowHeight * index;
@@ -106,25 +141,29 @@
 
       context.fillStyle = accent;
       context.globalAlpha = 0.72;
-      for (const { days, claim } of points) {
+      for (const point of points) {
+        const { days, claim_id: claim } = point;
         const claimNumber = Number(claim.replace(/\D/g, ""));
         const offset = (Math.imul(claimNumber, 0x9e3779b1) >>> 0) / 0x100000000;
+        const dot = { ...point, x: x(days), y: top + 4 + offset * (rowHeight - 18) };
+        dots.set(claim, dot);
         context.beginPath();
-        context.arc(x(days), top + 4 + offset * (rowHeight - 18), 2.15, 0, 2 * Math.PI);
+        context.arc(dot.x, dot.y, 2.15, 0, 2 * Math.PI);
         context.fill();
       }
       context.globalAlpha = 1;
     });
+    return dots;
   }
 
   async function renderChart() {
     status.textContent = "Loading application intervals…";
-    const response = await fetch("./assets/application-certificate-days.json?v=3");
+    const response = await fetch("./assets/widow-filing-to-certificate.json?v=2");
     if (!response.ok) throw new Error("The application dates could not be loaded.");
     const records = await response.json();
     const pointsByPeriod = periodLabels.map(() => []);
-    for (const [claim, days, period] of records) pointsByPeriod[period].push({ claim, days });
-    const orderedDays = records.map(([, days]) => days).sort((a, b) => a - b);
+    for (const point of records) pointsByPeriod[point.period].push(point);
+    const orderedDays = records.map(({ days }) => days).sort((a, b) => a - b);
     const medianDays = medianOfSortedDays(orderedDays);
     const meanDays = orderedDays.reduce((total, days) => total + days, 0) / orderedDays.length;
     const periodMedians = pointsByPeriod.map((points) => medianOfSortedDays(points.map(({ days }) => days).sort((a, b) => a - b)));
@@ -132,13 +171,16 @@
       ? points.reduce((total, { days }) => total + days, 0) / points.length
       : null);
     const maximumDays = Math.max(30 * yearDays, orderedDays.at(-1));
-    const draw = () => drawIntervals(pointsByPeriod, periodMedians, periodMeans, medianDays, meanDays, maximumDays);
+    const draw = () => {
+      positions = drawIntervals(pointsByPeriod, periodMedians, periodMeans, medianDays, meanDays, maximumDays) ?? new Map();
+      updateFollowedDot();
+    };
     const periodSummaries = pointsByPeriod.map((points, index) => {
       const median = periodMedians[index] === null ? "no median" : `median ${periodMedians[index]} days`;
       const mean = periodMeans[index] === null ? "no mean" : `mean approximately ${Math.round(periodMeans[index])} days`;
       return `${periodLabels[index]}, ${points.length} files, ${median}, ${mean}`;
     });
-    canvas.setAttribute("aria-label", `Application-to-certificate intervals for ${records.length} files. Overall median: ${medianDays} days. Overall mean: approximately ${Math.round(meanDays)} days. ${periodSummaries.join("; ")}.`);
+    canvas.setAttribute("aria-label", `Filing-to-certificate intervals for ${records.length} matched claims. Overall median: ${medianDays} days. Overall mean: approximately ${Math.round(meanDays)} days. ${periodSummaries.join("; ")}.`);
     draw();
     new ResizeObserver(draw).observe(canvas);
     status.textContent = "";

@@ -344,6 +344,36 @@ function setupPensionExplorer(canvas, groups) {
   ));
   let selection = overall;
   let dotPositions = [];
+  let followedWidow;
+  const followRing = document.querySelector("#scatter-follow-ring");
+  const followNote = document.querySelector("#scatter-follow-note");
+
+  function updateFollowedDot() {
+    const dot = followedWidow && dotPositions.find(({ point }) => point.claim === followedWidow.claim);
+    followRing.hidden = !dot;
+    followNote.hidden = !followedWidow;
+    followNote.textContent = dot
+      ? `${followedWidow.name} · ${dot.point.years.toFixed(2)} years from benefit start to certificate`
+      : followedWidow
+        ? `${followedWidow.name}’s dot is outside this view. Choose All periods or Full range to see it.`
+        : "";
+    if (dot && followedWidow.claim === "W-8855") {
+      const { point } = dot;
+      const startYear = new Date(point.date - point.days * millisecondsPerDay).getUTCFullYear();
+      const certificateYear = new Date(point.date).getUTCFullYear();
+      followNote.textContent = `${followedWidow.name} · ${startYear} benefit start to ${certificateYear} award correction · ${point.years.toFixed(2)} years`;
+    }
+    if (dot) {
+      followRing.style.left = `${dot.x}px`;
+      followRing.style.top = `${dot.y}px`;
+      followRing.style.setProperty("--widow-follow-color", followedWidow.color);
+    }
+  }
+
+  document.addEventListener("widow-follow-change", (event) => {
+    followedWidow = event.detail;
+    updateFollowedDot();
+  });
   let zoomed = false;
   let activeDot;
   let keyboardIndex = 0;
@@ -382,6 +412,7 @@ function setupPensionExplorer(canvas, groups) {
     dotPositions = byPeriod
       ? drawPensionPeriodDots(canvas, selection)
       : drawPensionScatter(canvas, selection, zoomed);
+    updateFollowedDot();
     placementNote.textContent = byPeriod
       ? ""
       : "Across is the gap from pension start to certificate. Up is the certificate issue date. Some files share the same spot.";

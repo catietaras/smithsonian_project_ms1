@@ -42,7 +42,7 @@ const scanCheckedWidowWaits = {
   },
 };
 
-async function setupWidowClaimExplorer(people) {
+async function setupWidowClaimExplorer() {
   const explorer = document.querySelector("#widow-claim-explorer");
   if (!explorer) return;
 
@@ -55,9 +55,6 @@ async function setupWidowClaimExplorer(people) {
     explorer.querySelector("#widow-claim-date-status").hidden = false;
   }
   const waits = { ...applications, ...scanCheckedWidowWaits };
-  const search = explorer.querySelector("#widow-claim-search");
-  const select = explorer.querySelector("#widow-claim-person");
-  const count = explorer.querySelector("#widow-claim-count");
   const profile = explorer.querySelector(".widow-claim-profile");
   const name = explorer.querySelector("#widow-claim-name");
   const file = explorer.querySelector("#widow-claim-file");
@@ -68,24 +65,9 @@ async function setupWidowClaimExplorer(people) {
   const sources = explorer.querySelector("#widow-claim-sources");
   const wait = explorer.querySelector("#widow-claim-wait");
   const waitUnknown = explorer.querySelector("#widow-claim-wait-unknown");
-  const ordered = [...people].sort((a, b) => a.name.localeCompare(b.name) || a.file.localeCompare(b.file));
-  const byId = new Map(people.map((person) => [person.id, person]));
   const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
   const number = new Intl.NumberFormat("en-US");
 
-  function populateMatches() {
-    const words = search.value.toLowerCase().trim().split(/\s+/);
-    const matching = ordered.filter((person) => {
-      const text = `${person.name} ${person.file}`.toLowerCase();
-      return words.every((word) => text.includes(word));
-    });
-    const placeholder = new Option(matching.length ? "Select a widow" : "No matching widows", "");
-    select.replaceChildren(placeholder, ...matching.map((person) => (
-      new Option(`${person.name} · ${person.file}`, person.id)
-    )));
-    select.disabled = matching.length === 0;
-    count.textContent = `${number.format(matching.length)} ${matching.length === 1 ? "profile" : "profiles"}`;
-  }
 
   function addSources(container, entries) {
     entries.forEach(({ url, label }, index) => {
@@ -156,9 +138,8 @@ async function setupWidowClaimExplorer(people) {
 
   function showProfile(person) {
     evidence.hidden = true;
-    profile.hidden = !person;
+    profile.hidden = false;
     paths.replaceChildren();
-    if (!person) return;
     name.textContent = person.name;
     file.textContent = `Pension file ${person.file}`;
     for (const law of person.laws) {
@@ -172,23 +153,9 @@ async function setupWidowClaimExplorer(people) {
     }
   }
 
-  search.addEventListener("input", () => {
-    populateMatches();
-    if (profile.hidden === false) showProfile(null);
-  });
-  select.addEventListener("change", () => {
-    showProfile(byId.get(select.value));
-  });
-  populateMatches();
-  explorer.hidden = false;
-
   return (person) => {
-    if (search.value) {
-      search.value = "";
-      populateMatches();
-    }
-    select.value = person.id;
     showProfile(person);
+    explorer.hidden = false;
     name.focus();
   };
 }

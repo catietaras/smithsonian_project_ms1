@@ -3,19 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="The time between pension start dates, widow applications, and widow award certificates." />
+    <meta name="description" content="Follow seven Revolutionary War widows through the changing pension laws, the claims they made, and the years they spent waiting." />
     <title>How Long Did Revolutionary War Widows Wait for a Pension, and Why?</title>
     <link rel="stylesheet" href="./styles.css?v=96" />
     <link rel="stylesheet" href="./widow-comparison.css?v=24" />
-    <link rel="stylesheet" href="./widow-claim.css?v=10" />
-    <link rel="stylesheet" href="./narrative.css?v=53" />
+    <link rel="stylesheet" href="./widow-claim.css?v=11" />
+    <link rel="stylesheet" href="./narrative.css?v=84" />
+    <link rel="stylesheet" href="./seven-widows.css?v=20" />
     <script src="./gap-screened.js?v=3" defer></script>
-    <script src="./app.js?v=59" defer></script>
-    <script src="./narrative-scroll.js?v=10" defer></script>
-    <script src="./application-comparison.js?v=7" defer></script>
-    <script src="./widow-claim.js?v=16" defer></script>
-    <script src="./widow-period-browser.js?v=38" defer></script>
+    <script src="./app.js?v=61" defer></script>
+    <script src="./seven-widows.js?v=17" defer></script>
+    <script src="./narrative-scroll.js?v=25" defer></script>
+    <script src="./application-comparison.js?v=12" defer></script>
+    <script src="./widow-claim.js?v=17" defer></script>
+    <script src="./widow-period-browser.js?v=39" defer></script>
     <script src="./widow-comparison.js?v=2" defer></script>
+    <script src="./plot-opening.js?v=51" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#findings">Skip to findings</a>
@@ -24,77 +27,186 @@
         <div class="story-opening">
           <div class="story-opening-heading">
             <h1>How Long Did Revolutionary War Widows Wait for a Pension, and Why?</h1>
-            <p class="story-title-question">Congress set the rules for who could apply. The pension files show what happened once widows filed.</p>
+            <p class="story-title-question">Follow seven Revolutionary War widows and learn how their stories helped change the pension laws that shaped their lives.</p>
+            <a class="editorial-full-link" href="./?view=full" data-editorial-only>Open the full timeline</a>
+          </div>
+          <figure class="editorial-opening-record" data-editorial-only>
+            <img src="./assets/dinah-van-cleef-declaration.jpg" width="825" height="1200" alt="Handwritten page from Dinah Van Cleef’s March 1837 sworn declaration" loading="lazy" />
+            <figcaption>Dinah Van Cleef’s sworn declaration, March 1837. Her certificate came 140 days later.</figcaption>
+          </figure>
+          <div class="presentation-intro" data-presentation-only>
+            <p>Dinah Van Cleef received her certificate 140 days after filing. Why does the first chart show 6.41 years?</p>
+            <a href="#law-scroll-1836" data-presentation-widow="dinah">Start with Dinah</a>
           </div>
         </div>
       </header>
 
-      <aside class="widow-thread-key" aria-label="Widow timeline key">
+      <template id="seven-introductions">
+        <div data-widow-thread="mary"><h2>Mary Walden</h2><p>Getting the right to apply took Mary far longer than getting an answer.</p></div>
+        <div data-widow-thread="dinah"><h2>Dinah Van Cleef</h2><p>Dinah’s claim took months to decide. Her pension reached back years.</p></div>
+        <div data-widow-thread="chloe"><h2>Chloe McCullar</h2><p>Getting a pension gave Chloe some security. Keeping it depended on whether Congress renewed it.</p></div>
+        <div data-widow-thread="catharine"><h2>Catharine Oakley</h2><p>Catharine had a claim through each of her marriages. The government had to sort out what it owed her when the two pensions overlapped.</p></div>
+        <div data-widow-thread="pamela"><h2>Pamela Allen</h2><p>Pamela took her claim all the way to Congress. The award came after she was gone.</p></div>
+        <div data-widow-thread="esther"><h2>Esther Damon</h2><p>Congress changed the rules so women like Esther could apply. Years later, it passed a law just for her.</p></div>
+        <div data-widow-thread="rebecca"><h2>Rebecca Goode</h2><p>After Rebecca died, her family got the government to reconsider what it owed her.</p></div>
+      </template>
+
+      <aside class="widow-thread-key" aria-label="Follow a widow">
+        <button type="button" class="widow-follow-all" data-follow-all aria-pressed="true">All widows</button>
         <ul role="list">
-          <li data-widow-thread="dinah">Dinah Van Cleef</li>
-          <li data-widow-thread="chloe">Chloe McCullar</li>
-          <li data-widow-thread="pamela">Pamela Allen</li>
-          <li data-widow-thread="rebecca">Rebecca Goode</li>
-          <li data-widow-thread="esther">Esther Damon</li>
-          <li data-widow-thread="catharine">Catharine Oakley</li>
-          <li data-widow-thread="mary">Mary Walden</li>
+          <li data-widow-thread="esther" data-follow-claim="W-10711"><button type="button" data-follow-widow aria-pressed="false">Esther Damon</button></li>
+          <li data-widow-thread="rebecca" data-follow-claim="W-8855"><button type="button" data-follow-widow aria-pressed="false">Rebecca Goode</button></li>
+          <li data-widow-thread="chloe" data-follow-claim="W-5363"><button type="button" data-follow-widow aria-pressed="false">Chloe McCullar</button></li>
+          <li data-widow-thread="catharine" data-follow-claim="W-10833"><button type="button" data-follow-widow aria-pressed="false">Catharine Oakley</button></li>
+          <li data-widow-thread="dinah" data-follow-claim="W-6353"><button type="button" data-follow-widow aria-pressed="false">Dinah Van Cleef</button></li>
+          <li data-widow-thread="mary" data-follow-claim="W-22524"><button type="button" data-follow-widow aria-pressed="false">Mary Walden</button></li>
+          <li data-widow-thread="pamela" data-follow-claim="W-23428"><button type="button" data-follow-widow aria-pressed="false">Pamela Allen</button></li>
         </ul>
+        <nav class="presentation-route" aria-label="Presentation chapters" data-presentation-only>
+          <a href="#law-scroll-1836" data-presentation-widow="dinah">Dinah</a>
+          <a href="#eligibility" data-presentation-widow="dinah">First chart</a>
+          <a href="#pamela-proof" data-presentation-widow="pamela">Pamela</a>
+          <a href="#application-comparison" data-presentation-widow="pamela">Second chart</a>
+          <a href="#rebecca-revision" data-presentation-widow="rebecca">Rebecca</a>
+          <a href="#esther-1905" data-presentation-widow="esther">Esther</a>
+          <a href="#stories">Story grid</a>
+          <a class="presentation-full" href="./?view=full">Full timeline</a>
+        </nav>
       </aside>
       <div class="widow-thread-rails" aria-hidden="true">
-        <span data-widow-thread="dinah"></span>
-        <span data-widow-thread="chloe"></span>
-        <span data-widow-thread="pamela"></span>
-        <span data-widow-thread="rebecca"></span>
         <span data-widow-thread="esther"></span>
+        <span data-widow-thread="rebecca"></span>
+        <span data-widow-thread="chloe"></span>
         <span data-widow-thread="catharine"></span>
+        <span data-widow-thread="dinah"></span>
         <span data-widow-thread="mary"></span>
+        <span data-widow-thread="pamela"></span>
       </div>
+      <span class="widow-chart-traveler" aria-hidden="true"></span>
 
       <div class="section story-prologue" data-scroll-chapter data-scroll-reveal>
         <div class="story-opening">
-          <div class="story-opening-lead">
-            <article class="opening-beat chronology-beat chronology-story-date" id="war-begins">
-              <span class="chronology-year chronology-year-range">1775–78</span>
+          <div class="story-opening-lead" id="story-start">
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="noah-damon-first-service" data-widow-thread="esther">
+              <time class="chronology-year" datetime="1775-04-19"><span class="chronology-year-label">1775</span></time>
+              <div class="widow-thread-start">
+                <button class="widow-start-percentile" type="button" aria-label="Esther Damon: 45th percentile among 8,368 pension gaps. Longer than about 45% of recorded gaps.">
+                  <span class="widow-percentile-number" aria-hidden="true">45th</span>
+                  <span class="widow-percentile-tooltip" aria-hidden="true"><strong>45th percentile</strong><span>Longer than about 45% of recorded gaps.</span></span>
+                </button>
+                <h3><span class="story-date-label">April 19</span> Esther Damon’s future husband begins his wartime service</h3>
+                <p>Noah began serving the day of Lexington and Concord, decades before his marriage to Esther. <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">Noah’s service record</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="goode-marriage" data-widow-thread="rebecca">
+              <span class="chronology-year chronology-year-range"><span class="chronology-repeat-year">c. 1775</span></span>
+              <div class="widow-thread-start">
+                <button class="widow-start-percentile" type="button" aria-label="Rebecca Goode: 100th percentile among 8,368 pension gaps. Among the longest gaps in the files.">
+                  <span class="widow-percentile-number" aria-hidden="true">100th</span>
+                  <span class="widow-percentile-tooltip" aria-hidden="true"><strong>100th percentile</strong><span>Among the longest gaps in the files.</span></span>
+                </button>
+                <h3>Rebecca Goode recalls marrying around the start of the war</h3>
+                <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=3" target="_blank" rel="noopener noreferrer">Rebecca’s declaration</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="mccullar-first-enlistment" data-widow-thread="chloe">
+              <time class="chronology-year" datetime="1775-06"><span class="chronology-repeat-year">1775</span></time>
+              <div class="widow-thread-start">
+                <button class="widow-start-percentile" type="button" aria-label="Chloe McCullar: 26th percentile among 8,368 pension gaps. Longer than about a quarter of recorded gaps.">
+                  <span class="widow-percentile-number" aria-hidden="true">26th</span>
+                  <span class="widow-percentile-tooltip" aria-hidden="true"><strong>26th percentile</strong><span>Longer than about a quarter of recorded gaps.</span></span>
+                </button>
+                <h3><span class="story-date-label">June</span> Chloe McCullar’s future husband reports his first enlistment</h3>
+                <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=8" target="_blank" rel="noopener noreferrer">William’s service account</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="douglass-enlistment" data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1775"><span class="chronology-repeat-year">1775</span></time>
+              <div class="widow-thread-start">
+                <button class="widow-start-percentile" type="button" aria-label="Catharine Oakley: 99th percentile among 8,368 pension gaps. Longer than about 99% of recorded gaps.">
+                  <span class="widow-percentile-number" aria-hidden="true">99th</span>
+                  <span class="widow-percentile-tooltip" aria-hidden="true"><strong>99th percentile</strong><span>Longer than about 99% of recorded gaps.</span></span>
+                </button>
+                <h3><span class="story-date-label">Summer</span> Catharine Oakley recalls William Douglass’s first enlistment</h3>
+                <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=21" target="_blank" rel="noopener noreferrer">Catharine’s declaration</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="van-cleef-militia-service" data-widow-thread="dinah">
+              <time class="chronology-year" datetime="1776"><span class="chronology-year-label">1776</span></time>
+              <div class="widow-thread-start">
+                <button class="widow-start-percentile" type="button" aria-label="Dinah Van Cleef: 74th percentile among 8,368 pension gaps. Longer than about three-quarters of recorded gaps.">
+                  <span class="widow-percentile-number" aria-hidden="true">74th</span>
+                  <span class="widow-percentile-tooltip" aria-hidden="true"><strong>74th percentile</strong><span>Longer than about three-quarters of recorded gaps.</span></span>
+                </button>
+                <h3>Witnesses date the militia service behind Dinah Van Cleef’s claim</h3>
+                <p>Garret’s record credits 21 months. Witnesses placed some tours as late as 1782. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=10" target="_blank" rel="noopener noreferrer">Service testimony</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=12" target="_blank" rel="noopener noreferrer">Later service tours</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="andrew-baker-service" data-widow-thread="mary">
+              <time class="chronology-year" datetime="1777-04-02"><span class="chronology-year-label">1777</span></time>
+              <div class="widow-thread-start">
+                <button class="widow-start-percentile" type="button" aria-label="Mary Walden: 73rd percentile among 8,368 pension gaps. Longer than about 73% of recorded gaps.">
+                  <span class="widow-percentile-number" aria-hidden="true">73rd</span>
+                  <span class="widow-percentile-tooltip" aria-hidden="true"><strong>73rd percentile</strong><span>Longer than about 73% of recorded gaps.</span></span>
+                </button>
+                <h3><span class="story-date-label">April 2</span> Mary Walden’s future husband Andrew Baker begins serving</h3>
+                <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=13" target="_blank" rel="noopener noreferrer">Connecticut service record</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="mccullar-second-enlistment" data-widow-thread="chloe">
+              <time class="chronology-year" datetime="1777-06-20"><span class="chronology-repeat-year">1777</span></time>
               <div>
-                <h2 class="story-lead">Service and marriage dates would matter decades later</h2>
-                <p>When a soldier served, when he married, and whether he died in service could all affect when his widow could claim a pension. In 1780, the first provision covered eligible widows of officers who died in service. Decades later, the 1836 law asked whether a widow had married before her husband finished serving.</p>
-                <ul class="wartime-events" id="wartime-marriages" role="list">
-                  <li class="widow-thread-start" data-widow-thread="esther"><strong>April 19, 1775.</strong> Noah Damon’s first recorded term began on the day of Lexington and Concord. <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">Noah’s service record</a></li>
-                  <li class="widow-thread-start" data-widow-thread="rebecca"><strong>Around the start of the war.</strong> Rebecca Goode recalled marrying around this time. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=3" target="_blank" rel="noopener noreferrer">Rebecca’s declaration</a></li>
-                  <li class="widow-thread-start" data-widow-thread="chloe"><strong>June 1775.</strong> William McCullar reported enlisting that June and again on June 20, 1777, for a three-year term he said he completed. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=8" target="_blank" rel="noopener noreferrer">William’s service</a></li>
-                  <li class="widow-thread-start" data-widow-thread="catharine"><strong>Summer 1775.</strong> Catharine Oakley’s declaration dates William Douglass’s first enlistment to that summer. She married him on Jan. 1, 1778. She recalled that he returned to service after their marriage. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=21" target="_blank" rel="noopener noreferrer">Catharine’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=23" target="_blank" rel="noopener noreferrer">Church marriage record</a></li>
-                  <li class="widow-thread-start" data-widow-thread="dinah"><strong>1776.</strong> Witnesses described Garret Van Cleef serving in separate militia tours from 1776 to as late as 1782. His pension record credits 21 months. He and Dinah married Jan. 1, 1778, according to the family record. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=9" target="_blank" rel="noopener noreferrer">Dinah’s marriage record</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=12" target="_blank" rel="noopener noreferrer">Garret’s later service</a></li>
-                  <li class="widow-thread-start" data-widow-thread="mary"><strong>April 2, 1777.</strong> A Connecticut comptroller’s record gives this as the start of Andrew Baker’s service. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=13" target="_blank" rel="noopener noreferrer">Connecticut service record</a></li>
-                  <li class="widow-thread-start" data-widow-thread="pamela"><strong>Oct. 3, 1777.</strong> Pamela Allen gave this as the date of her marriage to Samuel. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=4" target="_blank" rel="noopener noreferrer">Pamela’s testimony</a></li>
-                </ul>
+                <h3><span class="story-date-label">June 20</span> Chloe’s future husband reports a three-year enlistment</h3>
+                <p>William McCullar said he served the full term. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=8" target="_blank" rel="noopener noreferrer">William’s service account</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="allen-marriage" data-widow-thread="pamela">
+              <time class="chronology-year" datetime="1777-10-03"><span class="chronology-repeat-year">1777</span></time>
+              <div class="widow-thread-start">
+                <button class="widow-start-percentile" type="button" aria-label="Pamela Allen: 97th percentile among 8,368 pension gaps. Longer than about 97% of recorded gaps.">
+                  <span class="widow-percentile-number" aria-hidden="true">97th</span>
+                  <span class="widow-percentile-tooltip" aria-hidden="true"><strong>97th percentile</strong><span>Longer than about 97% of recorded gaps.</span></span>
+                </button>
+                <h3><span class="story-date-label">Oct. 3</span> Pamela Allen recalls marrying Samuel</h3>
+                <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=4" target="_blank" rel="noopener noreferrer">Pamela’s testimony</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="oakley-douglass-marriage" data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1778-01-01"><span class="chronology-year-label">1778</span></time>
+              <div>
+                <h3><span class="story-date-label">Jan. 1</span> Catharine marries William Douglass</h3>
+                <p>Catharine said William served after their wedding, which mattered under the 1836 law. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=23" target="_blank" rel="noopener noreferrer">Church marriage record</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=21" target="_blank" rel="noopener noreferrer">Catharine’s declaration</a></p>
+              </div>
+            </article>
+            <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="van-cleef-marriage" data-widow-thread="dinah">
+              <time class="chronology-year" datetime="1778-01-01"><span class="chronology-repeat-year">1778</span></time>
+              <div>
+                <h3><span class="story-date-label">Jan. 1</span> Dinah marries Garret Van Cleef</h3>
+                <p>Witnesses said Garret served after the wedding, as Dinah’s claim required. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=9" target="_blank" rel="noopener noreferrer">Family marriage record</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=12" target="_blank" rel="noopener noreferrer">Later service testimony</a></p>
               </div>
             </article>
             <div class="opening-beat chronology-beat chronology-law-header" id="law-in-opening" data-scroll-step="first-provision">
-              <time class="chronology-year" datetime="1780-08-24">1780</time>
+              <time class="chronology-year" datetime="1780-08-24"><span class="chronology-year-label">1780</span></time>
               <div>
-                <h2 class="story-lead">Congress first authorizes widow pensions</h2>
-                <p>Three years before the Revolutionary War ended, the Continental Congress offered seven years of half pay to eligible widows of officers who died in service. That provision was for deaths in service. Most of the husbands whose families we follow survived the war. Mary Walden lost her first husband in battle the following year. The date of the first widow pension payment remains unknown. <a href="https://www.archives.gov/files/research/microfilm/m804.pdf#page=3" target="_blank" rel="noopener noreferrer">National Archives guide</a></p>
+                <h2 class="story-lead">Some officers’ widows can claim a pension</h2>
+                <p>Eligible widows of officers who died in service could receive seven years of half pay. <a href="https://www.archives.gov/files/research/microfilm/m804.pdf#page=3" target="_blank" rel="noopener noreferrer">National Archives guide</a></p>
               </div>
             </div>
             <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="walden-first-marriage" data-widow-thread="mary">
-              <time class="chronology-year" datetime="1781-01-10">1781</time>
+              <time class="chronology-year" datetime="1781-01-10"><span class="chronology-year-label">1781</span></time>
               <div>
                 <h3><span class="story-date-label">Jan. 10</span> Mary marries Andrew Baker</h3>
-                <p>Mary gave this date in her declaration. Andrew’s sister Eunice testified that she saw them marry. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=5" target="_blank" rel="noopener noreferrer">Mary’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=8" target="_blank" rel="noopener noreferrer">Eunice’s testimony</a></p>
-              </div>
-            </article>
-            <article class="opening-beat chronology-beat chronology-story-date" id="moon-wartime-death">
-              <time class="chronology-year" datetime="1781">1781</time>
-              <div>
-                <h3>Jacob Moon is killed in battle</h3>
-                <p>Ann Hancock’s pension file records that her first husband, Jacob Moon, was killed at Guilford Court House. Her file, W-4691, is one of the 8,368 plotted. It documents a pension under the 1836 law, decades after his death. The chart measures pension dates and does not count wartime deaths. <a href="https://catalog.archives.gov/id/196271450?objectPage=114" target="_blank" rel="noopener noreferrer">Ann’s pension file</a></p>
+                <details class="chronology-support">
+                  <summary>Marriage testimony</summary>
+                  <p>Andrew’s sister Eunice testified that she saw them marry. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=5" target="_blank" rel="noopener noreferrer">Mary’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=8" target="_blank" rel="noopener noreferrer">Eunice’s testimony</a></p>
+                </details>
               </div>
             </article>
             <article class="opening-beat chronology-beat chronology-story-date" id="walden-fort-griswold" data-widow-thread="mary">
-              <time class="chronology-year" datetime="1781-09-06">1781</time>
+              <time class="chronology-year" datetime="1781-09-06"><span class="chronology-repeat-year">1781</span></time>
               <div>
-                <h3><span class="story-date-label">Sept. 6</span> Andrew Baker is killed defending Fort Griswold</h3>
-                <p>Mary said Andrew returned to fight as a volunteer when the fort was attacked. They had been married less than eight months. She described being left without means of support. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">Mary’s account</a></p>
+                <h3><span class="story-date-label">Sept. 6</span> Mary Walden’s first husband is killed defending Fort Griswold</h3>
+                <p>Widowed less than eight months after marrying, Mary said she had no means of support. Andrew had returned to defend the fort as a volunteer. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">Mary’s account</a></p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">
@@ -106,123 +218,155 @@
               </div>
             </article>
             <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="mccullar-marriage" data-widow-thread="chloe">
-              <time class="chronology-year" datetime="1783-07-01">1783</time>
+              <time class="chronology-year" datetime="1783-07-01"><span class="chronology-year-label">1783</span></time>
               <div>
-                <h3><span class="story-date-label">July 1</span> Chloe and William McCullar marry</h3>
-                <p>Chloe and William McCullar married in Barre, Massachusetts, on July 1, before the Treaty of Paris on Sept. 3. William’s reported enlistments came before the marriage. That timing mattered when Congress later covered some marriages after service. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">Marriage record</a></p>
+                <h3><span class="story-date-label">July 1</span> Chloe McCullar and William marry after his reported enlistments</h3>
+                <p>They married in Barre, Massachusetts. A later law covered marriages like theirs. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">Marriage record</a></p>
               </div>
             </article>
-            <div class="opening-beat chronology-beat" id="war-ends" data-scroll-step="war-ends">
-              <time class="chronology-year" datetime="1783-09-03">1783</time>
+            <div class="opening-beat chronology-beat chronology-story-date" id="war-ends" data-claim-date-keep data-scroll-step="war-ends">
+              <time class="chronology-year" datetime="1783-09-03"><span class="chronology-repeat-year">1783</span></time>
               <div>
                 <h2 class="story-lead">The war ends</h2>
-                <p>The conflict that began in 1775 was over. Pension claims continued for generations. We trace those claims in <strong>8,368 surviving files</strong> and follow seven widows through the pension system.</p>
               </div>
             </div>
             <div class="opening-beat chronology-beat chronology-law-header" id="law-1792" data-scroll-step="claims-reopen">
-              <span class="chronology-year chronology-year-range">1792–94</span>
+              <span class="chronology-year chronology-year-range"><span class="chronology-year-label">1792–94</span></span>
               <div>
                 <h2 class="story-lead">Congress reopens early claims</h2>
-                <p>Families could again pursue eligible half-pay claims under the earlier rules. <a href="https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg243-2.pdf#page=2" target="_blank" rel="noopener noreferrer">The 1792 law</a></p>
+                <p>Widows’ families could again pursue eligible half-pay claims. <a href="https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg243-2.pdf#page=2" target="_blank" rel="noopener noreferrer">The 1792 law</a></p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <section class="section period-section" id="periods" aria-labelledby="pension-periods-title">
-        <div class="section-heading narrative-heading">
-          <h2 id="pension-periods-title">When marriage decided eligibility</h2>
-        </div>
-        <div class="early-cohort chronology-beat" id="early-pension-files">
-          <time class="chronology-year" datetime="1800">1800</time>
-          <div class="early-cohort-content">
-            <h3>Why the files start much later</h3>
-            <p>The National Archives says a War Department fire in 1800 apparently destroyed the earlier pension applications and related papers. The earliest national provision also covered a narrow group. The files in this study cannot tell us how many widows received pensions under it or when the first payment arrived. <a href="https://www.archives.gov/files/research/microfilm/m804.pdf#page=9" target="_blank" rel="noopener noreferrer">What survived the fire</a></p>
-            <p><strong>98% of extracted certificate dates</strong> (8,181 of 8,368) fall on or after July 4, 1836, when Congress opened pensions to more widows. That’s why the analysis focuses on 1836 onward. The other 187 files have earlier extracted dates, and some of those readings conflict with other dates in the same files. <a href="#early-date-audit">See the date review</a>.</p>
-          </div>
-        </div>
-
+      <section class="section period-section" id="periods" aria-label="Early pension records and widow eligibility">
         <div class="scroll-chapter law-scroll" data-scroll-chapter>
           <div class="scroll-steps">
+            <article class="chronology-beat chronology-story-date chronology-context" id="early-pension-files" data-claim-date-keep>
+              <time class="chronology-year" datetime="1800"><span class="chronology-year-label">1800</span></time>
+              <div>
+                <h3>A fire at the War Department</h3>
+                <p>The fire appears to have destroyed early pension records. We lack a first payment date and a count of early awards. <a href="https://www.archives.gov/files/research/microfilm/m804.pdf#page=9" target="_blank" rel="noopener noreferrer">What survived the fire</a></p>
+              </div>
+            </article>
+            <aside class="chronology-beat chronology-analysis-note" aria-label="Why the analysis focuses on 1836">
+              <p><strong>98% of extracted certificate dates</strong> (8,181 of 8,368) fall on or after July 4, 1836. Some earlier readings conflict with other dates in the same files. <a href="#early-date-audit">See the date review</a>.</p>
+            </aside>
             <article class="chronology-beat chronology-story-date chronology-context" id="richard-goode-death" data-widow-thread="rebecca">
-              <span class="chronology-year chronology-year-range">c. 1800–07</span>
+              <span class="chronology-year chronology-year-range"><span class="chronology-year-label">c. 1800–07</span></span>
               <div>
                 <h4>Rebecca’s file gives two dates for Richard’s death</h4>
-                <p>Rebecca estimated Richard died around 1800. Her pension certificates give 1807. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=6" target="_blank" rel="noopener noreferrer">Testimony about his death</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=37" target="_blank" rel="noopener noreferrer">First certificate</a></p>
+                <details class="chronology-support">
+                  <summary>The two dates in Rebecca’s file</summary>
+                  <p>Rebecca recalled a death around 1800. Her certificates give 1807. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=6" target="_blank" rel="noopener noreferrer">Testimony about his death</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=37" target="_blank" rel="noopener noreferrer">First certificate</a></p>
+                </details>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date chronology-context" id="samuel-allen-death" data-widow-thread="pamela">
-              <time class="chronology-year" datetime="1810">1810</time>
+              <time class="chronology-year" datetime="1810"><span class="chronology-year-label">1810</span></time>
               <div>
                 <h4><span class="story-date-label">Feb. 2</span> Pamela records Samuel’s death</h4>
-                <p>Pamela’s declaration dates Samuel’s death to Feb. 2, 1810. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=4" target="_blank" rel="noopener noreferrer">Pamela’s testimony</a></p>
+                <details class="chronology-support">
+                  <summary>Pamela’s testimony</summary>
+                  <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=4" target="_blank" rel="noopener noreferrer">Pamela’s testimony</a></p>
+                </details>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date chronology-context" id="garret-van-cleef-death" data-widow-thread="dinah">
-              <time class="chronology-year" datetime="1822">1822</time>
+              <time class="chronology-year" datetime="1822"><span class="chronology-year-label">1822</span></time>
               <div>
-                <h4><span class="story-date-label">July 22</span> Garret Van Cleef dies</h4>
-                <p>Garret died on July 22. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=4" target="_blank" rel="noopener noreferrer">Dinah’s declaration</a></p>
+                <h4><span class="story-date-label">July 22</span> Dinah Van Cleef loses her husband, Garret</h4>
+                <details class="chronology-support">
+                  <summary>Dinah’s declaration</summary>
+                  <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=4" target="_blank" rel="noopener noreferrer">Dinah’s declaration</a></p>
+                </details>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date chronology-context" id="walden-second-widowhood" data-widow-thread="mary">
-              <time class="chronology-year" datetime="1825-09">1825</time>
+              <time class="chronology-year" datetime="1825-09"><span class="chronology-year-label">1825</span></time>
               <div>
                 <h4><span class="story-date-label">September</span> Mary is widowed a second time</h4>
-                <p>Mary recalled marrying Isaac Walden about four years and five months after Andrew’s death. She and a witness placed Isaac’s death in September 1825, giving different days. In 1837, another witness said she depended on friends and the town for support. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=5" target="_blank" rel="noopener noreferrer">Mary’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=15" target="_blank" rel="noopener noreferrer">Testimony about Isaac’s death</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=16" target="_blank" rel="noopener noreferrer">Testimony about Mary’s circumstances</a></p>
+                <details class="chronology-support">
+                  <summary>Mary’s account and witness testimony</summary>
+                  <p>Mary recalled marrying Isaac Walden about four years and five months after Andrew’s death. She and a witness placed Isaac’s death in September but gave different days. A witness said friends and the town supported her in 1837. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=5" target="_blank" rel="noopener noreferrer">Mary’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=15" target="_blank" rel="noopener noreferrer">Testimony about Isaac’s death</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=16" target="_blank" rel="noopener noreferrer">Testimony about Mary’s circumstances</a></p>
+                </details>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date chronology-wait" id="backdated-starts">
-              <time class="chronology-year" datetime="1831">1831</time>
+            <article class="chronology-beat chronology-story-date chronology-context" id="william-mccullar-death" data-widow-thread="chloe">
+              <time class="chronology-year" datetime="1831-02"><span class="chronology-year-label">1831</span></time>
               <div>
-                <h4><span class="story-date-label">March 4</span> Three later awards start on paper</h4>
-                <p>William McCullar died in February. The certificates for Dinah, Pamela, and Rebecca all give March 4 as their benefit start, a date set under a law Congress would pass in 1836. That earlier date is where all three dots begin in the <a href="#findings">benefit-start chart</a>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">Chloe’s application</a></p>
+                <h4><span class="story-date-label">February</span> Chloe’s husband William dies</h4>
+                <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">Pension Office summary</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date chronology-wait" id="backdated-starts" data-claim-date-keep data-claim-date-explanation data-widow-stop="dinah pamela rebecca mary">
+              <time class="chronology-year" datetime="1831-03-04"><span class="chronology-repeat-year">1831</span></time>
+              <div>
+                <h4><span class="story-date-label">March 4</span> <span data-all-widows-copy>Four widows’ awards count back to 1831</span><span data-one-widow-copy>Her benefits count from this date</span></h4>
+                <p><span data-all-widows-copy>Dinah’s, Pamela’s, Rebecca’s, and Mary’s awards count from this date in the </span><span data-one-widow-copy>Her dot starts here in the </span><a href="#findings">benefit-start chart</a>.</p>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date chronology-context" id="oakley-douglass-death" data-widow-thread="catharine">
-              <time class="chronology-year" datetime="1832-03-01">1832</time>
+              <time class="chronology-year" datetime="1832-03-01"><span class="chronology-year-label">1832</span></time>
               <div>
                 <h4><span class="story-date-label">March 1</span> Catharine’s first husband dies</h4>
-                <p>William Douglass died on March 1, 1832. Officials later used that day as the benefit start for Catharine’s award on his service. It is also the start used for her dot in the <a href="#findings">scatter plot</a>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=37" target="_blank" rel="noopener noreferrer">Pension roll entry</a></p>
+                <p>Catharine’s first award counted from William Douglass’s death. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=37" target="_blank" rel="noopener noreferrer">Pension roll entry</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="catharine-covered" data-claim-date-only data-presentation-stop data-widow-thread="catharine" hidden>
+              <time class="chronology-year" datetime="1832-03-01"><span class="chronology-year-label">1832</span></time>
+              <div>
+                <h4><span class="story-date-label">March 1</span> Catharine’s first pension starts counting</h4>
+                <p>Her first award counted from William Douglass’s death. <a href="https://catalog.archives.gov/id/196319131?objectPage=37" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 37">Source</a></p>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date chronology-context" id="damon-marriage" data-widow-thread="esther">
-              <time class="chronology-year" datetime="1835-09-06">1835</time>
+              <time class="chronology-year" datetime="1835-09-06"><span class="chronology-year-label">1835</span></time>
               <div>
-                <h4><span class="story-date-label">Sept. 6</span> Esther and Noah Damon marry</h4>
-                <p>They married in Bridgewater, Vermont, on Sept. 6. Esther was 21 and Noah was about 75. Her mother said the town agreed to support Noah alone, Esther worked to support herself, and the town took some of Esther’s savings for his expenses. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">Esther’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=10" target="_blank" rel="noopener noreferrer">Her mother’s testimony</a></p>
+                <h4><span class="story-date-label">Sept. 6</span> Esther marries Noah decades after his wartime service</h4>
+                <details class="chronology-support">
+                  <summary>Esther’s marriage and how she supported herself</summary>
+                  <p>In Bridgewater, Vermont, Esther married at 21 and Noah at about 75. Her mother said the town agreed to support Noah alone, Esther supported herself by working, and the town took some of her savings for his expenses. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">Esther’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=10" target="_blank" rel="noopener noreferrer">Her mother’s testimony</a></p>
+                </details>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date chronology-context" id="oakley-second-widowhood" data-widow-thread="catharine">
-              <time class="chronology-year" datetime="1835">1835</time>
+              <time class="chronology-year" datetime="1835"><span class="chronology-repeat-year">1835</span></time>
               <div>
                 <h4><span class="story-date-label">1833–35 in the file</span> Catharine remarries and is widowed again</h4>
-                <p>Her 1837 declaration dates her marriage to William Oakley to 1834 and his death to 1835. Her 1855 declaration gives 1833 and 1834. Both accounts place her second widowhood before the July 1836 pension law. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=22" target="_blank" rel="noopener noreferrer">1837 declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=17" target="_blank" rel="noopener noreferrer">1855 declaration</a></p>
+                <details class="chronology-support">
+                  <summary>The two dates Catharine gave</summary>
+                  <p>Catharine’s two declarations disagree on when she married William Oakley and when he died: 1834 and 1835 in the first, 1833 and 1834 in the second. Both place her second widowhood before the 1836 law. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=22" target="_blank" rel="noopener noreferrer">1837 declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=17" target="_blank" rel="noopener noreferrer">1855 declaration</a></p>
+                </details>
               </div>
             </article>
-            <article class="scroll-step law-scroll-turn chronology-beat chronology-law-header" id="law-scroll-1836" data-scroll-step="law-1836">
-              <time class="chronology-year" datetime="1836">1836</time>
+            <article class="chronology-beat chronology-story-date" id="chloe-covered" data-claim-date-only data-presentation-stop data-widow-thread="chloe" hidden>
+              <time class="chronology-year" datetime="1836-03-04"><span class="chronology-year-label">1836</span></time>
               <div>
-                <h3>More widows could claim</h3>
-                <p class="law-rule">Widows of qualifying veterans could claim if they married before their husbands’ last service ended. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg127.pdf#page=2" target="_blank" rel="noopener noreferrer">Read the law</a></p>
-                <dl class="eligibility-date-pair">
-                  <div><dt>Benefit start in some files</dt><dd><time datetime="1831-03-04">Mar. 4, 1831</time></dd></div>
-                  <div><dt>Law passed</dt><dd><time datetime="1836-07-04">July 4, 1836</time></dd></div>
-                </dl>
-                <p>For those awards, five years and four months had already accrued by the day the law passed.</p>
-                <p><strong>Pamela Allen could claim under the law on July 4, 1836.</strong> Her eventual certificate cites Section 3 and credits benefits from March 4, 1831. The same distinction appears in Dinah’s and Rebecca’s certificates. March 4, 1836 is a separate backdated start later used for Chloe’s first award under the 1838 law. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=2" target="_blank" rel="noopener noreferrer">Pamela’s certificate</a></p>
+                <h4><span class="story-date-label">March 4</span> Chloe’s first pension starts counting</h4>
+                <p>Her award under the 1838 law counted back to this date. <a href="https://catalog.archives.gov/id/144178250?objectPage=17" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 17">Source</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="rebecca-files" data-widow-thread="rebecca">
-              <time class="chronology-year" datetime="1837-01-11">1837</time>
+            <article class="scroll-step law-scroll-turn chronology-beat chronology-law-header" id="law-scroll-1836" data-editorial-beat data-widow-stop="dinah pamela rebecca mary catharine" data-scroll-step="law-1836">
+              <time class="chronology-year" datetime="1836"><span class="chronology-year-label">1836</span></time>
+              <div>
+                <h3><span data-all-widows-copy>Dinah, Pamela, and Rebecca can claim</span><span data-one-widow-copy>The law lets her claim</span></h3>
+                <p class="law-rule">Widows could claim if they married before their qualifying husbands finished serving. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg127.pdf#page=2" target="_blank" rel="noopener noreferrer">Read the law</a></p>
+                <p>Some awards under the <time datetime="1836-07-04">July 4</time> law counted back to <time datetime="1831-03-04">March 4, 1831</time>.</p>
+                <p data-widow-copy data-widow-thread="pamela">Pamela’s award cites Section 3. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=2" target="_blank" rel="noopener noreferrer">Pamela’s certificate</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="rebecca-files" data-claim-date-keep data-presentation-stop data-widow-thread="rebecca">
+              <time class="chronology-year" datetime="1837-01-11"><span class="chronology-year-label">1837</span></time>
               <div>
                 <h4><span class="story-date-label">Jan. 11</span> Rebecca gives her sworn declaration</h4>
                 <p>She filed under the 1836 law. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=3" target="_blank" rel="noopener noreferrer">Rebecca’s declaration</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date chronology-wait" id="pamela-files" data-widow-thread="pamela">
-              <time class="chronology-year" datetime="1837-02-01">1837</time>
+            <article class="chronology-beat chronology-story-date chronology-wait" id="pamela-files" data-claim-date-keep data-presentation-stop data-widow-thread="pamela">
+              <time class="chronology-year" datetime="1837-02-01"><span class="chronology-repeat-year">1837</span></time>
               <div>
                 <h4><span class="story-date-label">Feb. 1</span> Pamela gives her sworn declaration</h4>
                 <p>She filed under the 1836 law. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=3" target="_blank" rel="noopener noreferrer">Pamela’s declaration</a></p>
@@ -236,32 +380,75 @@
                 </div>
               </div>
             </article>
-            <article class="scroll-step chronology-beat chronology-law-header" id="law-1837" data-scroll-step="law-1837">
-              <time class="chronology-year" datetime="1837-03-03">1837</time>
+            <article class="scroll-step chronology-beat chronology-law-header" id="law-1837" data-widow-stop="mary catharine" data-scroll-step="law-1837">
+              <time class="chronology-year" datetime="1837-03-03"><span class="chronology-repeat-year">1837</span></time>
               <div>
-                <h3>Widowed again after remarriage</h3>
+                <h3>Women widowed twice can qualify</h3>
                 <p class="law-rule">Under the March 3 amendment, remarried women could qualify if widowed again by July 4, 1836. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg187.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="walden-first-certificate" data-widow-thread="mary">
-              <time class="chronology-year" datetime="1837">1837</time>
+            <article class="chronology-beat chronology-story-date" id="dinah-filing-date" data-claim-date-only data-presentation-stop data-widow-thread="dinah" hidden>
+              <time class="chronology-year" datetime="1837-03-14"><span class="chronology-year-label">1837</span></time>
+              <div>
+                <h4><span class="story-date-label">March 14</span> Dinah files her declaration</h4>
+                <p><a href="https://catalog.archives.gov/id/111446541?objectPage=4" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 4">Source</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="mary-filing-date" data-claim-date-only data-presentation-stop data-widow-thread="mary" hidden>
+              <time class="chronology-year" datetime="1837-04-29"><span class="chronology-year-label">1837</span></time>
+              <div>
+                <h4><span class="story-date-label">April 29</span> Mary files her declaration</h4>
+                <p><a href="https://catalog.archives.gov/id/53866376?objectPage=4" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 4">Source</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="catharine-filing-date" data-claim-date-only data-presentation-stop data-widow-thread="catharine" hidden>
+              <time class="chronology-year" datetime="1837-05-12"><span class="chronology-year-label">1837</span></time>
+              <div>
+                <h4><span class="story-date-label">May 12</span> Catharine files for her first pension</h4>
+                <p>She claimed under the 1836 law on William Douglass’s service. <a href="https://catalog.archives.gov/id/196319131?objectPage=21" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 21">Source</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="mary-certificate-date" data-claim-date-only data-presentation-stop data-widow-thread="mary" hidden>
+              <time class="chronology-year" datetime="1837-06-27"><span class="chronology-year-label">1837</span></time>
+              <div>
+                <h4><span class="story-date-label">June 27</span> Mary’s certificate is issued</h4>
+                <p>Her $80-a-year certificate came 59 days after filing. <a href="https://catalog.archives.gov/id/53866376?objectPage=3" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 3">Source</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="catharine-certificate-date" data-claim-date-only data-presentation-stop data-widow-thread="catharine" hidden>
+              <time class="chronology-year" datetime="1837-07-10"><span class="chronology-year-label">1837</span></time>
+              <div>
+                <h4><span class="story-date-label">July 10</span> Catharine’s first certificate is issued</h4>
+                <p>Her first certificate came 59 days after filing. <a href="https://catalog.archives.gov/id/196319131?objectPage=80" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 80">Source</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="walden-first-certificate" data-presentation-stop data-widow-thread="mary">
+              <time class="chronology-year" datetime="1837"><span class="chronology-repeat-year">1837</span></time>
               <div>
                 <h4><span class="story-date-label">April 29–June 27</span> Mary files and receives a certificate</h4>
-                <p>Mary filed under the 1836 law on April 29 and officials issued her certificate on June 27 at $80 a year. Andrew had died almost 56 years before the certificate. The <a href="#findings">scatter plot</a> measures <strong>6.32 years</strong> from her backdated benefit start of March 4, 1831. From her declaration to the certificate, the interval was <strong>59 days</strong>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">Sworn declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=3" target="_blank" rel="noopener noreferrer">Certificate entry</a></p>
+                <p>Mary filed under the 1836 law. Her $80-a-year certificate came <strong>59 days</strong> later, almost 56 years after Andrew died. Her <a href="#findings">scatter plot</a> dot spans <strong>6.32 years</strong>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=4" target="_blank" rel="noopener noreferrer">Sworn declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=3" target="_blank" rel="noopener noreferrer">Certificate entry</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="oakley-first-award" data-widow-thread="catharine">
-              <time class="chronology-year" datetime="1837">1837</time>
+            <article class="chronology-beat chronology-story-date" id="oakley-first-award" data-presentation-stop data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1837"><span class="chronology-repeat-year">1837</span></time>
               <div>
-                <h4><span class="story-date-label">May 12–July 10</span> Catharine’s first widow pension is awarded</h4>
-                <p>She applied on May 12 on William Douglass’s service. Officials issued a $30-a-year certificate on July 10 under the 1836 law. Later that month, the Secretary of War decided that the pension William Oakley had drawn while he was married to Catharine should not reduce her widow’s award on Douglass’s service. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=21" target="_blank" rel="noopener noreferrer">Sworn declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=80" target="_blank" rel="noopener noreferrer">First certificate</a> · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00365_00_00-066-0126-0000/pdf/SERIALSET-00365_00_00-066-0126-0000.pdf#page=109" target="_blank" rel="noopener noreferrer">The War Department decision</a></p>
+                <h4><span class="story-date-label">May 12–July 10</span> Catharine secures her first widow’s pension</h4>
+                <p>Catharine applied under the 1836 law on William Douglass’s service.</p>
+                <details class="chronology-support">
+                  <summary>Pension amount and War Department ruling</summary>
+                  <p>The award was $30 a year. The Secretary of War ruled that William Oakley’s pension during their marriage should not reduce it. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=21" target="_blank" rel="noopener noreferrer">Sworn declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=80" target="_blank" rel="noopener noreferrer">First certificate</a> · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00365_00_00-066-0126-0000/pdf/SERIALSET-00365_00_00-066-0126-0000.pdf#page=109" target="_blank" rel="noopener noreferrer">The War Department decision</a></p>
+                </details>
               </div>
             </article>
-            <article class="chronology-beat chronology-landmark chronology-story-date chronology-wait" id="widow-comparison" data-widow-thread="dinah">
-              <time class="chronology-year" datetime="1837-08-01">1837</time>
+            <article class="chronology-beat chronology-landmark chronology-story-date chronology-wait" id="widow-comparison" data-claim-date-keep data-editorial-beat data-presentation-stop data-widow-thread="dinah">
+              <time class="chronology-year" datetime="1837-08-01"><span class="chronology-repeat-year">1837</span></time>
               <div>
-                <h4><span class="story-date-label">March 14–Aug. 1</span> Dinah files and receives her certificate</h4>
-                <p>Dinah gave her declaration on March 14. Officials issued Dinah’s certificate on Aug. 1 at $105 a year, <strong>140 days</strong> after her declaration. The <a href="#application-comparison">median was 150 days</a> among the 777 matched files. Dinah’s <a href="#findings">benefit-start dot</a> spans <strong>6.41 years</strong> because her award counts from 1831. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=2" target="_blank" rel="noopener noreferrer">Dinah’s certificate</a></p>
+                <h4><span class="story-date-label"><span data-standard-date-copy>March 14–Aug. 1</span><span data-claim-date-copy>Aug. 1</span></span> <span data-standard-date-copy>Dinah’s claim in two numbers</span><span data-claim-date-copy>Dinah’s certificate is issued</span></h4>
+                <dl class="chronology-wait-comparison">
+                  <div><dt>After she filed</dt><dd><strong>140 days</strong></dd></div>
+                  <div><dt>From her benefit start</dt><dd><strong>6.41 years</strong></dd></div>
+                </dl>
+                <p>Dinah’s wait was slightly shorter than the <a href="#application-comparison">146-day median</a>. Her $105-a-year award counted back to 1831. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=2" target="_blank" rel="noopener noreferrer">Dinah’s certificate</a></p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=4" target="_blank" rel="noopener noreferrer">
@@ -283,7 +470,10 @@
         </div>
       </section>
 
+      <div class="claim-chart-scene">
       <div class="section claim-date-bridge">
+        <p class="claim-date-context" data-full-timeline-only>The law determined when a widow could apply. Her benefits could count from an earlier date.</p>
+        <p class="claim-date-context" data-presentation-only>How much time passed from the date benefits started counting to the certificate?</p>
         <figure class="claim-date-diagram story-measure-guide" id="eligibility" aria-label="Dates used in the pension charts">
           <ol class="claim-date-milestones" role="list">
             <li><strong>Benefit start</strong><span>Date benefits count from</span></li>
@@ -298,6 +488,14 @@
           </div>
         </figure>
       </div>
+
+        <aside class="claim-chart-companion" data-widow-thread="dinah" aria-labelledby="chart-companion-dinah">
+          <h3 id="chart-companion-dinah"><a href="#widow-comparison">Dinah Van Cleef</a></h3>
+          <dl>
+            <div><dt>Filing to certificate</dt><dd>140 days</dd></div>
+            <div><dt>Benefit start to certificate</dt><dd>6.41 years</dd></div>
+          </dl>
+        </aside>
 
       <section class="section" id="findings" aria-labelledby="gap-distribution-title" tabindex="-1">
         <article class="gap-distribution" id="gap-distribution">
@@ -338,6 +536,7 @@
           <p class="scatter-access-text" id="scatter-point-announcement" role="status"></p>
           <div class="scatter-plot" id="gap-scatter">
             <canvas id="gap-scatter-overall" tabindex="0" role="img" aria-describedby="scatter-benefit-span scatter-certificate-span scatter-range-note scatter-placement-note scatter-keyboard-help" aria-label="8,368 individual pension files."></canvas>
+            <span class="widow-follow-ring" id="scatter-follow-ring" hidden aria-hidden="true"></span>
             <div id="scatter-tooltip" class="scatter-tooltip" role="group" aria-labelledby="scatter-record-name" hidden>
               <h3 id="scatter-record-name"></h3>
               <dl class="scatter-record-dates">
@@ -350,6 +549,7 @@
               <a id="scatter-record-source" target="_blank" rel="noreferrer">Open the original pension file</a>
             </div>
           </div>
+          <p class="widow-follow-note" id="scatter-follow-note" hidden></p>
           <p class="chart-instructions" id="scatter-range-note" role="status"></p>
           <p class="chart-instructions" id="scatter-placement-note"></p>
           <p class="scatter-period-note" id="scatter-period-note" hidden></p>
@@ -375,15 +575,16 @@
           </div>
         </article>
       </section>
+      </div>
 
       <div class="section period-section">
         <div class="scroll-chapter law-scroll" data-scroll-chapter>
           <div class="scroll-steps">
-            <article class="chronology-beat chronology-story-date" id="rebecca-first-certificate" data-widow-thread="rebecca">
-              <time class="chronology-year" datetime="1838-02-27">1838</time>
+            <article class="chronology-beat chronology-story-date" id="rebecca-first-certificate" data-claim-date-keep data-presentation-stop data-widow-thread="rebecca">
+              <time class="chronology-year" datetime="1838-02-27"><span class="chronology-year-label">1838</span></time>
               <div>
                 <h4><span class="story-date-label">Feb. 27</span> Rebecca receives her first certificate</h4>
-                <p>On Feb. 27, 412 days after her declaration, officials issued Rebecca’s first certificate at $260 a year. The examiner later recorded that the first award credited 13 months of Richard’s service as a captain. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=37" target="_blank" rel="noopener noreferrer">First certificate</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=36" target="_blank" rel="noopener noreferrer">Examiner’s findings</a></p>
+                <p>Rebecca received a $260-a-year award 412 days after filing. An examiner said it credited Richard with 13 months as a captain. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=37" target="_blank" rel="noopener noreferrer">First certificate</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=36" target="_blank" rel="noopener noreferrer">Examiner’s findings</a></p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=37" target="_blank" rel="noopener noreferrer">
@@ -394,19 +595,33 @@
                 </div>
               </div>
             </article>
-            <article class="scroll-step chronology-beat chronology-law-header" id="law-1838" data-scroll-step="law-1838">
-              <time class="chronology-year" datetime="1838">1838</time>
+            <article class="scroll-step chronology-beat chronology-law-header" id="law-1838" data-widow-stop="chloe" data-scroll-step="law-1838">
+              <time class="chronology-year" datetime="1838"><span class="chronology-repeat-year">1838</span></time>
               <div>
-                <h3>Some marriages after service could qualify</h3>
-                <p class="law-rule">Marriages after service could qualify if they took place before Jan. 1, 1794. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg303.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
-                <p>The July 7 law covered Chloe’s marriage and gave her a five-year pension backdated to March 4, 1836.</p>
+                <h3>Widows like Chloe can qualify if they married after service</h3>
+                <p class="law-rule">The cutoff was Jan. 1, 1794. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg303.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
+                <p>Chloe qualified for five years of coverage backdated to March 4, 1836.</p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="chloe-first-payment" data-widow-thread="chloe">
-              <time class="chronology-year" datetime="1839">1839</time>
+            <article class="chronology-beat chronology-story-date" id="chloe-filing-date" data-claim-date-only data-presentation-stop data-widow-thread="chloe" hidden>
+              <time class="chronology-year" datetime="1839-01-22"><span class="chronology-year-label">1839</span></time>
               <div>
-                <h4><span class="story-date-label">Jan. 22–May 11</span> Chloe’s file records a claim, a certificate, and a payment</h4>
-                <p>Chloe applied Jan. 22. Officials issued her first certificate Feb. 28, and her first recorded payment is dated May 11. Her file shows why the certificate and payment dates need separate evidence. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">Application</a> · <a href="https://www.archives.gov/files/publications/prologue/2008/winter/follow-money-table.pdf#page=2" target="_blank" rel="noopener noreferrer">Payment vouchers</a></p>
+                <h4><span class="story-date-label">Jan. 22</span> Chloe files her claim</h4>
+                <p><a href="https://catalog.archives.gov/id/144178250?objectPage=17" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 17">Source</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="chloe-certificate-date" data-claim-date-only data-presentation-stop data-widow-thread="chloe" hidden>
+              <time class="chronology-year" datetime="1839-02-28"><span class="chronology-year-label">1839</span></time>
+              <div>
+                <h4><span class="story-date-label">Feb. 28</span> Chloe’s first certificate is issued</h4>
+                <p>This is the certificate in the filing-to-certificate chart. <a href="https://catalog.archives.gov/id/144178250?objectPage=25" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 25">Source</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="chloe-first-payment" data-presentation-stop data-widow-thread="chloe">
+              <time class="chronology-year" datetime="1839"><span class="chronology-year-label">1839</span></time>
+              <div>
+                <h4><span class="story-date-label">Jan. 22–May 11</span> Chloe files in January and is paid by May</h4>
+                <p>Her first certificate came Feb. 28. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">Application</a> · <a href="https://www.archives.gov/files/publications/prologue/2008/winter/follow-money-table.pdf#page=2" target="_blank" rel="noopener noreferrer">Payment vouchers</a></p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=17" target="_blank" rel="noopener noreferrer">
@@ -417,19 +632,23 @@
                 </div>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date chronology-wait" id="pamela-proof" data-widow-thread="pamela">
-              <time class="chronology-year" datetime="1840-03-30">1840</time>
+            <article class="chronology-beat chronology-story-date chronology-wait" id="pamela-proof" data-claim-date-keep data-editorial-beat data-presentation-stop data-widow-thread="pamela">
+              <time class="chronology-year" datetime="1840-03-30"><span class="chronology-year-label">1840</span></time>
               <div>
-                <h4><span class="story-date-label">March 30</span> A Senate report records the hold on Pamela’s claim</h4>
-                <p>A Senate report dated March 30 says the Pension Office had suspended her claim. The committee found that witnesses had established six months of Samuel’s service, with the evidence of his other service inconclusive. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00359_00_00-060-0337-0000/pdf/SERIALSET-00359_00_00-060-0337-0000.pdf" target="_blank" rel="noopener noreferrer">Senate report</a></p>
+                <h4><span class="story-date-label">March 30</span> Pamela’s claim stalls over proof of service</h4>
+                <p>Pamela took her case to Congress while the Pension Office was waiting for more proof. Senators accepted that Samuel had served for six months. The evidence for a longer term still fell short, and in 1842 the committee recommended a bill for Pamela at $20 a year. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00359_00_00-060-0337-0000/pdf/SERIALSET-00359_00_00-060-0337-0000.pdf" target="_blank" rel="noopener noreferrer">1840 Senate report</a> · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00399_00_00-086-0420-0000/pdf/SERIALSET-00399_00_00-086-0420-0000.pdf#page=1" target="_blank" rel="noopener noreferrer">1842 Senate report</a></p>
+                <p data-presentation-only><a href="#application-comparison">How long did other widows wait after filing?</a></p>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date" id="walden-child-payment" data-widow-thread="mary">
-              <time class="chronology-year" datetime="1840-04-10">1840</time>
+              <time class="chronology-year" datetime="1840-04-10"><span class="chronology-repeat-year">1840</span></time>
               <div>
-                <h4><span class="story-date-label">April 10</span> The Treasury confirms a payment to Mary’s child</h4>
-                <p>An April 10 letter says that a child of Mary Walden, by then deceased, had been paid an outstanding amount from her pension. The letter records the period covered but gives no date for the payment itself. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=11" target="_blank" rel="noopener noreferrer">Treasury letter</a></p>
-                <a class="claim-timeline-link" href="#mary-timeline">View the full claim timeline</a>
+                <h4><span class="story-date-label">April 10</span> Mary’s child receives an outstanding pension payment</h4>
+                <details class="chronology-support">
+                  <summary>What the Treasury letter confirms</summary>
+                  <p>The Treasury’s letter records the period covered by the payment. The payment date is unknown. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53859629-53869315/53866376.pdf#page=11" target="_blank" rel="noopener noreferrer">Treasury letter</a></p>
+                  <a class="claim-timeline-link" href="#mary-timeline">View the full claim timeline</a>
+                </details>
               </div>
             </article>
           </div>
@@ -438,59 +657,68 @@
 
       <section class="section application-comparison-section" id="application-comparison" aria-labelledby="application-comparison-title">
         <div class="section-heading narrative-heading">
-          <h2 id="application-comparison-title">After filing, the wait for a certificate</h2>
+          <h2 id="application-comparison-title">What happened while they waited?</h2>
+          <p class="claim-chart-transition"><a href="#pamela-proof">Pamela Allen</a> filed in 1837. Three years later, the Pension Office was still asking for proof of Samuel’s service. Other widows also had to show when they married or how long their husbands served.</p>
         </div>
         <div class="application-waits" data-scroll-chapter data-scroll-reveal>
           <div class="application-wait-median" data-scroll-step="overall-wait">
-            <p class="filing-stat">150 <span>days</span></p>
-            <p>Median time from filing to certificate across 777 likely matches.</p>
+            <p class="filing-stat">146 <span>days</span></p>
+            <p>Median time from filing to certificate across 1,427 matched claims.</p>
           </div>
           <div class="application-wait-periods" data-scroll-step="waits-by-period">
             <h3>Waits by legal period</h3>
             <figure class="application-comparison" aria-describedby="application-comparison-note">
-              <canvas id="application-certificate-dots" role="img" aria-label="Application-to-certificate intervals for 777 matched files, grouped by legal period. The overall median is 150 days and the overall mean is about 440 days."></canvas>
+              <div class="filing-plot">
+                <canvas id="application-certificate-dots" role="img" aria-label="Filing-to-certificate intervals for 1,427 matched claims. The median is 146 days and the mean is about 382 days."></canvas>
+                <span class="widow-follow-ring" id="filing-follow-ring" hidden aria-hidden="true"></span>
+              </div>
               <p class="application-comparison-axis">Time to certificate issue · longer intervals are compressed</p>
               <p class="application-comparison-status" role="status"></p>
-              <figcaption id="application-comparison-note">Rows are grouped by certificate date. Solid marks show period medians. A sworn declaration may predate the office’s receipt of the claim.</figcaption>
+              <p class="widow-follow-note" id="filing-follow-note" hidden></p>
+              <figcaption id="application-comparison-note">Rows are grouped by the issue date of the matched certificate. Some are later certificates. Solid marks show period medians.</figcaption>
             </figure>
           </div>
+        </div>
+        <div class="filing-review-intro">
+          <h3>Some women had filed years earlier</h3>
+          <p>Nearly half the claims with certificates dated from June 1844 to early 1848 were already on file when that period began.</p>
         </div>
         <div class="scroll-chapter filing-chapter" data-scroll-chapter>
           <div class="scroll-graphic filing-graphic" data-scroll-enhancement aria-hidden="true" hidden>
             <div data-scroll-panel="earlier" hidden>
               <p class="filing-stat-context">Median days to a certificate in the 1844–48 group</p>
               <div class="filing-bar">
-                <span>Filed earlier</span><strong>827 days</strong>
+                <span>Filed earlier</span><strong>714 days</strong>
                 <i style="--duration: 100%"></i>
               </div>
               <div class="filing-bar">
-                <span>Filed during the period</span><strong>96 days</strong>
-                <i style="--duration: 11.61%"></i>
+                <span>Filed during the period</span><strong>99.5 days</strong>
+                <i style="--duration: 13.94%"></i>
               </div>
             </div>
             <div data-scroll-panel="proof" hidden>
               <strong class="filing-stat">15 <span>of 30</span></strong>
-              <p>Earlier claims whose files explain part of the wait</p>
+              <p>Files that explain part of the wait in the earlier review</p>
               <div class="filing-proportion"></div>
             </div>
           </div>
           <div class="scroll-steps">
             <article class="scroll-step" data-scroll-step="earlier">
-              <h3>Some claims had already been waiting for years</h3>
-              <p>Of 61 claims in this group, 30 were filed before the period began. Their median wait was 827 days, compared with 96 days for claims filed within the period.</p>
+              <h3>The earlier claims took longer</h3>
+              <p>The middle wait among the 69 earlier claims was 714 days, nearly two years. For the 74 claims filed during that period, it was about 100 days.</p>
             </article>
             <article class="scroll-step" data-scroll-step="proof">
-              <h3>The files show what held claims up</h3>
-              <p>In 15 of those 30 files, the records explain part of the delay. Nine describe problems proving marriage or service, four show eligibility disputes, and two document paperwork delays.</p>
-              <p><a href="#pamela-certificate">Pamela Allen’s file</a> shows what a request for further proof could mean for a widow and her family.</p>
+              <h3>What the women still had to prove</h3>
+              <p>We looked closely at 30 early claims from an earlier sample of 777 files. In 15, the records explain at least part of the wait. Nine women had trouble proving marriage or service, four faced disputes over whether they qualified, and two ran into paperwork delays.</p>
+              <p>By the time officials issued <a href="#pamela-certificate">Pamela Allen’s certificate</a>, she had been dead six years. It named her five children.</p>
             </article>
           </div>
         </div>
         <details class="filing-evidence">
-          <summary>More on the longer gaps</summary>
-          <p class="application-period-finding"><strong>The 823-day mean for 1853 onward is a poor guide to the wait for a first award.</strong> Of the 21 plotted intervals longer than five years, 14 end with a pension restoration or increase. Five files show conflicting certificate years or contain a copy of an earlier certificate.</p>
-          <p class="application-period-finding">Earlier claims helped raise the 1844–48 median to 317 days.</p>
-          <p class="application-period-finding"><strong>18 of those 30 earlier-filed claims</strong> describe the widows’ circumstances at filing or while they waited, including poverty, illness, or death. <strong>Eight of the 18</strong> give clues about how they got by. Five lived with relatives, and three drew money from another pension award.</p>
+          <summary>More about long waits</summary>
+          <p class="application-period-finding">For certificates from 1853 onward, the median was <strong>118 days</strong> and the mean was <strong>570 days</strong>. In the earlier 777-file sample, 14 of 21 intervals longer than five years ended with a restoration or increase. Five had conflicting certificate years or contained a copy of an earlier certificate.</p>
+          <p class="application-period-finding">The overall median for the 1844–48 group in the updated chart is 321 days.</p>
+          <p class="application-period-finding"><strong>18 of the 30 files</strong> describe what was happening in the women’s lives when they filed or while they waited, including poverty, illness, or death. The files tell us how eight of them got by. Five lived with relatives, and three drew money from another pension award.</p>
         </details>
       </section>
 
@@ -498,46 +726,53 @@
         <div class="scroll-chapter law-scroll" data-scroll-chapter>
           <div class="scroll-steps">
             <article class="chronology-beat chronology-story-date" id="chloe-lapse" data-widow-thread="chloe">
-              <time class="chronology-year" datetime="1841-03">1841</time>
+              <time class="chronology-year" datetime="1841-03"><span class="chronology-year-label">1841</span></time>
               <div>
-                <h4><span class="story-date-label">March</span> Chloe’s first term ends</h4>
-                <p>Her first five-year term ended in March, beginning a two-year lapse in coverage.</p>
+                <h4><span class="story-date-label">March</span> Chloe’s first pension term ends</h4>
+                <p>Her coverage lapsed for two years.</p>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date" id="dinah-dies" data-widow-thread="dinah">
-              <time class="chronology-year" datetime="1842-02-16">1842</time>
+              <time class="chronology-year" datetime="1842-02-16"><span class="chronology-year-label">1842</span></time>
               <div>
                 <h4><span class="story-date-label">Feb. 16</span> Dinah dies</h4>
-                <p>Dinah died on Feb. 16. Her recorded pension coverage ran from March 4, 1831 through that date.</p>
               </div>
             </article>
             <article class="scroll-step chronology-beat chronology-law-header" id="law-1842" data-scroll-step="law-1842">
-              <time class="chronology-year" datetime="1842-08-23">1842</time>
+              <time class="chronology-year" datetime="1842-08-23"><span class="chronology-repeat-year">1842</span></time>
               <div>
                 <h3>Remarried women who were widowed again could apply</h3>
-                <p class="law-rule">The Aug. 23 amendment allowed a claim under the 1838 law if the woman was widowed again by the time she applied. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg521.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
+                <p class="law-rule">The Aug. 23 amendment let women widowed again by the time they applied claim under the 1838 law. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg521.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
               </div>
             </article>
             <article class="chronology-beat chronology-landmark chronology-law-header" id="chloe-renewal" data-widow-thread="chloe">
-              <time class="chronology-year" datetime="1843-03-03">1843</time>
+              <time class="chronology-year" datetime="1843-03-03"><span class="chronology-year-label">1843</span></time>
               <div>
-                <h3>Congress renews Chloe McCullar’s pension</h3>
-                <p>Congress renewed earlier pensions on March 3 for one year beginning March 4. Chloe’s coverage restarted then, and March 4 is where her dot begins in the <a href="#findings">benefit-start chart</a>. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg645.pdf#page=3" target="_blank" rel="noopener noreferrer">Read the renewal law</a></p>
+                <h3>Chloe’s coverage resumes under a new law</h3>
+                <p>The March 3 law renewed earlier pensions for one year from March 4. Her <a href="#findings">benefit-start chart</a> dot starts there. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg645.pdf#page=3" target="_blank" rel="noopener noreferrer">Read the renewal law</a></p>
                 <a class="claim-timeline-link" href="#chloe-timeline">View the full claim timeline</a>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date chronology-wait" id="pamela-dies" data-widow-thread="pamela">
-              <time class="chronology-year" datetime="1843-05-05">1843</time>
+            <article class="chronology-beat chronology-story-date" id="chloe-renewed-coverage" data-claim-date-only data-presentation-stop data-widow-thread="chloe" hidden>
+              <time class="chronology-year" datetime="1843-03-04"><span class="chronology-year-label">1843</span></time>
               <div>
-                <h4><span class="story-date-label">May 5</span> Pamela dies before her certificate is issued</h4>
-                <p>Pamela died May 5. The award would eventually cover benefits from March 4, 1831 through that day. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=17" target="_blank" rel="noopener noreferrer">Death affidavits</a></p>
+                <h4><span class="story-date-label">March 4</span> Chloe’s renewed pension starts counting</h4>
+                <p>This is the start date in the benefit-start chart. <a href="https://catalog.archives.gov/id/144178250?objectPage=3" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 3">Source</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="chloe-renewal-certificate" data-widow-thread="chloe">
-              <time class="chronology-year" datetime="1844-05-21">1844</time>
+            <article class="chronology-beat chronology-story-date chronology-wait" id="pamela-dies" data-claim-date-keep data-widow-thread="pamela">
+              <time class="chronology-year" datetime="1843-05-05"><span class="chronology-repeat-year">1843</span></time>
               <div>
-                <h4><span class="story-date-label">May 21</span> Chloe’s renewal certificate is issued</h4>
-                <p>Officials issued it on May 21. This certificate ends her plotted interval, more than five years after her first recorded payment.</p>
+                <h4><span class="story-date-label">May 5</span> Pamela dies before her certificate is issued</h4>
+                <p>Pamela’s later award covered March 4, 1831 through her death. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=17" target="_blank" rel="noopener noreferrer">Death affidavits</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="chloe-renewal-certificate" data-claim-date-keep data-presentation-stop data-widow-thread="chloe">
+              <time class="chronology-year" datetime="1844-05-21"><span class="chronology-year-label">1844</span></time>
+              <div>
+                <h4><span class="story-date-label">May 21</span> Chloe receives her renewal certificate</h4>
+                <p data-claim-date-copy>The first chart uses this renewal.</p>
+                <p>The scatter plot uses this renewal certificate, issued more than five years after her first recorded payment.</p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144176382-144184782/144178250.pdf#page=3" target="_blank" rel="noopener noreferrer">
@@ -548,61 +783,61 @@
                 </div>
               </div>
             </article>
-            <article class="chronology-beat chronology-law-header" id="law-1844-extension">
-              <time class="chronology-year" datetime="1844-06-17">1844</time>
+            <article class="chronology-beat chronology-law-header" id="law-1844-extension" data-widow-stop="chloe">
+              <time class="chronology-year" datetime="1844-06-17"><span class="chronology-repeat-year">1844</span></time>
               <div>
                 <h3>Congress extends the renewed pensions</h3>
-                <p>On June 17, Congress extended coverage by four years beginning March 4, 1844. Chloe marked a receipt for pension money on July 27. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg680.pdf" target="_blank" rel="noopener noreferrer">Read the extension law</a></p>
+                <p>The June 17 law extended coverage four years from March 4, 1844. Chloe marked a receipt July 27. <a href="https://www.govinfo.gov/content/pkg/STATUTE-5/pdf/STATUTE-5-Pg680.pdf" target="_blank" rel="noopener noreferrer">Read the extension law</a></p>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date" id="chloe-last-payment" data-widow-thread="chloe">
-              <time class="chronology-year" datetime="1845-09-15">1845</time>
+              <time class="chronology-year" datetime="1845-09-15"><span class="chronology-year-label">1845</span></time>
               <div>
                 <h4><span class="story-date-label">Sept. 15</span> Chloe’s last recorded payment</h4>
-                <p>The payment dated Sept. 15 covered benefits through Sept. 4. Her ledger gives no death date. <a href="https://www.archives.gov/files/publications/prologue/2008/winter/follow-money-table.pdf#page=2" target="_blank" rel="noopener noreferrer">Payment vouchers</a></p>
+                <details class="chronology-support">
+                  <summary>Dates in the payment ledger</summary>
+                  <p>That payment covered benefits through Sept. 4. Her death date is unknown in the ledger. <a href="https://www.archives.gov/files/publications/prologue/2008/winter/follow-money-table.pdf#page=2" target="_blank" rel="noopener noreferrer">Payment vouchers</a></p>
+                </details>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date" id="dinah-payment-note" data-widow-thread="dinah">
-              <time class="chronology-year" datetime="1847">1847</time>
+              <time class="chronology-year" datetime="1847"><span class="chronology-year-label">1847</span></time>
               <div>
-                <h4>The Pension Office confirms Dinah’s coverage was paid</h4>
-                <p>A Pension Office note says she was paid through her death on Feb. 16, 1842. It gives no date for the final payment. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=17" target="_blank" rel="noopener noreferrer">Payment note</a></p>
-                <div class="timeline-source-pages">
-                  <figure class="timeline-source-page">
-                    <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=17" target="_blank" rel="noopener noreferrer">
-                      <img src="./assets/dinah-van-cleef-payment-note.jpg" width="1350" height="857" alt="Handwritten Pension Office note reporting payment through Dinah Van Cleef’s death" loading="lazy" decoding="async" />
-                      <span>The Pension Office’s note on Dinah’s payments · Page 17</span>
-                    </a>
-                  </figure>
-                </div>
+                <h4>Dinah’s file shows she was paid through her death</h4>
+                <details class="chronology-support">
+                  <summary>Read the Pension Office note</summary>
+                  <p>The final payment date is unknown. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=17" target="_blank" rel="noopener noreferrer">Payment note</a></p>
+                  <div class="timeline-source-pages">
+                    <figure class="timeline-source-page">
+                      <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=17" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/dinah-van-cleef-payment-note.jpg" width="1350" height="857" alt="Handwritten Pension Office note reporting payment through Dinah Van Cleef’s death" loading="lazy" decoding="async" />
+                        <span>The Pension Office’s note on Dinah’s payments · Page 17</span>
+                      </a>
+                    </figure>
+                  </div>
+                </details>
               </div>
             </article>
             <article class="scroll-step chronology-beat chronology-law-header" id="law-1848" data-scroll-step="law-1848">
-              <time class="chronology-year" datetime="1848">1848</time>
+              <time class="chronology-year" datetime="1848"><span class="chronology-year-label">1848</span></time>
               <div>
                 <h3>Congress extended the marriage cutoff</h3>
                 <p class="law-rule">Pensions for the duration of widowhood extended to marriages before Jan. 2, 1800. <a href="https://www.archives.gov/files/research/microfilm/m804.pdf#page=5" target="_blank" rel="noopener noreferrer">Read the law</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="lucy-scott-reapplies">
-              <time class="chronology-year" datetime="1848-08-16">1848</time>
-              <div>
-                <h4><span class="story-date-label">Aug. 16</span> A second widowhood leads to another application</h4>
-                <p>Lucy Scott said she had already received a pension based on her first husband John Fenton’s service. After marrying Joseph Scott and being widowed again, she filed another declaration in 1848. Her claim still rested on Fenton’s service. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54550842-54559368/54554548.pdf#page=15" target="_blank" rel="noopener noreferrer">Lucy’s sworn declaration</a></p>
-              </div>
-            </article>
-            <article class="chronology-beat chronology-story-date" id="rebecca-dies" data-widow-thread="rebecca">
-              <time class="chronology-year" datetime="1848-09-15">1848</time>
+            <article class="chronology-beat chronology-story-date" id="rebecca-dies" data-claim-date-keep data-widow-thread="rebecca">
+              <time class="chronology-year" datetime="1848-09-15"><span class="chronology-repeat-year">1848</span></time>
               <div>
                 <h4><span class="story-date-label">Sept. 15</span> Rebecca dies and her coverage ends</h4>
-                <p>Rebecca died on Sept. 15. Her pension covered March 4, 1831 through that day. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=11" target="_blank" rel="noopener noreferrer">Record of her death</a></p>
+                <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=11" target="_blank" rel="noopener noreferrer">Record of her death</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-landmark chronology-story-date chronology-wait" id="pamela-certificate" data-widow-thread="pamela">
-              <time class="chronology-year" datetime="1849-07-24">1849</time>
+            <article class="chronology-beat chronology-landmark chronology-story-date chronology-wait" id="pamela-certificate" data-claim-date-keep data-presentation-stop data-widow-thread="pamela">
+              <time class="chronology-year" datetime="1849-07-24"><span class="chronology-year-label">1849</span></time>
               <div>
                 <h4><span class="story-date-label">July 24</span> Pamela Allen’s certificate names her five children</h4>
-                <p>On July 24, six years after Pamela died, officials named her five children as payees for benefits owed from <strong>March 4, 1831, through her death on May 5, 1843</strong>. That certificate came <strong>12.47 years</strong> after her declaration and <strong>18.39 years</strong> after the backdated benefit start used in the <a href="#findings">scatter plot</a>. The file gives no payment date for the children. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=20" target="_blank" rel="noopener noreferrer">Court record naming her children</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=2" target="_blank" rel="noopener noreferrer">Certificate</a></p>
+                <p data-claim-date-copy>The certificate came 12.47 years after filing.</p>
+                <p>The certificate came <strong>12.47 years</strong> after filing and six years after Pamela died. Her award counted from March 4, 1831 through her death, giving her an <strong>18.39-year</strong> <a href="#findings">plotted gap</a>. The children’s payment date is unknown. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=20" target="_blank" rel="noopener noreferrer">Court record naming her children</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=2" target="_blank" rel="noopener noreferrer">Certificate</a></p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/53802249-53812594/53808041.pdf#page=2" target="_blank" rel="noopener noreferrer">
@@ -621,54 +856,69 @@
               </div>
             </article>
             <article class="chronology-beat chronology-story-date" id="goode-heirs" data-widow-thread="rebecca">
-              <time class="chronology-year" datetime="1851-10-30">1851</time>
+              <time class="chronology-year" datetime="1851-10-30"><span class="chronology-year-label">1851</span></time>
               <div>
                 <h4><span class="story-date-label">Oct. 30</span> Rebecca’s heirs seek an increase</h4>
-                <p>A letter dated Oct. 30 forwards their request. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=28" target="_blank" rel="noopener noreferrer">Letter forwarding the request</a></p>
-                <div class="timeline-source-pages">
-                  <figure class="timeline-source-page">
-                    <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=28" target="_blank" rel="noopener noreferrer">
-                      <img src="./assets/rebecca-goode-heirs-letter.jpg" width="1350" height="1195" alt="Handwritten letter dated October 30, 1851 concerning the heirs of Rebecca Goode" loading="lazy" decoding="async" />
-                      <span>Letter forwarding the heirs’ request · Page 28</span>
-                    </a>
-                  </figure>
-                </div>
+                <details class="chronology-support">
+                  <summary>Read the letter about Rebecca’s heirs</summary>
+                  <p><a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=28" target="_blank" rel="noopener noreferrer">Letter forwarding the request</a></p>
+                  <div class="timeline-source-pages">
+                    <figure class="timeline-source-page">
+                      <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=28" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/rebecca-goode-heirs-letter.jpg" width="1350" height="1195" alt="Handwritten letter dated October 30, 1851 concerning the heirs of Rebecca Goode" loading="lazy" decoding="async" />
+                        <span>Letter forwarding the heirs’ request · Page 28</span>
+                      </a>
+                    </figure>
+                  </div>
+                </details>
               </div>
             </article>
-            <article class="scroll-step chronology-beat chronology-law-header" id="law-1853" data-scroll-step="law-1853">
-              <time class="chronology-year" datetime="1853">1853</time>
+            <article class="scroll-step chronology-beat chronology-law-header" id="law-1853" data-widow-stop="esther catharine" data-scroll-step="law-1853">
+              <time class="chronology-year" datetime="1853"><span class="chronology-year-label">1853</span></time>
               <div>
-                <h3>Later marriages could qualify</h3>
+                <h3><span data-widow-copy data-widow-thread="esther">Esther’s marriage no longer bars a claim</span><span data-one-widow-copy data-widow-copy data-widow-thread="catharine">Catharine seeks an increase under the new law</span></h3>
                 <p class="law-rule">Revolutionary Army widows could qualify regardless of when they married. <a href="https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg154.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
+                <p>Three years earlier, a petition asked Congress to drop the marriage cutoff. A House committee recommended keeping it. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00585_00_00-048-0446-0000/pdf/SERIALSET-00585_00_00-048-0446-0000.pdf" target="_blank" rel="noopener noreferrer">1850 House report</a></p>
+                <p data-widow-copy data-widow-thread="catharine">Catharine’s representative cited the same law when seeking an increase in her first pension. <a href="https://catalog.archives.gov/id/196319131?objectPage=88" target="_blank" rel="noopener noreferrer">Catharine’s claim letter</a></p>
+              </div>
+            </article>
+            <article class="chronology-beat chronology-story-date" id="esther-covered" data-claim-date-only data-presentation-stop data-widow-thread="esther" hidden>
+              <time class="chronology-year" datetime="1853-07-02"><span class="chronology-year-label">1853</span></time>
+              <div>
+                <h4><span class="story-date-label">July 2</span> Esther’s pension starts counting in the roll</h4>
+                <p>The first chart uses the Feb. 3 law date. <a href="https://catalog.archives.gov/id/54364648?objectPage=37" target="_blank" rel="noopener noreferrer" aria-label="Pension file, page 37">Source</a></p>
               </div>
             </article>
             <article class="chronology-beat chronology-story-date" id="noah-damon-death" data-widow-thread="esther">
-              <time class="chronology-year" datetime="1853-07-02">1853</time>
+              <time class="chronology-year" datetime="1853-07-02"><span class="chronology-repeat-year">1853</span></time>
               <div>
-                <h4><span class="story-date-label">July 2</span> Noah dies, and his unpaid balance goes to his son-in-law</h4>
-                <p>Esther’s declaration dates Noah’s death to July 2. The pension agent was later told Noah had left no widow and paid the balance to his son-in-law. The file leaves it unclear whether Esther recovered any of that money. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">Esther’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=64" target="_blank" rel="noopener noreferrer">Pension Office correspondence</a></p>
-                <div class="timeline-source-pages">
-                  <figure class="timeline-source-page">
-                    <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=64" target="_blank" rel="noopener noreferrer">
-                      <img src="./assets/esther-damon-unpaid-balance.jpg" width="1310" height="1650" alt="Handwritten Pension Office correspondence in the Damon file about Noah’s unpaid pension" loading="lazy" decoding="async" />
-                      <span>Correspondence about Noah’s unpaid balance · Page 64</span>
-                    </a>
-                  </figure>
-                </div>
+                <h4><span class="story-date-label">July 2</span> Esther’s husband Noah dies</h4>
+                <details class="chronology-support">
+                  <summary>The dispute over Noah’s unpaid pension</summary>
+                  <p>Told Noah left no widow, the pension agent paid his son-in-law. Whether Esther recovered any of the balance is unclear. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">Esther’s declaration</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=64" target="_blank" rel="noopener noreferrer">Pension Office correspondence</a></p>
+                  <div class="timeline-source-pages">
+                    <figure class="timeline-source-page">
+                      <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=64" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/esther-damon-unpaid-balance.jpg" width="1310" height="1650" alt="Handwritten Pension Office correspondence in the Damon file about Noah’s unpaid pension" loading="lazy" decoding="async" />
+                        <span>Correspondence about Noah’s unpaid balance · Page 64</span>
+                      </a>
+                    </figure>
+                  </div>
+                </details>
               </div>
             </article>
             <article class="scroll-step chronology-beat chronology-law-header" id="law-1855" data-scroll-step="law-1855">
-              <time class="chronology-year" datetime="1855">1855</time>
+              <time class="chronology-year" datetime="1855"><span class="chronology-year-label">1855</span></time>
               <div>
-                <h3>The same rule reached Navy widows</h3>
-                <p class="law-rule">Congress extended the same marriage rule to Revolutionary Navy widows. <a href="https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg616.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
+                <h3>Navy widows can apply regardless of when they married</h3>
+                <p class="law-rule"><a href="https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg616.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="esther-files" data-widow-thread="esther">
-              <time class="chronology-year" datetime="1855-10-25">1855</time>
+            <article class="chronology-beat chronology-story-date" id="esther-files" data-claim-date-keep data-presentation-stop data-widow-thread="esther">
+              <time class="chronology-year" datetime="1855-10-25"><span class="chronology-repeat-year">1855</span></time>
               <div>
                 <h4><span class="story-date-label">Oct. 25</span> Esther files for her own pension</h4>
-                <p>Esther married Noah in 1835, long after his service. The 1853 law allowed Revolutionary Army widows to qualify regardless of when they married. She gave her sworn declaration on Oct. 25, 1855. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">Sworn declaration</a></p>
+                <p>The 1853 law covered marriages like Esther’s. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">Sworn declaration</a></p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=7" target="_blank" rel="noopener noreferrer">
@@ -679,11 +929,11 @@
                 </div>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="esther-certificate" data-widow-thread="esther">
-              <time class="chronology-year" datetime="1856-04-26">1856</time>
+            <article class="chronology-beat chronology-story-date" id="esther-certificate" data-claim-date-keep data-presentation-stop data-widow-thread="esther">
+              <time class="chronology-year" datetime="1856-04-26"><span class="chronology-year-label">1856</span></time>
               <div>
                 <h4><span class="story-date-label">April 26</span> Esther receives her own pension certificate</h4>
-                <p>Officials issued Esther’s certificate on April 26, <strong>184 days</strong> after her declaration. The same certificate date ends the interval shown in the <a href="#findings">benefit-start chart</a>. The plotted start is the Feb. 3, 1853 law date. The roll gives July 2, 1853 as the start, which makes the interval <strong>2.82 years</strong>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=37" target="_blank" rel="noopener noreferrer">Pension roll entry</a></p>
+                <p>Esther’s certificate came <strong>184 days</strong> after she filed. Her <a href="#findings">benefit-start chart</a> dot starts on the Feb. 3, 1853 law date. The July 2 start in the roll gives <strong>2.82 years</strong>. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=37" target="_blank" rel="noopener noreferrer">Pension roll entry</a></p>
                 <div class="timeline-source-pages">
                   <figure class="timeline-source-page">
                     <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=37" target="_blank" rel="noopener noreferrer">
@@ -694,31 +944,36 @@
                 </div>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="oakley-second-award" data-widow-thread="catharine">
-              <time class="chronology-year" datetime="1857">1857</time>
+            <article class="chronology-beat chronology-story-date" id="oakley-second-award" data-presentation-stop data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1857"><span class="chronology-year-label">1857</span></time>
               <div>
-                <h4><span class="story-date-label">Nov. 28–Dec. 4</span> Catharine is awarded a second widow pension</h4>
-                <p>The Secretary of the Interior approved the claim on William Oakley’s service on Nov. 28. The Dec. 4 certificate set her pension at $105.27 a year, starting Feb. 3, 1853, and deducted payments from her first award for the overlapping period. The certificate gives the award date. It does not establish when she received the money. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=70" target="_blank" rel="noopener noreferrer">Appeal decision</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=3" target="_blank" rel="noopener noreferrer">Second certificate entry</a></p>
-                <div class="timeline-source-pages">
-                  <figure class="timeline-source-page">
-                    <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=3" target="_blank" rel="noopener noreferrer">
-                      <img src="./assets/catharine-oakley-second-certificate.jpg" width="1350" height="1217" alt="Pension roll entry naming Catharine Oakley as William Oakley’s widow and noting payments under her first award" loading="lazy" decoding="async" />
-                      <span>Catharine’s second certificate entry · Page 3</span>
-                    </a>
-                  </figure>
-                </div>
+                <h4><span class="story-date-label">Nov. 28–Dec. 4</span> Catharine secures a second widow’s pension</h4>
+                <p>Her second award was based on William Oakley’s service.</p>
+                <details class="chronology-support">
+                  <summary>Pension amount and overlapping payments</summary>
+                  <p>The certificate set $105.27 a year from Feb. 3, 1853, less overlapping payments from her first award. The certificate gives no payment date. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=70" target="_blank" rel="noopener noreferrer">Appeal decision</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=3" target="_blank" rel="noopener noreferrer">Second certificate entry</a></p>
+                  <div class="timeline-source-pages">
+                    <figure class="timeline-source-page">
+                      <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=3" target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/catharine-oakley-second-certificate.jpg" width="1350" height="1217" alt="Pension roll entry naming Catharine Oakley as William Oakley’s widow and noting payments under her first award" loading="lazy" decoding="async" />
+                        <span>Catharine’s second certificate entry · Page 3</span>
+                      </a>
+                    </figure>
+                  </div>
+                </details>
               </div>
             </article>
-            <article class="chronology-beat chronology-story-date" id="oakley-first-award-revised" data-widow-thread="catharine">
-              <time class="chronology-year" datetime="1858-01-19">1858</time>
+            <article class="chronology-beat chronology-story-date" id="oakley-first-award-revised" data-claim-date-keep data-presentation-stop data-widow-thread="catharine">
+              <time class="chronology-year" datetime="1858-01-19"><span class="chronology-year-label">1858</span></time>
               <div>
                 <h4><span class="story-date-label">Jan. 19</span> Catharine’s first award is revised</h4>
-                <p>The new certificate on Douglass’s service raised her earlier rate to $59.16 a year and ended that award where her second one began. The <a href="#findings">scatter plot</a> uses this revision, so her dot spans <strong>nearly 26 years</strong> from the 1832 benefit start. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=37" target="_blank" rel="noopener noreferrer">Plotted certificate entry</a></p>
+                <p data-claim-date-copy>The first chart uses this revision.</p>
+                <p>The revision raised Catharine’s first award to $59.16 a year and ended it when her second began. Her <a href="#findings">scatter plot</a> dot uses this certificate, <strong>nearly 26 years</strong> after the 1832 benefit start. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/196314966-196323615/196319131.pdf#page=37" target="_blank" rel="noopener noreferrer">Plotted certificate entry</a></p>
                 <a class="claim-timeline-link" href="#catharine-timeline">View the full claim timeline</a>
               </div>
             </article>
             <article class="scroll-step chronology-beat chronology-law-header" id="law-1878" data-scroll-step="law-1878">
-              <time class="chronology-year" datetime="1878">1878</time>
+              <time class="chronology-year" datetime="1878"><span class="chronology-year-label">1878</span></time>
               <div>
                 <h3>Shorter service could qualify</h3>
                 <p class="law-rule">Fourteen days of service or one military engagement could qualify. <a href="https://www.govinfo.gov/content/pkg/STATUTE-20/pdf/STATUTE-20-Pg29.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
@@ -760,11 +1015,11 @@
       </div>
 
       <div class="section chronology-close">
-        <article class="chronology-beat chronology-landmark chronology-story-date" id="rebecca-revision" data-widow-thread="rebecca">
-          <time class="chronology-year" datetime="1887-11-29">1887</time>
+        <article class="chronology-beat chronology-landmark chronology-story-date" id="rebecca-revision" data-claim-date-keep data-editorial-beat data-presentation-stop data-widow-thread="rebecca">
+          <time class="chronology-year" datetime="1887-11-29"><span class="chronology-year-label">1887</span></time>
           <div>
-            <h4><span class="story-date-label">Nov. 29</span> Rebecca Goode’s pension was revised after her death</h4>
-            <p>On Nov. 29, the revised certificate raised Rebecca’s annual rate from $260 to $480 for the earlier coverage period, after additional military records supported the higher rate. The <a href="#findings">scatter plot</a> uses this revision, so her dot spans <strong>nearly 57 years</strong>. Her first certificate came <strong>412 days</strong> after her declaration. The file pages shown here give no payment date for her heirs. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=36" target="_blank" rel="noopener noreferrer">Examiner’s findings</a></p>
+            <h4><span class="story-date-label">Nov. 29</span> Officials correct Rebecca’s award after her death</h4>
+            <p>With new service records, officials raised Rebecca’s award from <strong>$260 to $480 a year</strong> for the same period. The <a href="#findings">scatter plot</a> counts <strong>nearly 57 years</strong> from her 1831 benefit start to this correction. The file gives no payment date for her heirs. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=36" target="_blank" rel="noopener noreferrer">Examiner’s findings</a></p>
             <a class="claim-timeline-link" href="#rebecca-timeline">View the full claim timeline</a>
             <section class="wc-certificates" id="rebecca-certificates" aria-labelledby="rebecca-certificates-title">
               <h3 id="rebecca-certificates-title">Rebecca’s two certificates</h3>
@@ -783,7 +1038,7 @@
                 </figure>
                 <figure>
                   <figcaption>
-                    <strong>Revised certificate</strong>
+                    <strong>Certificate correcting the award</strong>
                     <span><time datetime="1887-11-29">Nov. 29, 1887</time> · $480 a year</span>
                   </figcaption>
                   <a class="wc-certificate-scan" href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54684475-54693501/54688275.pdf#page=2" target="_blank" rel="noopener noreferrer">
@@ -797,11 +1052,11 @@
             </section>
           </div>
         </article>
-        <article class="chronology-beat chronology-landmark chronology-ending chronology-law-header" id="esther-1905" data-widow-thread="esther">
-          <time class="chronology-year" datetime="1905-02-28">1905</time>
+        <article class="chronology-beat chronology-landmark chronology-ending chronology-law-header" id="esther-1905" data-editorial-beat data-widow-thread="esther">
+          <time class="chronology-year" datetime="1905-02-28"><span class="chronology-year-label">1905</span></time>
           <div id="esther-damon-pension">
-            <h3>Congress doubles Esther Damon’s pension</h3>
-            <p>Nearly 49 years after Esther received her certificate, Congress raised her own pension from <strong>$12 to $24 a month</strong> by a special act on Feb. 28, 1905. <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">The 1905 act</a></p>
+            <h3>Congress raises Esther’s pension from $12 to $24 a month</h3>
+            <p>Congress acted nearly 49 years after Esther received her certificate. <a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1905-pt4-v39/pdf/GPO-CRECB-1905-pt4-v39-2.pdf#page=37" target="_blank" rel="noopener noreferrer">The 1905 act</a></p>
             <div class="timeline-source-pages">
               <figure class="timeline-source-page">
                 <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=155" target="_blank" rel="noopener noreferrer">
@@ -812,11 +1067,11 @@
             </div>
           </div>
         </article>
-        <article class="chronology-beat chronology-story-date" id="esther-1906" data-widow-thread="esther">
-          <time class="chronology-year" datetime="1906">1906</time>
+        <article class="chronology-beat chronology-story-date" id="esther-1906" data-presentation-stop data-widow-thread="esther">
+          <time class="chronology-year" datetime="1906"><span class="chronology-year-label">1906</span></time>
           <div>
             <h4>Esther Damon dies at 92</h4>
-            <p>She was the last Revolutionary War widow on the Pension Bureau’s roll. Noah’s first recorded service began in 1775. The pension tied to that service was still on the rolls when Esther died 131 years later. <a href="https://www.govinfo.gov/content/pkg/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a/pdf/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a.pdf#page=38" target="_blank" rel="noopener noreferrer">Pension Bureau history</a></p>
+            <p>Esther, the last Revolutionary War widow on the Pension Bureau’s roll, died 131 years after Noah first served. <a href="https://www.govinfo.gov/content/pkg/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a/pdf/GOVPUB-I16-ad2521a3510494b7a3a7720e12233a2a.pdf#page=38" target="_blank" rel="noopener noreferrer">Pension Bureau history</a></p>
             <a class="claim-timeline-link" href="#esther-timeline">View Esther’s full pension timeline</a>
           </div>
         </article>
@@ -826,7 +1081,8 @@
     <section class="section stories-section" id="stories">
       <div class="section-heading narrative-heading">
         <h2>The women in the pension files</h2>
-        <p>Follow a law across different lives, or select a widow’s name to explore her claim.</p>
+        <p data-presentation-only>Try the 1836 and 1838 filters to see how the marriage rules changed. <a href="./?view=full">Return to the full timeline</a>.</p>
+        <p>Filter by law to compare claims. Select a widow’s name to explore her claim.</p>
       </div>
 
       <div class="widow-grid-tools" id="widow-grid-tools" hidden>
@@ -907,6 +1163,23 @@
         <!-- featured-widows:end -->
       </ol>
 
+      <div class="widow-claim" id="widow-claim-explorer" hidden>
+        <p id="widow-claim-date-status" hidden>Some timing evidence could not load. Reload to try again.</p>
+        <section class="widow-claim-profile" aria-labelledby="widow-claim-name" hidden>
+          <h3 id="widow-claim-name" tabindex="-1"></h3>
+          <p id="widow-claim-file"></p>
+          <p id="widow-claim-path-label">Choose a law in her file</p>
+          <div class="widow-claim-actions" id="widow-claim-paths" role="group" aria-labelledby="widow-claim-path-label"></div>
+        </section>
+        <section class="widow-claim-evidence" id="widow-claim-evidence" aria-labelledby="widow-claim-result" hidden>
+          <h4 id="widow-claim-result" tabindex="-1"></h4>
+          <p id="widow-claim-story"></p>
+          <p class="widow-claim-sources" id="widow-claim-sources"></p>
+          <div id="widow-claim-wait" hidden></div>
+          <p id="widow-claim-wait-unknown" hidden>The sources shown here leave the time to certificate unverified.</p>
+        </section>
+      </div>
+
       <!-- Application date used by the scatter plot tooltip. -->
       <div class="certificate-case" data-claim="W-20243" hidden><time class="application-date" datetime="1839-02-25"></time></div>
     </section>
@@ -914,7 +1187,7 @@
     <section class="section claim-timeline-reference" id="claim-timelines" aria-labelledby="claim-timelines-title">
       <div class="widow-comparison claim-timeline-library">
         <h2 id="claim-timelines-title">Individual pension timelines</h2>
-        <p class="wc-instructions">Dashed bars show the wait after filing. Solid bars show the interval used in the scatter plot. Diamonds and squares mark short intervals on the same scale. The line beneath both bars shows pension coverage. Select a date dot for more detail.</p>
+        <p class="wc-instructions">Dashed bars show the wait after filing. Solid bars show the scatter plot interval. Diamonds and squares mark short intervals. The bottom line shows pension coverage. Select a dot for details.</p>
         <details name="claim-timeline">
           <summary>Dinah Van Cleef</summary>
           <figure id="dinah-timeline" class="wc-person" aria-labelledby="widow-timeline-van-cleef">
@@ -1090,7 +1363,7 @@
                 <button type="button" class="wc-event claim" style="--at:55.819%" aria-label="The first certificate sets the pension at $260 a year · Feb. 27, 1838" aria-pressed="false"><span class="wc-event-label" aria-hidden="true"><span>First certificate</span><time datetime="1838-02-27">Feb. 27, 1838</time></span></button>
                 <button type="button" class="wc-event life" style="--at:65.187%" aria-label="Rebecca dies and pension coverage ends · Sept. 15, 1848" aria-pressed="false"><span class="wc-event-label" aria-hidden="true"><span>Death and coverage end</span><time datetime="1848-09-15">Sept. 15, 1848</time></span></button>
                 <button type="button" class="wc-event claim" style="--at:67.958%" aria-label="A letter forwards her heirs’ request for an increase · Oct. 30, 1851" aria-pressed="false"><span class="wc-event-label" aria-hidden="true"><span>Heirs’ request sent</span><time datetime="1851-10-30">Oct. 30, 1851</time></span></button>
-                <button type="button" class="wc-event claim wc-plotted-event" data-plotted="certificate" style="--at:100.000%" aria-label="The revised certificate raises the pension to $480 a year (used in the scatter plot) · Nov. 29, 1887" aria-pressed="true"><span class="wc-event-label" aria-hidden="true"><span>Plotted revised certificate</span><time datetime="1887-11-29">Nov. 29, 1887</time></span></button>
+                <button type="button" class="wc-event claim wc-plotted-event" data-plotted="certificate" style="--at:100.000%" aria-label="Officials correct Rebecca’s award to $480 a year (used in the scatter plot) · Nov. 29, 1887" aria-pressed="true"><span class="wc-event-label" aria-hidden="true"><span>Award corrected</span><time datetime="1887-11-29">Nov. 29, 1887</time></span></button>
               </div>
               <dl class="wc-intervals" aria-label="Compare time spans">
                 <div class="wc-interval wc-interval-short" style="--from:54.818%;--to:55.819%">
@@ -1105,7 +1378,7 @@
               <div class="wc-coverage-track" aria-hidden="true"><span class="wc-band coverage endpoints" style="--from:49.615%;--to:65.187%"></span></div>
             </div>
             <p class="wc-coverage-summary"><strong>Pension coverage</strong> <span>Mar. 4, 1831–Sept. 15, 1848.</span></p>
-            <p class="wc-event-readout" aria-live="polite"><strong>The revised certificate raises the pension to $480 a year</strong> <span>Nov. 29, 1887</span></p>
+            <p class="wc-event-readout" aria-live="polite"><strong>Officials correct Rebecca’s award to $480 a year</strong> <span>Nov. 29, 1887</span></p>
             <details class="wc-details">
               <summary>Dates and sources</summary>
               <dl>
@@ -1258,48 +1531,16 @@
       </div>
     </section>
 
-    <section class="section claim-experience" id="claim-experience" aria-labelledby="claim-experience-title">
-      <div class="section-heading narrative-heading">
-        <h2 id="claim-experience-title">Follow a widow’s claim</h2>
-      </div>
-      <div class="widow-claim reveal" id="widow-claim-explorer" hidden>
-        <p id="widow-claim-date-status" hidden>Some timing evidence could not load. Reload to try again.</p>
-        <details class="widow-claim-lookup">
-          <summary>Find a specific widow</summary>
-          <div class="widow-claim-picker">
-            <label for="widow-claim-search">Name or file number</label>
-            <input id="widow-claim-search" type="search" autocomplete="off" aria-controls="widow-claim-person" />
-            <label for="widow-claim-person">Choose a widow</label>
-            <select id="widow-claim-person" aria-describedby="widow-claim-count"></select>
-            <p id="widow-claim-count" role="status"></p>
-          </div>
-        </details>
-        <section class="widow-claim-profile" aria-labelledby="widow-claim-name" hidden>
-          <h3 id="widow-claim-name" tabindex="-1"></h3>
-          <p id="widow-claim-file"></p>
-          <p id="widow-claim-path-label">Choose a law in her file</p>
-          <div class="widow-claim-actions" id="widow-claim-paths" role="group" aria-labelledby="widow-claim-path-label"></div>
-        </section>
-        <section class="widow-claim-evidence" id="widow-claim-evidence" aria-labelledby="widow-claim-result" hidden>
-          <h4 id="widow-claim-result" tabindex="-1"></h4>
-          <p id="widow-claim-story"></p>
-          <p class="widow-claim-sources" id="widow-claim-sources"></p>
-          <div id="widow-claim-wait" hidden></div>
-          <p id="widow-claim-wait-unknown" hidden>The sources shown here leave the time to certificate unverified.</p>
-        </section>
-      </div>
-    </section>
-
     <section class="section method-section" id="method">
       <details class="method-tab">
         <summary>Methods and sources</summary>
         <div class="method-notes">
           <section id="design-and-methods" aria-labelledby="design-and-methods-title">
             <h2 id="design-and-methods-title">How we built the project</h2>
-            <p><strong>How we screened the files.</strong> We used searchable text and transcriptions from the Revolution Crossroads pension files. We kept one digital file per standard widow claim number and retained files with one distinct pair of extracted benefit-start and certificate dates. The screen set aside flagged pages, including cancelled and superseded certificates. The scatter plot contains 8,368 files.</p>
-            <p><strong>What the two charts measure.</strong> The scatter plot measures the gap from the extracted benefit start to the certificate. The application chart uses the 777 files with a likely match between a dated application or sworn declaration and a certificate for the same widow’s award. Both charts group records by certificate date. A benefit start can precede the law that authorized it, and a certificate gives the date of an award document. Payment dates require separate evidence.</p>
-            <p><strong>How we use individual files.</strong> The grid draws from 2,183 profiles linked to the plotted files. Open a widow’s claim to see how each law affected her, read the source pages and see the time to certificate where the records support it.</p>
-            <p><strong>What changed after feedback.</strong> We moved the legal context above the charts, labeled the dates directly, and added a coverage line to each case study. The case studies put the interval used in the chart alongside other events in the widow’s file.</p>
+            <p><strong>How we screened the files.</strong> We searched the Revolution Crossroads text and transcriptions. We kept one file per standard widow claim number and required one distinct benefit-start and certificate date pair. We set aside flagged pages, including cancelled and superseded certificates. The scatter plot contains 8,368 files.</p>
+            <p><strong>What the two charts measure.</strong> The scatter plot measures the gap from the extracted benefit start to the certificate. For the application chart, we searched all 8,368 files for dated applications, sworn declarations and Pension Office references to filing dates. We found filing-date evidence in 6,004 files and charted 1,427 pairs with a matching certificate. The chart includes 44 pairs checked against the scans, including all seven featured widows. The remaining pairs come from the transcribed records. Both charts group records by the certificate date they use. A benefit start can precede the law that authorized it, and a certificate gives the date of an award document. Payment dates require separate evidence.</p>
+            <p><strong>How we use individual files.</strong> The grid draws from 2,183 profiles linked to the plotted files. Each claim shows the laws, source pages, and time to certificate where the records support it.</p>
+            <p><strong>Why follow individual lives?</strong> A gap on a chart can begin with a pension date set years earlier and end with a renewal or correction. The case studies put those dates alongside the events in each woman’s life so readers can see what she was waiting for.</p>
             <p><strong>Design influence.</strong> Giorgia Lupi’s <a href="https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-world" target="_blank" rel="noopener noreferrer">Data Humanism</a> informed the move from charts to individual records. The handwritten records show what each date represents in a widow’s claim.</p>
             <details id="early-date-audit">
               <summary>What the earliest four dates in the dataset show</summary>
@@ -1332,7 +1573,7 @@
           </details>
           <details class="narrative-details evidence-details reveal" id="payment-evidence-chart">
             <summary id="evidence">Payment evidence and search limits</summary>
-            <p>In the 30 early-filed claims we reviewed, we found no exact payment date for the awards shown in the application-to-certificate chart. In at least nine files, a widow or witness said she had received a pension.</p>
+            <p>In the earlier review of 30 claims filed before June 17, 1844, we found no exact payment date for the awards under review. In at least nine of those files, a widow or witness said she had received a pension.</p>
             <p>In 1857, Lydia Meacham said she had received regular payments for the period beginning in February 1853. She was still claiming back pay for March 1848 through February 1853. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144200874-144210931/144202598.pdf#page=62" target="_blank" rel="noreferrer">Read Meacham’s declaration</a> · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00325_00_00-040-0118-0000/pdf/SERIALSET-00325_00_00-040-0118-0000.pdf" target="_blank" rel="noreferrer">War Department payment rules</a></p>
             <p>The payment search used all 47,499 candidate files found by the broader widow search. It included files outside the 8,368 used for the date-gap charts.</p>
             <div class="evidence-pathway" role="img" aria-label="Evidence screening: 1,710,878 page records searched; 11 files flagged for a possible first-payment date; eight also flagged for the other three dates; one reviewed case links a possible first-payment date to a widow’s claim.">
@@ -1384,7 +1625,7 @@
           </details>
           <details>
             <summary>Reproducibility and researcher review</summary>
-            <p>The <a href="./assets/screened-pension-gaps.json" download>benefit-start-to-certificate data</a> contains the 8,368 plotted files and their source links. The <a href="./assets/application-certificate-days.json" download>application-to-certificate data</a> contains 777 files from that cohort with likely date matches for the same widow’s award. A sworn declaration can predate receipt of the application by the Pension Office.</p>
+            <p>The <a href="./assets/screened-pension-gaps.json" download>benefit-start-to-certificate data</a> contains the 8,368 plotted files and their source links. The <a href="./assets/widow-filing-to-certificate.json" download>filing-to-certificate data</a> contains 1,427 claims, with dates and source pages for both ends of each interval. The <a href="./assets/application-certificate-days.json" download>earlier 777-match dataset</a> used the certificate plotted in the benefit-start chart, including some later awards. A sworn declaration can predate receipt of the application by the Pension Office.</p>
             <p>Two examples show how extracted dates can differ from the record. W-600 uses a crossed-out benefit start. Esther Damon’s W-10711 uses the law date, Feb. 3, 1853, where the roll entry gives July 2, 1853, as the commencement date. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/144252915-144263161/144256275.pdf#page=5" target="_blank" rel="noreferrer">W-600 certificate scan</a> · <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/54359903-54369606/54364648.pdf#page=37" target="_blank" rel="noopener noreferrer">W-10711 roll entry</a></p>
           </details>
         </div>
