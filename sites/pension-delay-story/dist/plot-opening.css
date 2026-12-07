@@ -175,8 +175,66 @@
   pointer-events: none;
 }
 
-.plot-benefit-heading[aria-hidden="true"] {
+.plot-benefit-heading[aria-hidden="true"],
+.plot-benefit-footer[aria-hidden="true"],
+.plot-benefit-footer[aria-hidden="false"] ~ .plot-opening-scroll-cue {
   visibility: hidden;
+}
+
+.plot-benefit-footer {
+  position: absolute;
+  bottom: 0.7rem;
+  color: #514a42;
+  font: 500 0.75rem/1.25 var(--sans, system-ui);
+  pointer-events: none;
+}
+
+.plot-benefit-footer p {
+  margin: 0;
+}
+
+.plot-benefit-period-label {
+  text-align: center;
+  color: #374c56;
+}
+
+.plot-benefit-footer-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1.25rem;
+  padding-top: 0.65rem;
+}
+
+.plot-benefit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
+.plot-benefit-legend > span,
+.plot-benefit-legend-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.plot-benefit-legend-ring,
+.plot-benefit-legend-colors i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+}
+
+.plot-benefit-legend-ring {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #514a42;
+}
+
+.plot-benefit-footer .plot-benefit-count {
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .plot-opening-copy[data-phase="filing"] {

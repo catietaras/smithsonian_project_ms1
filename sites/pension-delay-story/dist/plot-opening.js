@@ -9,7 +9,7 @@
 
   const monthDays = 365.2425 / 12;
   const filingColor = "#854342";
-  const benefitTicks = [0, 0.5, 1, 2, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
+  const benefitTicks = [0, 1, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
   const benefitAxisLabel = "Years between benefit start and certificate";
   const filingTicks = [
     [0, "0"], [monthDays, "1 mo"], [monthDays * 6, "6 mo"],
@@ -89,7 +89,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=21";
+    style.href = "./plot-opening.css?v=22";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -154,6 +154,24 @@
     benefitHeading.className = "plot-benefit-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
     benefitHeading.textContent = "Widows’ pensions typically reached back about three and a half years";
+    const benefitFooter = document.createElement("div");
+    benefitFooter.className = "plot-benefit-footer";
+    benefitFooter.setAttribute("aria-hidden", "true");
+    benefitFooter.innerHTML = `
+      <p class="plot-benefit-period-label">Certificate dates by legal period</p>
+      <div class="plot-benefit-footer-details">
+        <div class="plot-benefit-legend">
+          <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven widows</span>
+          <span>Shorter gaps <span class="plot-benefit-legend-colors" aria-hidden="true"></span> Longer gaps</span>
+        </div>
+        <p class="plot-benefit-count">${total} pension files</p>
+      </div>`;
+    const legendColors = benefitFooter.querySelector(".plot-benefit-legend-colors");
+    for (const color of quartileColors) {
+      const swatch = document.createElement("i");
+      swatch.style.backgroundColor = color;
+      legendColors.append(swatch);
+    }
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
@@ -171,7 +189,7 @@
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, introduction, benefitHeading, filingCopy, peopleCopy, cue, highlight, tooltip);
+    stage.append(canvas, introduction, benefitHeading, benefitFooter, filingCopy, peopleCopy, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
@@ -395,13 +413,17 @@
       const left = width < 550 ? 35 : 70;
       const right = width - (width < 550 ? 13 : 32);
       benefitHeading.style.left = `${left}px`;
+      benefitFooter.style.left = `${left}px`;
+      benefitFooter.style.right = `${width - right}px`;
       const filingTop = Math.max(70, height * 0.14);
       const benefitTop = Math.max(filingTop, benefitHeading.offsetTop + benefitHeading.offsetHeight + 32);
-      const bottom = height - 55;
+      const filingBottom = height - 55;
+      const benefitBottom = benefitFooter.offsetTop - 32;
       const column = (right - left) / periodLabels.length;
       const y = (value, measure) => {
         const unit = measure === 0 ? 1 : monthDays;
         const top = measure === 0 ? benefitTop : filingTop;
+        const bottom = measure === 0 ? benefitBottom : filingBottom;
         return bottom - Math.log1p(value / unit) / Math.log1p(ratios[measure] / unit) * (bottom - top);
       };
       const x = (period, fraction) => left + (period + 0.055 + fraction * 0.89) * column;
@@ -438,7 +460,7 @@
         unmatched: points.filter((point) => point.color === color && !point.filing && !point.person),
         matched: points.filter((point) => point.color === color && point.filing && !point.person),
       }));
-      layout = { width, height, left, right, benefitTop, bottom, column, y, radius, byColor, runway, points,
+      layout = { width, height, left, right, benefitTop, benefitBottom, filingBottom, column, y, radius, byColor, runway, points,
         filingPoints: points.filter((point) => point.filing),
         backgroundFilingPoints: points.filter((point) => point.filing && !point.person),
         featuredPoints };
@@ -446,14 +468,15 @@
     }
 
     function chartAxes(morph, visibility) {
-      const { width, left, right, benefitTop, bottom, column, y } = layout;
+      const { width, left, right, benefitTop, benefitBottom, filingBottom, column, y } = layout;
+      const bottom = morph === 0 ? benefitBottom : filingBottom;
       context.font = `${width < 550 ? 9 : 12}px system-ui, sans-serif`;
       context.textBaseline = "middle";
       context.lineWidth = 1;
       const drawTicks = (ticks, measure, opacity) => {
         context.globalAlpha = opacity * visibility;
         context.fillStyle = "#374c56";
-        context.strokeStyle = "#d9d5cb";
+        context.strokeStyle = measure === 0 ? "#e8e5df" : "#d9d5cb";
         context.textAlign = "right";
         for (const [value, tick] of ticks) {
           const at = y(value, measure);
@@ -482,28 +505,6 @@
       context.textAlign = "center";
       const labels = width < 620 ? compactPeriods : periodLabels;
       labels.forEach((text, index) => context.fillText(text, left + column * (index + 0.5), bottom + 19));
-      context.globalAlpha = (1 - morph) * visibility;
-      context.textAlign = "left";
-      context.fillStyle = "#374c56";
-      context.fillText("Shorter gaps", left, bottom + 39);
-      const legendStart = left + (width < 550 ? 57 : 81);
-      quartileColors.forEach((color, index) => {
-        context.fillStyle = color;
-        context.beginPath();
-        context.arc(legendStart + index * 11, bottom + 39, 3, 0, Math.PI * 2);
-        context.fill();
-      });
-      context.fillStyle = "#374c56";
-      const longerLabel = "Longer gaps";
-      const longerLabelX = legendStart + 45;
-      context.fillText(longerLabel, longerLabelX, bottom + 39);
-      const fileCount = `${total} pension files`;
-      const countWidth = context.measureText(fileCount).width;
-      const countX = width < 550
-        ? right - countWidth
-        : Math.max((left + right - countWidth) / 2, longerLabelX + context.measureText(longerLabel).width + 28);
-      context.fillStyle = "#61584f";
-      context.fillText(fileCount, countX, bottom + 39);
       if (morph > 0) {
         context.globalAlpha = morph * visibility;
         context.strokeStyle = "#854342";
@@ -629,6 +630,8 @@
       const benefitOpacity = mix(0.29, 0.77, entry) * (1 - morph);
       benefitHeading.style.opacity = benefitAxes;
       benefitHeading.setAttribute("aria-hidden", String(benefitAxes < 0.01));
+      benefitFooter.style.opacity = benefitAxes;
+      benefitFooter.setAttribute("aria-hidden", String(benefitAxes < 0.01));
       context.clearRect(0, 0, width, height);
       chartAxes(step < 0.47 ? 0 : 1, Math.max(benefitAxes, filingAxes));
 
@@ -665,7 +668,7 @@
           people: "Follow their stories ↓",
         }[phase];
         canvas.setAttribute("aria-label", {
-          benefit: `${benefitAxisLabel} for ${total} pension files. Use the arrow keys to inspect a dot.`,
+          benefit: `${benefitAxisLabel} for ${total} pension files, grouped by certificate date and legal period. Rings mark the seven widows. Use the arrow keys to inspect a dot.`,
           filing: `${matched} matched files showing time from filing to certificate. The median is ${median} days. Use the arrow keys to inspect a dot.`,
           people: `Seven highlighted claims: ${women.map(({ name }) => name).join(", ")}. The timeline follows below.`,
         }[phase]);
