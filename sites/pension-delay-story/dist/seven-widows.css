@@ -37,7 +37,7 @@
   outline-color: var(--story-navy);
 }
 
-#main.seven-story > :is(.story-prologue, .period-section, .chronology-close) {
+#main.seven-story > .section:not(#findings):is(.story-prologue, .period-section, .chronology-close) {
   background: var(--sheet);
   color: var(--story-ink);
 }
