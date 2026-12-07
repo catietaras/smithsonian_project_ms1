@@ -10,6 +10,7 @@
   const monthDays = 365.2425 / 12;
   const filingColor = "#854342";
   const benefitTicks = [0, 0.5, 1, 2, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
+  const benefitAxisLabel = "Years between benefit start and certificate";
   const filingTicks = [
     [0, "0"], [monthDays, "1 mo"], [monthDays * 6, "6 mo"],
     [monthDays * 12, "1 yr"], [monthDays * 24, "2 yr"],
@@ -152,7 +153,7 @@
     const benefitHeading = document.createElement("h2");
     benefitHeading.className = "plot-benefit-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
-    benefitHeading.textContent = "How did the seven widows’ pension gaps compare?";
+    benefitHeading.textContent = "Some pensions reached back years";
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
@@ -449,12 +450,10 @@
       context.font = `${width < 550 ? 9 : 12}px system-ui, sans-serif`;
       context.textBaseline = "middle";
       context.lineWidth = 1;
-      const drawTicks = (ticks, measure, opacity, unitLabel, labelY) => {
+      const drawTicks = (ticks, measure, opacity) => {
         context.globalAlpha = opacity * visibility;
         context.fillStyle = "#374c56";
         context.strokeStyle = "#d9d5cb";
-        context.textAlign = "left";
-        context.fillText(unitLabel, left, labelY);
         context.textAlign = "right";
         for (const [value, tick] of ticks) {
           const at = y(value, measure);
@@ -465,8 +464,20 @@
           context.fillText(tick, left - 6, at);
         }
       };
-      drawTicks(benefitTicks, 0, 1 - morph, "Years from benefit start to certificate", benefitTop - 12);
-      drawTicks(filingTicks, 1, morph, "Time from filing to certificate", 23);
+      drawTicks(benefitTicks, 0, 1 - morph);
+      drawTicks(filingTicks, 1, morph);
+      if (morph === 0) {
+        context.save();
+        context.globalAlpha = visibility;
+        context.translate(width < 550 ? 10 : 20, (benefitTop + bottom) / 2);
+        context.rotate(-Math.PI / 2);
+        context.textAlign = "center";
+        context.fillText(benefitAxisLabel, 0, 0);
+        context.restore();
+      } else {
+        context.textAlign = "left";
+        context.fillText("Time from filing to certificate", left, 23);
+      }
       context.globalAlpha = visibility;
       context.textAlign = "center";
       const labels = width < 620 ? compactPeriods : periodLabels;
@@ -486,9 +497,13 @@
       const longerLabel = "Longer gaps";
       const longerLabelX = legendStart + 45;
       context.fillText(longerLabel, longerLabelX, bottom + 39);
-      const countX = longerLabelX + context.measureText(longerLabel).width + 16;
+      const fileCount = `${total} pension files`;
+      const countWidth = context.measureText(fileCount).width;
+      const countX = width < 550
+        ? right - countWidth
+        : Math.max((left + right - countWidth) / 2, longerLabelX + context.measureText(longerLabel).width + 28);
       context.fillStyle = "#61584f";
-      context.fillText(`${total} pension files`, countX, bottom + 39);
+      context.fillText(fileCount, countX, bottom + 39);
       if (morph > 0) {
         context.globalAlpha = morph * visibility;
         context.strokeStyle = "#854342";
@@ -650,7 +665,7 @@
           people: "Follow their stories ↓",
         }[phase];
         canvas.setAttribute("aria-label", {
-          benefit: `${total} pension files showing years from benefit start to certificate. Use the arrow keys to inspect a dot.`,
+          benefit: `${benefitAxisLabel} for ${total} pension files. Use the arrow keys to inspect a dot.`,
           filing: `${matched} matched files showing time from filing to certificate. The median is ${median} days. Use the arrow keys to inspect a dot.`,
           people: `Seven highlighted claims: ${women.map(({ name }) => name).join(", ")}. The timeline follows below.`,
         }[phase]);
