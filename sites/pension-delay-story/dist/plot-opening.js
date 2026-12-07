@@ -17,7 +17,6 @@
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
   const number = new Intl.NumberFormat("en-US");
-  const approximatePercent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
   const ordinal = new Intl.PluralRules("en-US", { type: "ordinal" });
   const ordinalSuffixes = { one: "st", two: "nd", few: "rd", other: "th" };
   // The index sometimes transcribes an office heading along with the widow's name.
@@ -43,8 +42,7 @@
     return cleaned;
   }
 
-  function formatPercentile(share) {
-    const rank = Math.round(share * 1000) / 10;
+  function formatPercentile(rank) {
     return `${number.format(rank)}${ordinalSuffixes[ordinal.select(rank)]} percentile`;
   }
 
@@ -234,7 +232,7 @@
       selectedMeasure = point.person ? featuredMeasure : inspectMeasure;
       const { item, filing } = point;
       const filingView = selectedMeasure === 1;
-      const shorterGapShare = shorterGapShares.get(item.days);
+      const gapRank = Math.round(shorterGapShares.get(item.days) * 1000) / 10;
       const date = (value) => fullDate.format(new Date(value));
       const rows = filingView
         ? [["Filed", date(filing.filing.date)], ["Certificate date", date(filing.certificate.date)], ["Days between", number.format(filing.days)]]
@@ -242,7 +240,7 @@
             ["Benefit start date", date(item.date - item.days * millisecondsPerDay)],
             ["Certificate date", date(item.date)],
             ["Years between", item.years.toFixed(2)],
-            ["Gap rank", formatPercentile(shorterGapShare)],
+            ["Gap rank", formatPercentile(gapRank)],
           ];
       if (item.claim) rows.unshift(["File number", item.claim]);
       tooltip.querySelector("strong").textContent = point.person?.name || displayWidowName(item.name) || "Pension file";
@@ -256,7 +254,7 @@
         return row;
       }));
       rankNote.hidden = filingView;
-      rankNote.textContent = filingView ? "" : `Longer than about ${approximatePercent.format(shorterGapShare)} of plotted gaps.`;
+      rankNote.textContent = filingView ? "" : `Longer than about ${number.format(Math.round(gapRank))}% of plotted gaps.`;
       const page = filingView ? filing.certificate.page : item.page;
       tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
       tooltip.hidden = false;
