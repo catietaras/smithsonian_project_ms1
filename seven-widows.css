@@ -22,13 +22,13 @@
   --timeline-anchor-offset: 1.2rem;
 }
 
-.seven-story [data-widow-thread="esther"] { --widow-color: #714381; }
-.seven-story [data-widow-thread="rebecca"] { --widow-color: #244e92; }
-.seven-story [data-widow-thread="chloe"] { --widow-color: #2c657f; }
-.seven-story [data-widow-thread="catharine"] { --widow-color: #50578c; }
-.seven-story [data-widow-thread="dinah"] { --widow-color: #a34f62; }
-.seven-story [data-widow-thread="mary"] { --widow-color: #394252; }
-.seven-story [data-widow-thread="pamela"] { --widow-color: #8b2857; }
+.seven-story [data-widow-thread="esther"] { --widow-color: #561c73; }
+.seven-story [data-widow-thread="rebecca"] { --widow-color: #263d9a; }
+.seven-story [data-widow-thread="chloe"] { --widow-color: #00728c; }
+.seven-story [data-widow-thread="catharine"] { --widow-color: #655db0; }
+.seven-story [data-widow-thread="dinah"] { --widow-color: #ae3473; }
+.seven-story [data-widow-thread="mary"] { --widow-color: #004c22; }
+.seven-story [data-widow-thread="pamela"] { --widow-color: #7c163c; }
 
 .seven-story a {
   color: var(--story-navy);
