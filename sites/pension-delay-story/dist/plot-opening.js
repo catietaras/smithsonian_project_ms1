@@ -153,7 +153,7 @@
     const benefitHeading = document.createElement("h2");
     benefitHeading.className = "plot-benefit-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
-    benefitHeading.textContent = "Widows’ pensions typically reached back about 3.5 years";
+    benefitHeading.textContent = "Widows’ pensions typically reached back about three and a half years";
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
