@@ -8,7 +8,13 @@
   if (!opening) return;
 
   const monthDays = 365.2425 / 12;
-  const filingColor = "#854342";
+  const filingColor = "#6b6465";
+  const benefitColors = ["#777270", "#6a6462", "#5d5755", "#514b49"];
+  const openingColorsByQuartile = new Map(quartileColors.map((color, index) => [color, benefitColors[index]]));
+  const palette = getComputedStyle(story);
+  const axisColor = palette.getPropertyValue("--story-navy").trim();
+  const gridColor = palette.getPropertyValue("--story-grid").trim();
+  const medianColor = palette.getPropertyValue("--story-label").trim();
   const benefitTicks = [0, 1, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
   const benefitAxisLabel = "Years between benefit start and certificate";
   const filingTicks = [
@@ -44,6 +50,7 @@
       return decodeGapPoints(group.points, group.records, index);
     });
     colorPensionFiles(points, summarizeGaps(points));
+    for (const point of points) point.color = openingColorsByQuartile.get(point.color);
     return points;
   }
 
@@ -99,7 +106,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=26";
+    style.href = "./plot-opening.css?v=27";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -228,7 +235,7 @@
       if (!periodRow.contains(event.target)) hidePeriodSummary();
     });
     const legendColors = benefitFooter.querySelector(".plot-benefit-legend-colors");
-    for (const color of quartileColors) {
+    for (const color of benefitColors) {
       const swatch = document.createElement("i");
       swatch.style.backgroundColor = color;
       legendColors.append(swatch);
@@ -578,7 +585,7 @@
       anchors.forEach((id, fraction) => {
         document.getElementById(id).style.setProperty("--spot", `${runway * fraction}px`);
       });
-      const byColor = quartileColors.map((color) => ({
+      const byColor = benefitColors.map((color) => ({
         color,
         unmatched: points.filter((point) => point.color === color && !point.filing && !point.person),
         matched: points.filter((point) => point.color === color && point.filing && !point.person),
@@ -598,8 +605,8 @@
       context.lineWidth = 1;
       const drawTicks = (ticks, measure, opacity) => {
         context.globalAlpha = opacity * visibility;
-        context.fillStyle = "#374c56";
-        context.strokeStyle = measure === 0 ? "#e8e5df" : "#d9d5cb";
+        context.fillStyle = axisColor;
+        context.strokeStyle = gridColor;
         context.textAlign = "right";
         for (const [value, tick] of ticks) {
           const at = y(value, measure);
@@ -630,8 +637,8 @@
         const labels = width < 620 ? compactPeriods : periodLabels;
         labels.forEach((text, index) => context.fillText(text, left + column * (index + 0.5), bottom + 19));
         context.globalAlpha = morph * visibility;
-        context.strokeStyle = "#854342";
-        context.fillStyle = "#854342";
+        context.strokeStyle = medianColor;
+        context.fillStyle = medianColor;
         const at = y(median, 1);
         context.setLineDash([4, 4]);
         context.beginPath();
@@ -659,12 +666,15 @@
 
     function paintRing(person, x, y) {
       handoffContext.globalAlpha = 1;
-      handoffContext.strokeStyle = person.color;
       handoffContext.fillStyle = person.ringBackground;
-      handoffContext.lineWidth = person.ringWidth;
       handoffContext.beginPath();
       handoffContext.arc(x, y, person.ringRadius, 0, Math.PI * 2);
       handoffContext.fill();
+      handoffContext.strokeStyle = person.ringBackground;
+      handoffContext.lineWidth = person.ringWidth + 3;
+      handoffContext.stroke();
+      handoffContext.strokeStyle = person.color;
+      handoffContext.lineWidth = person.ringWidth;
       handoffContext.stroke();
     }
 
@@ -750,7 +760,7 @@
       const peopleVisibility = progressBetween(step, 0.83, 0.89) * (1 - progressBetween(travel, 0.24, 0.57));
       const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
       const filingAxes = progressBetween(step, 0.68, 0.73) * (1 - isolate);
-      const benefitOpacity = mix(0.29, 0.77, entry) * (1 - morph);
+      const benefitOpacity = mix(0.29, 0.94, entry) * (1 - morph);
       benefitHeading.style.opacity = benefitAxes;
       benefitHeading.setAttribute("aria-hidden", String(benefitAxes < 0.01));
       benefitFooter.style.opacity = benefitAxes;
@@ -767,7 +777,7 @@
         batchDots(unmatched, color, benefitOpacity, radius, (point) => [point.x, point.y]);
         batchDots(matched, color, benefitOpacity, radius, filingPosition);
       }
-      batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.8, radius * 1.12, filingPosition);
+      batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.94, radius * 1.12, filingPosition);
 
       drawHandoff(isolate, scroll, entry, morph);
       if (selectedPoint?.person) positionTooltip();

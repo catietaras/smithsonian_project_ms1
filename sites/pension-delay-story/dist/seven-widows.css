@@ -3,14 +3,38 @@
 }
 
 .seven-story {
-  --sheet: #fbf8f0;
-  --story-ink: #28241f;
+  --sheet: #fcf5f0;
+  --story-ink: #33242d;
+  --story-heading: #542739;
+  --story-label: #695561;
+  --story-navy: #1e3769;
+  --story-surface: #fffdfb;
+  --story-border: #d4bdc2;
+  --story-selection: #f2e3ea;
+  --story-grid: #ece2df;
+  --story-law: #a87a86;
   --seven-line-width: clamp(4px, 0.7vw, 10px);
   --thread-field: 49%;
   --story-column: 1100px;
   --seven-copy-inset: clamp(0.85rem, 2.5vw, 2rem);
   --story-margin: clamp(1.15rem, 5vw, 5.5rem);
   --timeline-anchor-offset: 1.2rem;
+}
+
+.seven-story [data-widow-thread="esther"] { --widow-color: #714381; }
+.seven-story [data-widow-thread="rebecca"] { --widow-color: #244e92; }
+.seven-story [data-widow-thread="chloe"] { --widow-color: #2c657f; }
+.seven-story [data-widow-thread="catharine"] { --widow-color: #50578c; }
+.seven-story [data-widow-thread="dinah"] { --widow-color: #a34f62; }
+.seven-story [data-widow-thread="mary"] { --widow-color: #394252; }
+.seven-story [data-widow-thread="pamela"] { --widow-color: #8b2857; }
+
+.seven-story a {
+  color: var(--story-navy);
+}
+
+.seven-story :is(a, button):focus-visible {
+  outline-color: var(--story-navy);
 }
 
 .seven-story > :is(.story-prologue, .period-section, .chronology-close) {
@@ -37,7 +61,7 @@
 .seven-opening .story-opening-heading h1 {
   max-width: 19ch;
   margin: 0;
-  color: var(--story-ink);
+  color: var(--story-heading);
   font: 500 clamp(2.25rem, 5.75vw, 5.9rem)/0.97 var(--serif, Georgia);
   letter-spacing: -0.05em;
   text-wrap: balance;
@@ -83,13 +107,13 @@
 .seven-profile p {
   max-width: 37ch;
   margin: 0;
-  color: #514a42;
+  color: var(--story-ink);
   font: 500 clamp(0.85rem, 1.3vw, 1rem)/1.45 var(--sans);
 }
 
 .seven-threads path {
   fill: none;
-  stroke: color-mix(in srgb, var(--widow-color) 87%, white);
+  stroke: var(--widow-color);
   stroke-width: var(--seven-line-width);
   vector-effect: non-scaling-stroke;
 }
@@ -173,7 +197,7 @@
   align-self: center;
   justify-self: start;
   padding-left: clamp(0.65rem, 2.5vw, 2rem);
-  color: #60564a;
+  color: var(--story-label);
   font: 650 0.75rem/1.2 var(--sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
@@ -201,7 +225,7 @@
   border-radius: 50%;
   padding: 0;
   background: transparent;
-  color: var(--widow-color, #51473c);
+  color: var(--widow-color, var(--story-label));
   cursor: pointer;
   pointer-events: auto;
 }
@@ -240,7 +264,7 @@
 }
 
 .seven-dot:focus-visible::before {
-  outline: 2px solid var(--story-ink);
+  outline: 2px solid var(--story-navy);
   outline-offset: 4px;
 }
 
@@ -300,9 +324,9 @@
   max-height: min(26rem, 55vh);
   overflow: auto;
   padding: clamp(0.85rem, 2vw, 1.4rem);
-  border: 1px solid #c1b29e;
-  border-top: 3px solid var(--widow-color, #51473c);
-  background: #fffdf7;
+  border: 1px solid var(--story-border);
+  border-top: 3px solid var(--widow-color, var(--story-label));
+  background: var(--story-surface);
   box-shadow: 0 12px 38px rgb(39 30 21 / 20%);
   pointer-events: auto;
 }
@@ -324,7 +348,7 @@
 
 .seven-record .seven-record-year {
   margin: 0 0 0.6rem;
-  color: #60564a;
+  color: var(--story-label);
   font: 700 0.76rem/1.2 var(--sans);
   letter-spacing: 0.08em;
 }
@@ -369,7 +393,8 @@
   width: var(--thread-field);
   height: 16px;
   transform: translateY(-50%);
-  background: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 16' preserveAspectRatio='none'%3E%3Cpath fill='%23a69889' d='M2 9.5 C28 7.9 54 4.5 88 5.5 S145 9 190 7.3 S260 4.1 302 5.6 S365 10 413 8.4 S490 5.5 538 7.9 C540 8 540 9 538 9 C491 7.6 460 9 414 10.8 S344 9.2 301 8.4 S239 8.4 191 10.1 S126 8.4 88 8.2 S25 10.1 2 10.4 Q0 10.1 2 9.5Z'/%3E%3C/svg%3E");
+  background: var(--story-law);
+  mask: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 16' preserveAspectRatio='none'%3E%3Cpath fill='%23a69889' d='M2 9.5 C28 7.9 54 4.5 88 5.5 S145 9 190 7.3 S260 4.1 302 5.6 S365 10 413 8.4 S490 5.5 538 7.9 C540 8 540 9 538 9 C491 7.6 460 9 414 10.8 S344 9.2 301 8.4 S239 8.4 191 10.1 S126 8.4 88 8.2 S25 10.1 2 10.4 Q0 10.1 2 9.5Z'/%3E%3C/svg%3E");
   pointer-events: none;
   content: "";
 }
@@ -391,7 +416,7 @@
   gap: 0.35rem 0.75rem;
   margin: 0;
   padding-inline-start: var(--seven-copy-inset);
-  color: var(--story-ink);
+  color: var(--story-heading);
   font: 650 clamp(1.05rem, 2vw, 1.55rem)/1.15 var(--serif, Georgia);
   text-wrap: pretty;
 }
@@ -401,7 +426,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #60564a;
+  color: var(--story-label);
   font: 700 0.8rem/1.2 var(--sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
