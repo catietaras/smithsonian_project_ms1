@@ -88,7 +88,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=19";
+    style.href = "./plot-opening.css?v=20";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -149,10 +149,14 @@
     const introduction = document.createElement("div");
     introduction.className = "plot-introduction";
     introduction.append(introductionHeading, roster);
-    const benefitHeading = document.createElement("h2");
+    const benefitHeading = document.createElement("div");
     benefitHeading.className = "plot-benefit-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
-    benefitHeading.textContent = `Years from benefit start to certificate across ${total} pension files`;
+    const benefitTitle = document.createElement("h2");
+    benefitTitle.textContent = "How did the seven widows’ pension gaps compare?";
+    const benefitSubtitle = document.createElement("p");
+    benefitSubtitle.textContent = `Each dot represents one of ${total} pension files.`;
+    benefitHeading.append(benefitTitle, benefitSubtitle);
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
@@ -394,11 +398,13 @@
       const left = width < 550 ? 35 : 70;
       const right = width - (width < 550 ? 13 : 32);
       benefitHeading.style.left = `${left}px`;
-      const top = Math.max(70, height * 0.14, benefitHeading.offsetTop + benefitHeading.offsetHeight + 12);
+      const filingTop = Math.max(70, height * 0.14);
+      const benefitTop = Math.max(filingTop, benefitHeading.offsetTop + benefitHeading.offsetHeight + 32);
       const bottom = height - 55;
       const column = (right - left) / periodLabels.length;
       const y = (value, measure) => {
         const unit = measure === 0 ? 1 : monthDays;
+        const top = measure === 0 ? benefitTop : filingTop;
         return bottom - Math.log1p(value / unit) / Math.log1p(ratios[measure] / unit) * (bottom - top);
       };
       const x = (period, fraction) => left + (period + 0.055 + fraction * 0.89) * column;
@@ -435,7 +441,7 @@
         unmatched: points.filter((point) => point.color === color && !point.filing && !point.person),
         matched: points.filter((point) => point.color === color && point.filing && !point.person),
       }));
-      layout = { width, height, left, right, top, bottom, column, y, radius, byColor, runway, points,
+      layout = { width, height, left, right, benefitTop, bottom, column, y, radius, byColor, runway, points,
         filingPoints: points.filter((point) => point.filing),
         backgroundFilingPoints: points.filter((point) => point.filing && !point.person),
         featuredPoints };
@@ -443,16 +449,16 @@
     }
 
     function chartAxes(morph, visibility) {
-      const { width, left, right, top, bottom, column, y } = layout;
+      const { width, left, right, benefitTop, bottom, column, y } = layout;
       context.font = `${width < 550 ? 9 : 12}px system-ui, sans-serif`;
       context.textBaseline = "middle";
       context.lineWidth = 1;
-      const drawTicks = (ticks, measure, opacity, unitLabel) => {
+      const drawTicks = (ticks, measure, opacity, unitLabel, labelY) => {
         context.globalAlpha = opacity * visibility;
         context.fillStyle = "#374c56";
         context.strokeStyle = "#d9d5cb";
         context.textAlign = "left";
-        if (unitLabel) context.fillText(unitLabel, left, 23);
+        context.fillText(unitLabel, left, labelY);
         context.textAlign = "right";
         for (const [value, tick] of ticks) {
           const at = y(value, measure);
@@ -463,8 +469,8 @@
           context.fillText(tick, left - 6, at);
         }
       };
-      drawTicks(benefitTicks, 0, 1 - morph);
-      drawTicks(filingTicks, 1, morph, "Time from filing to certificate");
+      drawTicks(benefitTicks, 0, 1 - morph, "Years from benefit start to certificate", benefitTop - 12);
+      drawTicks(filingTicks, 1, morph, "Time from filing to certificate", 23);
       context.globalAlpha = visibility;
       context.textAlign = "center";
       const labels = width < 620 ? compactPeriods : periodLabels;
