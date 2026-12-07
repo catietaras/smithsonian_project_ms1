@@ -242,6 +242,7 @@
 }
 
 .plot-benefit-period-label {
+  padding-top: 0.4rem;
   text-align: center;
   color: #374c56;
 }
@@ -252,7 +253,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.45rem 1.25rem;
-  padding-top: 0.65rem;
+  padding-top: 0.25rem;
 }
 
 .plot-benefit-legend {
