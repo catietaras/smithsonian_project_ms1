@@ -327,8 +327,10 @@
             ["Years between", item.years.toFixed(2)],
             ["Gap rank", formatPercentile(gapRank)],
           ];
-      if (item.claim) rows.unshift(["File number", item.claim]);
-      tooltip.querySelector("strong").textContent = point.person?.name || displayWidowName(item.name) || "Pension file";
+      const widowName = point.person?.name || displayWidowName(item.name);
+      const headingFileNumber = !filingView && !widowName ? item.claim : "";
+      if (item.claim && !headingFileNumber) rows.unshift(["File number", item.claim]);
+      tooltip.querySelector("strong").textContent = widowName || headingFileNumber || "Pension file";
       tooltip.querySelector("dl").replaceChildren(...rows.map(([label, value]) => {
         const row = document.createElement("div");
         const term = document.createElement("dt");
