@@ -51,12 +51,9 @@
     copy.dataset.phase = phase;
     const title = document.createElement("h2");
     title.textContent = heading;
-    copy.append(title);
-    if (description) {
-      const paragraph = document.createElement("p");
-      paragraph.textContent = description;
-      copy.append(paragraph);
-    }
+    const paragraph = document.createElement("p");
+    paragraph.textContent = description;
+    copy.append(title, paragraph);
     return copy;
   }
 
@@ -77,7 +74,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=14";
+    style.href = "./plot-opening.css?v=15";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -134,10 +131,12 @@
       `In ${matched} files, a filing date could be matched to a certificate. The other dots fade. In ${differentCertificateCount} of the matched files, this measure uses a different certificate from the same file.`);
     const peopleCopy = makeCopy("people", "From the records to the timeline",
       "Follow each dot back to the events that shaped her pension.");
-    const benefitCopy = makeCopy("benefit", "Meet the seven widows");
+    const introductionHeading = document.createElement("h2");
+    introductionHeading.className = "plot-introduction-heading";
+    introductionHeading.textContent = "Meet the seven widows";
     const introduction = document.createElement("div");
     introduction.className = "plot-introduction";
-    introduction.append(benefitCopy, roster);
+    introduction.append(introductionHeading, roster);
     const benefitCaption = document.createElement("p");
     benefitCaption.className = "plot-benefit-caption";
     benefitCaption.setAttribute("aria-hidden", "true");
@@ -241,9 +240,8 @@
       const bounds = canvas.getBoundingClientRect();
       const clientX = pointer.clientX;
       const clientY = pointer.clientY;
-      const copy = inspectMeasure === 1 ? filingCopy : benefitCopy;
-      const copyBounds = copy.getBoundingClientRect();
-      if (Number(copy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
+      const copyBounds = filingCopy.getBoundingClientRect();
+      if (inspectMeasure === 1 && Number(filingCopy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
         clientX >= copyBounds.left && clientX <= copyBounds.right &&
         clientY >= copyBounds.top && clientY <= copyBounds.bottom) return;
       let nearest;
@@ -510,7 +508,7 @@
         : progress;
       const morph = progressBetween(step, 0.33, 0.51);
       const entry = progressBetween(step, 0.075, 0.24);
-      const rosterOpacity = 1 - progressBetween(step, 0.065, 0.15);
+      const introductionOpacity = 1 - progressBetween(step, 0.075, 0.15);
       const isolate = progressBetween(step, 0.80, 0.90);
       const nextMeasure = entry === 1 && morph === 0 ? 0 : morph === 1 && isolate === 0 ? 1 : null;
       if (nextMeasure !== inspectMeasure) {
@@ -518,7 +516,6 @@
         inspectMeasure = nextMeasure;
       }
       const travel = reduced.matches ? 0 : progressBetween(scroll, runway * 0.88, runway + height * 0.92);
-      const titleOut = progressBetween(step, 0.015, 0.18);
       const filingVisibility = progressBetween(step, 0.47, 0.53) * (1 - progressBetween(step, 0.61, 0.68));
       const peopleVisibility = progressBetween(step, 0.83, 0.89) * (1 - progressBetween(travel, 0.24, 0.57));
       const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
@@ -541,11 +538,10 @@
       batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.8, radius * 1.12, filingPosition);
 
       drawHandoff(isolate, scroll, entry, morph);
-      roster.style.setProperty("--roster-opacity", rosterOpacity);
-      roster.setAttribute("aria-hidden", String(rosterOpacity < 0.01));
+      introduction.style.opacity = introductionOpacity;
+      introduction.setAttribute("aria-hidden", String(introductionOpacity < 0.01));
 
       for (const [copy, opacity, offset] of [
-        [benefitCopy, 1 - titleOut, 0],
         [filingCopy, filingVisibility, -progressBetween(step, 0.61, 0.68) * height * 0.28],
         [peopleCopy, peopleVisibility, 0],
       ]) {
