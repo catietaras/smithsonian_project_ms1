@@ -166,7 +166,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=31";
+    style.href = "./plot-opening.css?v=32";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -311,7 +311,8 @@
     const tooltip = document.createElement("div");
     tooltip.className = "plot-open-tooltip";
     tooltip.hidden = true;
-    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite" hidden><span class="plot-open-percentile"></span><span class="plot-open-rank-comparison"></span></p>';
+    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite" hidden><span class="plot-open-percentile"></span><span class="plot-open-rank-comparison"></span></p><button type="button" class="plot-open-close" aria-label="Close pension box" hidden>×</button>';
+    const tooltipClose = tooltip.querySelector(".plot-open-close");
     const rankNote = tooltip.querySelector(".plot-open-rank-note");
     const percentile = rankNote.querySelector(".plot-open-percentile");
     const rankComparison = rankNote.querySelector(".plot-open-rank-comparison");
@@ -371,11 +372,18 @@
     function closeTooltip() {
       clearTimeout(hideTimer);
       tooltip.hidden = true;
+      tooltipClose.hidden = true;
       handoff.style.clipPath = "";
       highlight.hidden = true;
       selectedPoint = undefined;
       selectedMeasure = null;
       pinned = false;
+    }
+
+    function pinTooltip() {
+      pinned = true;
+      tooltipClose.hidden = false;
+      positionTooltip();
     }
 
     function showPoint(point) {
@@ -426,21 +434,23 @@
       positionTooltip();
     }
 
-    function benefitTooltipPosition(dotX, dotY, width, height) {
-      const { left, right, benefitTop, benefitBottom, featuredPoints } = layout;
+    function tooltipPosition(dotX, dotY, width, height, filingView) {
+      const { featuredPoints } = layout;
+      const left = filingView ? 8 : layout.left;
+      const right = filingView ? layout.width - 8 : layout.right;
+      const top = filingView ? 8 : layout.benefitTop;
+      const bottom = filingView ? layout.height - 8 : layout.benefitBottom;
       const clearance = selectedPoint.person ? 16 : 8;
-      const centerX = dotX - width / 2;
-      const centerY = dotY - height / 2;
+      const beside = [dotX + clearance, dotX - clearance - width];
+      const aboveBelow = [dotY + clearance, dotY - clearance - height];
+      const horizontalAlignments = [dotX - width / 2, dotX, dotX - width];
+      const verticalAlignments = [dotY - height / 2, dotY, dotY - height];
       const positions = [
-        [dotX + clearance, centerY],
-        [dotX - clearance - width, centerY],
-        [centerX, dotY + clearance],
-        [centerX, dotY - clearance - height],
-        [left, centerY],
-        [right - width, centerY],
+        ...verticalAlignments.flatMap((y) => beside.map((x) => [x, y])),
+        ...horizontalAlignments.flatMap((x) => aboveBelow.map((y) => [x, y])),
       ].map(([x, y]) => [
         Math.max(left, Math.min(x, right - width)),
-        Math.max(benefitTop, Math.min(y, benefitBottom - height)),
+        Math.max(top, Math.min(y, bottom - height)),
       ]);
       const clearsDot = ([x, y], markerX, markerY, gap) =>
         markerX <= x - gap || markerX >= x + width + gap ||
@@ -472,24 +482,7 @@
       const height = tooltip.offsetHeight;
       highlight.style.left = `${dotX}px`;
       highlight.style.top = `${dotY}px`;
-      if (!filingView) {
-        const [left, top] = benefitTooltipPosition(dotX, dotY, width, height);
-        tooltip.style.left = `${left}px`;
-        tooltip.style.top = `${top}px`;
-        return;
-      }
-      const keepInChart = (value, size, limit) => Math.max(8, Math.min(value, limit - size - 8));
-      const lefts = [dotX + 13, dotX - width - 13].map((x) => keepInChart(x, width, layout.width));
-      const tops = [dotY + 11, dotY - height - 11];
-      if (dotY + height + 13 >= layout.height) tops.reverse();
-      const placements = tops.flatMap((y) => lefts.map((x) => [x, keepInChart(y, height, layout.height)]));
-      const ringClearance = 14;
-      const [left, top] = placements.find(([x, y]) => layout.featuredPoints.every((featured) => {
-        if (featured === point) return true;
-        const { ringX, ringY } = featured;
-        return ringX < x - ringClearance || ringX > x + width + ringClearance ||
-          ringY < y - ringClearance || ringY > y + height + ringClearance;
-      })) ?? placements[0];
+      const [left, top] = tooltipPosition(dotX, dotY, width, height, filingView);
       tooltip.style.left = `${left}px`;
       tooltip.style.top = `${top}px`;
     }
@@ -562,8 +555,12 @@
       if (!point || (pinned && selectedPoint === point)) closeTooltip();
       else {
         showPoint(point);
-        pinned = true;
+        pinTooltip();
       }
+    });
+    tooltipClose.addEventListener("click", () => {
+      closeTooltip();
+      canvas.focus({ preventScroll: true });
     });
     stage.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !tooltip.hidden) {
@@ -580,7 +577,7 @@
       const next = event.key === "Home" ? 0 : event.key === "End" ? points.length - 1
         : current < 0 && delta < 0 ? points.length - 1 : (current + delta + points.length) % points.length;
       showPoint(points[next]);
-      pinned = true;
+      pinTooltip();
     });
     stage.addEventListener("focusout", (event) => {
       if (!stage.contains(event.relatedTarget)) closeTooltip();
@@ -814,7 +811,7 @@
       const entry = progressBetween(step, 0.075, 0.24);
       const introductionOpacity = 1 - progressBetween(step, 0.075, 0.15);
       const isolate = progressBetween(step, 0.80, 0.90);
-      const nextMeasure = entry === 1 && morph === 0 ? 0 : morph === 1 && isolate === 0 ? 1 : null;
+      const nextMeasure = step >= 0.18 && morph === 0 ? 0 : morph === 1 && isolate === 0 ? 1 : null;
       const nextFeatured = introductionOpacity < 0.01 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
       if (selectedPoint && selectedMeasure !== (selectedPoint.person ? nextFeatured : nextMeasure)) closeTooltip();
       inspectMeasure = nextMeasure;
