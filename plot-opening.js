@@ -230,7 +230,7 @@
     const benefitHeading = document.createElement("h2");
     benefitHeading.className = "plot-benefit-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
-    benefitHeading.textContent = "Widows’ pensions typically reached back about three and a half years";
+    benefitHeading.textContent = "A widow’s pension typically started about three and a half years before the government made it official.";
     const benefitFooter = document.createElement("div");
     benefitFooter.className = "plot-benefit-footer";
     benefitFooter.setAttribute("aria-hidden", "true");
