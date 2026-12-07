@@ -208,6 +208,7 @@
   color: #374c56;
   cursor: pointer;
   font: 500 0.75rem/1.2 var(--sans, system-ui);
+  font-variant-numeric: tabular-nums;
   text-decoration: underline dotted;
   text-underline-offset: 0.22em;
 }
@@ -247,6 +248,7 @@
 
 .plot-benefit-footer-details {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.45rem 1.25rem;
@@ -282,6 +284,14 @@
 .plot-benefit-footer .plot-benefit-count {
   margin-left: auto;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 440px) {
+  .plot-benefit-legend {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
 }
 
 .plot-opening-copy[data-phase="filing"] {
@@ -324,6 +334,15 @@
   display: none;
 }
 
+.plot-opening-stage:has(.plot-open-tooltip[data-measure="benefit"]:not([hidden])) {
+  z-index: 4;
+}
+
+.plot-open-tooltip[data-measure="benefit"] {
+  width: min(16.5rem, calc(100% - 3.5rem));
+  overflow-wrap: anywhere;
+}
+
 .plot-open-tooltip strong {
   display: block;
   color: #28241f;
@@ -342,6 +361,11 @@
   gap: 0.5rem;
 }
 
+.plot-open-tooltip[data-measure="benefit"] dl > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  align-items: baseline;
+}
+
 .plot-open-tooltip dt {
   color: #61584f;
 }
@@ -352,7 +376,9 @@
 }
 
 .plot-open-rank-note {
-  margin: 0.4rem 0 0.55rem;
+  margin: 0.55rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e8e5df;
   color: #61584f;
 }
 

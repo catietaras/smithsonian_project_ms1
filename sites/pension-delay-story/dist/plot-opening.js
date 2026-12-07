@@ -99,7 +99,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=23";
+    style.href = "./plot-opening.css?v=24";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -315,6 +315,7 @@
       selectedMeasure = point.person ? featuredMeasure : inspectMeasure;
       const { item, filing } = point;
       const filingView = selectedMeasure === 1;
+      tooltip.dataset.measure = filingView ? "filing" : "benefit";
       const gapRank = Math.round(shorterGapShares.get(item.days) * 1000) / 10;
       const date = (value) => fullDate.format(new Date(value));
       const rows = filingView
@@ -351,6 +352,31 @@
       positionTooltip();
     }
 
+    function benefitTooltipPosition(dotX, dotY, width, height) {
+      const { left, right, benefitTop, benefitBottom, featuredPoints } = layout;
+      const clearance = selectedPoint.person ? 16 : 8;
+      const centerX = dotX - width / 2;
+      const centerY = dotY - height / 2;
+      const positions = [
+        [dotX + clearance, centerY],
+        [dotX - clearance - width, centerY],
+        [centerX, dotY + clearance],
+        [centerX, dotY - clearance - height],
+        [left, centerY],
+        [right - width, centerY],
+      ].map(([x, y]) => [
+        Math.max(left, Math.min(x, right - width)),
+        Math.max(benefitTop, Math.min(y, benefitBottom - height)),
+      ]);
+      const clearsDot = ([x, y], markerX, markerY, gap) =>
+        markerX <= x - gap || markerX >= x + width + gap ||
+        markerY <= y - gap || markerY >= y + height + gap;
+      const clearOfSelection = positions.filter((position) => clearsDot(position, dotX, dotY, clearance));
+      return clearOfSelection.find((position) => featuredPoints.every((point) =>
+        point === selectedPoint || clearsDot(position, point.ringX, point.ringY, 14)
+      )) ?? clearOfSelection[0] ?? positions[0];
+    }
+
     function positionTooltip() {
       const point = selectedPoint;
       const filingView = selectedMeasure === 1;
@@ -358,6 +384,14 @@
       const dotY = point.person ? point.ringY : filingView ? point.filingY : point.y;
       const width = tooltip.offsetWidth;
       const height = tooltip.offsetHeight;
+      highlight.style.left = `${dotX}px`;
+      highlight.style.top = `${dotY}px`;
+      if (!filingView) {
+        const [left, top] = benefitTooltipPosition(dotX, dotY, width, height);
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+        return;
+      }
       const keepInChart = (value, size, limit) => Math.max(8, Math.min(value, limit - size - 8));
       const lefts = [dotX + 13, dotX - width - 13].map((x) => keepInChart(x, width, layout.width));
       const tops = [dotY + 11, dotY - height - 11];
@@ -372,8 +406,6 @@
       })) ?? placements[0];
       tooltip.style.left = `${left}px`;
       tooltip.style.top = `${top}px`;
-      highlight.style.left = `${dotX}px`;
-      highlight.style.top = `${dotY}px`;
     }
 
     function nearestPoint(points, plotX, plotY, radius, useRingPosition = false) {
@@ -488,6 +520,7 @@
       const left = width < 550 ? 35 : 70;
       const right = width - (width < 550 ? 13 : 32);
       benefitHeading.style.left = `${left}px`;
+      benefitHeading.style.right = `${width - right}px`;
       benefitFooter.style.left = `${left}px`;
       benefitFooter.style.right = `${width - right}px`;
       const filingTop = Math.max(70, height * 0.14);
