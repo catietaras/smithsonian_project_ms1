@@ -104,6 +104,26 @@
     return `${number.format(rank)}${ordinalSuffixes[ordinal.select(rank)]} percentile`;
   }
 
+  const durationUnits = Object.fromEntries(["year", "month", "day"].map((unit) => [
+    unit, new Intl.NumberFormat("en-US", { style: "unit", unit, unitDisplay: "long" }),
+  ]));
+
+  function formatBenefitDuration(start, end, days) {
+    const endYear = end.getUTCFullYear();
+    const endMonth = end.getUTCMonth();
+    const lastDay = new Date(Date.UTC(endYear, endMonth + 1, 0)).getUTCDate();
+    let months = (endYear - start.getUTCFullYear()) * 12 + endMonth - start.getUTCMonth();
+    if (end.getUTCDate() < Math.min(start.getUTCDate(), lastDay)) months -= 1;
+    if (months === 0) return durationUnits.day.format(days);
+
+    const years = Math.floor(months / 12);
+    const remainingMonths = months % 12;
+    const parts = [];
+    if (years) parts.push(durationUnits.year.format(years));
+    if (remainingMonths) parts.push(durationUnits.month.format(remainingMonths));
+    return parts.join(", ");
+  }
+
   async function prepare() {
     const response = await fetch("./assets/widow-filing-to-certificate.json?v=2");
     if (!response.ok) throw new Error("Filing records unavailable.");
@@ -366,12 +386,13 @@
       tooltip.dataset.measure = filingView ? "filing" : "benefit";
       const gapRank = Math.round(shorterGapShares.get(item.days) * 1000) / 10;
       const date = (value) => fullDate.format(new Date(value));
+      const benefitStart = new Date(item.date - item.days * millisecondsPerDay);
       const rows = filingView
         ? [["Filed", date(filing.filing.date)], ["Certificate date", date(filing.certificate.date)], ["Days between", number.format(filing.days)]]
         : [
-            ["Benefit start date", date(item.date - item.days * millisecondsPerDay)],
+            ["Benefit start date", date(benefitStart)],
             ["Certificate date", date(item.date)],
-            ["Years between", item.years.toFixed(2)],
+            ["Time between", formatBenefitDuration(benefitStart, new Date(item.date), item.days)],
             ["Gap rank", formatPercentile(gapRank)],
           ];
       const widowName = point.person?.name || (filingView ? displayWidowName(item.name) : benefitWidowName(item.name));
