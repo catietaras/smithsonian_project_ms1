@@ -368,7 +368,7 @@
 }
 
 .plot-open-tooltip[data-measure="benefit"] dl > div {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 52%);
   gap: 0;
   padding-block: 0.24rem;
   border-bottom: 1px solid var(--story-grid);
