@@ -61,8 +61,6 @@
   const position = new Map(events.map(({ row }, index) => [row.id, index]));
   const masthead = story.querySelector(".story-masthead");
   const opening = masthead.querySelector(".story-opening-heading");
-  opening.querySelector(".story-title-question").textContent =
-    "The stories of seven Revolutionary War widows begin in records of service and marriage, decades before most could file for a pension.";
   const spans = threads.map((thread) => [
     events.findIndex((event) => event.thread === thread),
     events.findLastIndex((event) => event.thread === thread),

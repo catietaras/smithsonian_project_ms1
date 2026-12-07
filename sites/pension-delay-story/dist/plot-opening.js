@@ -70,12 +70,11 @@
 
     const scene = document.createElement("section");
     scene.className = "plot-opening";
-    scene.id = "top";
     const stage = document.createElement("div");
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=11";
+    style.href = "./plot-opening.css?v=12";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -132,10 +131,12 @@
       `In ${matched} files, a filing date could be matched to a certificate. The other dots fade. In ${differentCertificateCount} of the matched files, this measure uses a different certificate from the same file.`);
     const peopleCopy = makeCopy("people", "From the records to the timeline",
       "Follow each dot back to the events that shaped her pension.");
-    opening.className = "plot-opening-copy";
-    opening.dataset.phase = "benefit";
-    opening.querySelector(".story-title-question").textContent =
-      `In ${total} pension files, we can measure the time from the date benefits counted to the date a certificate was issued.`;
+    const benefitCopy = makeCopy("benefit", "Meet the seven widows",
+      `In ${total} pension files, we can measure the time from the date benefits counted to the date a certificate was issued.`);
+    const masthead = document.createElement("header");
+    masthead.className = "plot-story-title";
+    opening.className = "plot-story-heading";
+    masthead.append(opening);
     const cue = document.createElement("span");
     cue.className = "plot-opening-scroll-cue";
     cue.setAttribute("aria-hidden", "true");
@@ -148,7 +149,7 @@
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, opening, roster, filingCopy, peopleCopy, cue, highlight, tooltip);
+    stage.append(canvas, benefitCopy, roster, filingCopy, peopleCopy, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
@@ -162,7 +163,8 @@
       scene.append(anchor);
     });
     story.querySelector("#top").removeAttribute("id");
-    story.prepend(scene);
+    masthead.id = "top";
+    story.prepend(masthead, scene);
     document.head.append(style);
     document.documentElement.classList.add("plot-opening-view");
 
@@ -229,7 +231,7 @@
       const bounds = canvas.getBoundingClientRect();
       const clientX = pointer.clientX;
       const clientY = pointer.clientY;
-      const copy = inspectMeasure === 1 ? filingCopy : opening;
+      const copy = inspectMeasure === 1 ? filingCopy : benefitCopy;
       const copyBounds = copy.getBoundingClientRect();
       if (Number(copy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
         clientX >= copyBounds.left && clientX <= copyBounds.right &&
@@ -529,13 +531,13 @@
       roster.setAttribute("aria-hidden", String(rosterOpacity < 0.01));
 
       for (const [copy, opacity, offset] of [
-        [opening, 1 - titleOut, -titleOut * height * 0.57],
+        [benefitCopy, 1 - titleOut, -titleOut * height * 0.57],
         [filingCopy, filingVisibility, -progressBetween(step, 0.61, 0.68) * height * 0.28],
         [peopleCopy, peopleVisibility, 0],
       ]) {
         copy.style.setProperty("--copy-opacity", opacity);
         copy.style.setProperty("--copy-offset", `${offset}px`);
-        copy.setAttribute("aria-hidden", String(copy !== opening && opacity < 0.01));
+        copy.setAttribute("aria-hidden", String(opacity < 0.01));
       }
       const phase = step < 0.47 ? "benefit" : step < 0.82 ? "filing" : "people";
       if (phase !== renderedPhase) {
