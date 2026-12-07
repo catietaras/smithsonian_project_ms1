@@ -10,41 +10,41 @@
   const lawLabels = {
     "law-in-opening": "Half pay for widows of officers who died in service",
     "law-1792": "Congress reopens early half-pay claims",
-    "law-scroll-1836": "Marriage before service ended can qualify",
-    "law-1837": "Some widows who remarried can qualify",
-    "law-1838": "Some marriages after service qualify",
-    "law-1842": "More twice-widowed women can apply",
+    "law-scroll-1836": "Widows who married before their husbands finished serving can apply",
+    "law-1837": "Congress makes room for women widowed again",
+    "law-1838": "Some widows who married after their husbands served can apply",
+    "law-1842": "Widows who remarried get another way to apply",
     "chloe-renewal": "Congress renews earlier pensions",
     "law-1844-extension": "Congress extends pensions for four years",
-    "law-1848": "The marriage cutoff moves to 1800",
-    "law-1853": "Congress drops the marriage cutoff for Army widows",
+    "law-1848": "Congress moves the marriage cutoff to 1800",
+    "law-1853": "The date of a wedding no longer bars an Army widow’s claim",
     "law-1855": "Navy widows can qualify regardless of marriage date",
     "law-1878": "Shorter military service can qualify",
   };
   const sentences = {
-    "walden-fort-griswold": "Mary Walden had been married less than eight months when Andrew Baker was killed defending Fort Griswold.",
-    "war-ends": "The war ended in 1783, long before most of these women could make a claim.",
-    "early-pension-files": "A fire at the War Department appears to have destroyed some of the earliest pension records.",
-    "damon-marriage": "Esther married Noah Damon in 1835, sixty years after he first went to war.",
-    "oakley-second-widowhood": "By 1835, Catharine Oakley had lost two husbands who had served in the Revolution.",
-    "law-1837": "The following year, Congress made room for women like Mary and Catharine who had remarried and been widowed again.",
-    "walden-first-certificate": "Mary received her certificate nearly 56 years after Andrew died, and just 59 days after she filed.",
-    "widow-comparison": "Dinah’s certificate came 140 days after she filed and counted benefits from a date more than six years before it was issued.",
+    "walden-fort-griswold": "Less than eight months after Mary and Andrew married, he was killed defending Fort Griswold.",
+    "war-ends": "The war ended in 1783, and decades passed before most of these women could make a pension claim.",
+    "early-pension-files": "Some of the earliest pension records appear to have burned in a War Department fire, leaving us with only part of the story.",
+    "damon-marriage": "Esther married Noah in 1835, sixty years after he first served.",
+    "oakley-second-widowhood": "Catharine had lost two husbands by 1835, and each man’s service would become the basis of a separate pension.",
+    "law-1837": "Mary and Catharine had both remarried and lost their second husbands before Congress changed the rules to let women in their situation apply.",
+    "walden-first-certificate": "Mary was getting by with help from friends and the town when she filed, nearly 56 years after Andrew died, and her certificate came in 59 days.",
+    "widow-comparison": "Dinah waited 140 days after filing, and the award counted benefits starting more than six years before her certificate came.",
     "rebecca-first-certificate": "Rebecca Goode received her first certificate in 1838, more than a year after giving her sworn declaration.",
-    "law-1838": "A new marriage cutoff let Chloe McCullar qualify even though she had married after William’s service.",
-    "pamela-proof": "Three years after Pamela Allen filed, her claim was still held up over proof of her husband’s service.",
-    "chloe-lapse": "Chloe’s first pension term ended in 1841, leaving a two-year gap in her coverage.",
-    "dinah-dies": "Dinah died in 1842, and a later Pension Office note records that she was paid through her death.",
-    "chloe-renewal": "Congress renewed earlier pensions in 1843, and Chloe’s coverage resumed.",
-    "pamela-dies": "Pamela died before officials issued a certificate.",
-    "law-1848": "In 1848, Congress extended pensions during widowhood to women who had married before January 2, 1800.",
-    "pamela-certificate": "Six years after Pamela died, the certificate named her five children.",
-    "law-1853": "For Esther, who married Noah in 1835, the new law opened a path to a pension.",
-    "esther-certificate": "Esther received her own certificate in 1856, 184 days after she filed.",
-    "oakley-second-award": "Catharine secured a second pension in 1857, this time on William Oakley’s service.",
-    "rebecca-revision": "Nearly forty years after Rebecca died, new service records led officials to raise her award for the same years.",
-    "esther-1905": "In 1905, Congress doubled Esther’s pension from $12 to $24 a month.",
-    "esther-1906": "Esther Damon died in 1906 at 92, the last Revolutionary War widow on the Pension Bureau’s roll.",
+    "law-1838": "Chloe had married after William finished serving, and this new law gave her a chance to claim.",
+    "pamela-proof": "Three years after Pamela filed, her case reached the Senate while the Pension Office was still asking for proof of Samuel’s service.",
+    "chloe-lapse": "Chloe had started receiving her pension in 1839, and in 1841 the years covered by her first award ran out.",
+    "dinah-dies": "Dinah died in 1842, and the Pension Office later recorded that she had been paid through the day she died.",
+    "chloe-renewal": "Chloe went two years without coverage before Congress renewed the earlier pensions in 1843.",
+    "pamela-dies": "Officials still hadn’t issued a certificate when Pamela died in 1843.",
+    "law-1848": "Women who married before January 2, 1800 could now draw a pension for as long as they remained widows.",
+    "pamela-certificate": "When officials finally issued Pamela’s certificate, more than twelve years after she filed, they named her five children.",
+    "law-1853": "The new law meant Esther’s 1835 marriage could count after all.",
+    "esther-certificate": "Once Esther filed, it took 184 days for her certificate to come.",
+    "oakley-second-award": "When Catharine secured a pension on William Oakley’s service in 1857, officials deducted payments she had already received for the same years.",
+    "rebecca-revision": "Rebecca’s heirs asked for an increase, and nearly forty years after she died, newly found service records raised her award for the same years.",
+    "esther-1905": "Almost fifty years after Esther received her certificate, Congress passed a law specifically for her, doubling her pension from $12 to $24 a month.",
+    "esther-1906": "When Esther died in 1906, 131 years after Noah first served, she was the last Revolutionary War widow on the Pension Bureau’s roll.",
   };
   const extraDates = new Set(["esther-covered"]);
   const events = [...story.querySelectorAll(".chronology-beat[id]")]
@@ -314,7 +314,7 @@
 
   const ending = document.createElement("p");
   ending.className = "seven-duration";
-  ending.innerHTML = "<strong>About 53 years</strong><span>From the July 1853 start recorded on Esther’s pension roll to her death in 1906.</span>";
+  ending.innerHTML = "<strong>About 53 years</strong><span>From July 1853, when Esther’s benefits began on paper, to her death in 1906.</span>";
   document.querySelector("#esther-1906 .seven-narration").append(ending);
   masthead.hidden = true;
   masthead.removeAttribute("id");

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="The time between pension start dates, widow applications, and widow award certificates." />
+    <meta name="description" content="Follow seven Revolutionary War widows through the changing pension laws, the claims they made, and the years they spent waiting." />
     <title>How Long Did Revolutionary War Widows Wait for a Pension, and Why?</title>
     <link rel="stylesheet" href="./styles.css?v=96" />
     <link rel="stylesheet" href="./widow-comparison.css?v=24" />
@@ -12,13 +12,13 @@
     <link rel="stylesheet" href="./seven-widows.css?v=17" />
     <script src="./gap-screened.js?v=3" defer></script>
     <script src="./app.js?v=61" defer></script>
-    <script src="./seven-widows.js?v=16" defer></script>
+    <script src="./seven-widows.js?v=17" defer></script>
     <script src="./narrative-scroll.js?v=25" defer></script>
     <script src="./application-comparison.js?v=12" defer></script>
     <script src="./widow-claim.js?v=17" defer></script>
     <script src="./widow-period-browser.js?v=39" defer></script>
     <script src="./widow-comparison.js?v=2" defer></script>
-    <script src="./plot-opening.js?v=19" defer></script>
+    <script src="./plot-opening.js?v=20" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#findings">Skip to findings</a>
@@ -42,13 +42,13 @@
       </header>
 
       <template id="seven-introductions">
-        <div data-widow-thread="mary" data-brief="Nearly 56 years after Andrew died at Fort Griswold, Mary got a certificate 59 days after filing."><h2>Mary Walden</h2><p>Andrew Baker died defending Fort Griswold in 1781. Nearly 56 years passed before Mary got her certificate, but just 59 days passed after she filed.</p></div>
-        <div data-widow-thread="dinah" data-brief="Her certificate took 140 days after filing. On paper, benefits counted from more than six years earlier."><h2>Dinah Van Cleef</h2><p>Did Dinah wait 140 days or 6.41 years? Her certificate came 140 days after she filed, but the award counted benefits from a date more than six years earlier.</p></div>
-        <div data-widow-thread="chloe" data-brief="Chloe was already being paid in 1839. The first chart uses her renewal certificate from five years later."><h2>Chloe McCullar</h2><p>Chloe was already receiving payments in 1839. The certificate in the first chart came five years later, after her pension lapsed and Congress renewed it.</p></div>
-        <div data-widow-thread="catharine" data-brief="Two husbands’ service earned her two pensions. A revision stretches the first award’s charted span to nearly 26 years."><h2>Catharine Oakley</h2><p>Catharine received two pensions, one for each husband’s service. Her first certificate took 59 days from filing. A later revision of that award accounts for the nearly 26-year span in the chart.</p></div>
-        <div data-widow-thread="pamela" data-brief="Officials held up her claim over proof of service. Six years after she died, the certificate named her five children."><h2>Pamela Allen</h2><p>Officials held up Pamela’s claim over proof of Samuel’s service. They issued the certificate six years after she died, naming her five children.</p></div>
-        <div data-widow-thread="esther" data-brief="Congress lifted the marriage cutoff in 1853. Her certificate came 184 days after she filed."><h2>Esther Damon</h2><p>Esther married too late to qualify under the early laws. Congress dropped the marriage cutoff in 1853, and her own certificate came 184 days after she filed.</p></div>
-        <div data-widow-thread="rebecca" data-brief="Nearly 40 years after Rebecca’s death, new evidence raised her pension from $260 to $480 a year."><h2>Rebecca Goode</h2><p>Nearly 40 years after Rebecca’s death, newly found service records raised her pension from $260 to $480 a year for the same years of coverage.</p></div>
+        <div data-widow-thread="mary" data-brief="Andrew died at Fort Griswold in 1781. Nearly 56 years passed before Mary got her certificate."><h2>Mary Walden</h2><p>Mary lost Andrew Baker at Fort Griswold in 1781. She married again and lost her second husband, too. A change in the law opened the way for her claim nearly 56 years after Andrew died.</p></div>
+        <div data-widow-thread="dinah" data-brief="Dinah’s claim depended on witnesses remembering whether Garret served after their wedding."><h2>Dinah Van Cleef</h2><p>To qualify, Dinah needed witnesses who remembered Garret serving after their wedding. Her certificate came 140 days after she filed and counted benefits from more than six years before it was issued.</p></div>
+        <div data-widow-thread="chloe" data-brief="A new law let Chloe claim. Her pension ran out, and two years passed before it resumed."><h2>Chloe McCullar</h2><p>Chloe married William after he served, so the 1836 law left her out. A new law let her claim. When that pension ran out, two years passed before her coverage resumed.</p></div>
+        <div data-widow-thread="catharine" data-brief="Catharine lost two husbands who had served in the Revolution. She eventually secured a pension for each man’s service."><h2>Catharine Oakley</h2><p>Catharine lost two husbands who had served in the Revolution. She secured a pension for each man’s service, and officials deducted what they had already paid when the awards overlapped.</p></div>
+        <div data-widow-thread="pamela" data-brief="Pamela took her stalled claim to Congress. The certificate named her five children six years after she died."><h2>Pamela Allen</h2><p>When officials asked for more proof of Samuel’s service, Pamela took her case to Congress. She died before officials issued the certificate. When it came six years later, it named her five children.</p></div>
+        <div data-widow-thread="esther" data-brief="Esther married Noah sixty years after he first served. The law changed before she could claim a pension."><h2>Esther Damon</h2><p>Esther married Noah sixty years after he first served, too late under the early pension laws. Congress lifted the marriage cutoff in 1853 and passed a special law years later to double her pension.</p></div>
+        <div data-widow-thread="rebecca" data-brief="Rebecca’s heirs asked for an increase. New service records raised her award nearly 40 years after she died."><h2>Rebecca Goode</h2><p>Rebecca waited more than a year for her first certificate. Her heirs asked for an increase, and newly found service records raised her award from $260 to $480 a year nearly 40 years after she died.</p></div>
       </template>
 
       <aside class="widow-thread-key" aria-label="Follow a widow">
@@ -636,7 +636,7 @@
               <time class="chronology-year" datetime="1840-03-30"><span class="chronology-year-label">1840</span></time>
               <div>
                 <h4><span class="story-date-label">March 30</span> Pamela’s claim stalls over proof of service</h4>
-                <p>Witnesses established six months of Samuel’s service. A Senate committee found the evidence for the rest inconclusive. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00359_00_00-060-0337-0000/pdf/SERIALSET-00359_00_00-060-0337-0000.pdf" target="_blank" rel="noopener noreferrer">Senate report</a></p>
+                <p>Pamela took her case to Congress while the Pension Office was waiting for more proof. Senators accepted that Samuel had served for six months. The evidence for a longer term still fell short, and in 1842 the committee recommended a bill for Pamela at $20 a year. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00359_00_00-060-0337-0000/pdf/SERIALSET-00359_00_00-060-0337-0000.pdf" target="_blank" rel="noopener noreferrer">1840 Senate report</a> · <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00399_00_00-086-0420-0000/pdf/SERIALSET-00399_00_00-086-0420-0000.pdf#page=1" target="_blank" rel="noopener noreferrer">1842 Senate report</a></p>
                 <p data-presentation-only><a href="#application-comparison">How long did other widows wait after filing?</a></p>
               </div>
             </article>
@@ -657,8 +657,8 @@
 
       <section class="section application-comparison-section" id="application-comparison" aria-labelledby="application-comparison-title">
         <div class="section-heading narrative-heading">
-          <h2 id="application-comparison-title">After filing, the wait for a certificate</h2>
-          <p class="claim-chart-transition"><a href="#pamela-proof">Pamela Allen</a> filed in 1837. More than three years later, a Senate report recorded that officials had suspended her claim over proof of service.</p>
+          <h2 id="application-comparison-title">What happened while they waited?</h2>
+          <p class="claim-chart-transition"><a href="#pamela-proof">Pamela Allen</a> filed in 1837. Three years later, the Pension Office was still asking for proof of Samuel’s service. Other widows also had to show when they married or how long their husbands served.</p>
         </div>
         <div class="application-waits" data-scroll-chapter data-scroll-reveal>
           <div class="application-wait-median" data-scroll-step="overall-wait">
@@ -680,8 +680,8 @@
           </div>
         </div>
         <div class="filing-review-intro">
-          <h3>What held up earlier claims?</h3>
-          <p>Claims with certificates from June 1844 to early 1848 often started before that period.</p>
+          <h3>Some women had filed years earlier</h3>
+          <p>Nearly half the claims with certificates dated from June 1844 to early 1848 were already on file when that period began.</p>
         </div>
         <div class="scroll-chapter filing-chapter" data-scroll-chapter>
           <div class="scroll-graphic filing-graphic" data-scroll-enhancement aria-hidden="true" hidden>
@@ -704,13 +704,13 @@
           </div>
           <div class="scroll-steps">
             <article class="scroll-step" data-scroll-step="earlier">
-              <h3>Some claims had already been waiting for years</h3>
-              <p>Of 143 claims in this group, 69 were filed before the period began. Their median wait was 714 days, compared with 99.5 days for the 74 claims filed during the period.</p>
+              <h3>The earlier claims took longer</h3>
+              <p>The middle wait among the 69 earlier claims was 714 days, nearly two years. For the 74 claims filed during that period, it was about 100 days.</p>
             </article>
             <article class="scroll-step" data-scroll-step="proof">
-              <h3>The files show what held claims up</h3>
-              <p>A closer review of 30 early-filed claims from the original 777-file sample found a documented reason for part of the delay in 15. Nine describe problems proving marriage or service, four show eligibility disputes, and two document paperwork delays.</p>
-              <p><a href="#pamela-certificate">Pamela Allen’s file</a> shows what a request for further proof could mean for a widow and her family.</p>
+              <h3>What the women still had to prove</h3>
+              <p>We looked closely at 30 early claims from an earlier sample of 777 files. In 15, the records explain at least part of the wait. Nine women had trouble proving marriage or service, four faced disputes over whether they qualified, and two ran into paperwork delays.</p>
+              <p>By the time officials issued <a href="#pamela-certificate">Pamela Allen’s certificate</a>, she had been dead six years. It named her five children.</p>
             </article>
           </div>
         </div>
@@ -718,7 +718,7 @@
           <summary>More about long waits</summary>
           <p class="application-period-finding">For certificates from 1853 onward, the median was <strong>118 days</strong> and the mean was <strong>570 days</strong>. In the earlier 777-file sample, 14 of 21 intervals longer than five years ended with a restoration or increase. Five had conflicting certificate years or contained a copy of an earlier certificate.</p>
           <p class="application-period-finding">The overall median for the 1844–48 group in the updated chart is 321 days.</p>
-          <p class="application-period-finding"><strong>18 of the 30 early-filed claims in the earlier review</strong> describe the widows’ circumstances at filing or while they waited, including poverty, illness, or death. <strong>Eight of the 18</strong> give clues about how they got by. Five lived with relatives, and three drew money from another pension award.</p>
+          <p class="application-period-finding"><strong>18 of the 30 files</strong> describe what was happening in the women’s lives when they filed or while they waited, including poverty, illness, or death. The files tell us how eight of them got by. Five lived with relatives, and three drew money from another pension award.</p>
         </details>
       </section>
 
@@ -878,6 +878,7 @@
               <div>
                 <h3><span data-widow-copy data-widow-thread="esther">Esther’s marriage no longer bars a claim</span><span data-one-widow-copy data-widow-copy data-widow-thread="catharine">Catharine seeks an increase under the new law</span></h3>
                 <p class="law-rule">Revolutionary Army widows could qualify regardless of when they married. <a href="https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg154.pdf" target="_blank" rel="noopener noreferrer">Read the law</a></p>
+                <p>Three years earlier, a petition asked Congress to drop the marriage cutoff. A House committee recommended keeping it. <a href="https://www.govinfo.gov/content/pkg/SERIALSET-00585_00_00-048-0446-0000/pdf/SERIALSET-00585_00_00-048-0446-0000.pdf" target="_blank" rel="noopener noreferrer">1850 House report</a></p>
                 <p data-widow-copy data-widow-thread="catharine">Catharine’s representative cited the same law when seeking an increase in her first pension. <a href="https://catalog.archives.gov/id/196319131?objectPage=88" target="_blank" rel="noopener noreferrer">Catharine’s claim letter</a></p>
               </div>
             </article>
@@ -1539,7 +1540,7 @@
             <p><strong>How we screened the files.</strong> We searched the Revolution Crossroads text and transcriptions. We kept one file per standard widow claim number and required one distinct benefit-start and certificate date pair. We set aside flagged pages, including cancelled and superseded certificates. The scatter plot contains 8,368 files.</p>
             <p><strong>What the two charts measure.</strong> The scatter plot measures the gap from the extracted benefit start to the certificate. For the application chart, we searched all 8,368 files for dated applications, sworn declarations and Pension Office references to filing dates. We found filing-date evidence in 6,004 files and charted 1,427 pairs with a matching certificate. The chart includes 44 pairs checked against the scans, including all seven featured widows. The remaining pairs come from the transcribed records. Both charts group records by the certificate date they use. A benefit start can precede the law that authorized it, and a certificate gives the date of an award document. Payment dates require separate evidence.</p>
             <p><strong>How we use individual files.</strong> The grid draws from 2,183 profiles linked to the plotted files. Each claim shows the laws, source pages, and time to certificate where the records support it.</p>
-            <p><strong>What changed after feedback.</strong> We moved the legal context above the charts, labeled the dates directly, and added a coverage line to each case study. The case studies put the interval used in the chart alongside other events in the widow’s file.</p>
+            <p><strong>Why follow individual lives?</strong> A gap on a chart can begin with a pension date set years earlier and end with a renewal or correction. The case studies put those dates alongside the events in each woman’s life so readers can see what she was waiting for.</p>
             <p><strong>Design influence.</strong> Giorgia Lupi’s <a href="https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-world" target="_blank" rel="noopener noreferrer">Data Humanism</a> informed the move from charts to individual records. The handwritten records show what each date represents in a widow’s claim.</p>
             <details id="early-date-audit">
               <summary>What the earliest four dates in the dataset show</summary>

@@ -127,10 +127,10 @@
     const days = records.map((record) => record.days).sort((a, b) => a - b);
     const median = (days[Math.floor((days.length - 1) / 2)] + days[Math.floor(days.length / 2)]) / 2;
     const differentCertificateCount = records.filter((record) => !record.uses_plotted_certificate_date).length;
-    const filingCopy = makeCopy("filing", `After filing, a median wait of ${median} days`,
-      `In ${matched} files, a filing date could be matched to a certificate. The other dots fade. In ${differentCertificateCount} of the matched files, this measure uses a different certificate from the same file.`);
-    const peopleCopy = makeCopy("people", "From the records to the timeline",
-      "Follow each dot back to the events that shaped her pension.");
+    const filingCopy = makeCopy("filing", "How long after they filed?",
+      `At least half of the ${matched} claims with both dates had a certificate within ${median} days of filing. In ${number.format(differentCertificateCount)} cases, this chart uses a different certificate from the same file.`);
+    const peopleCopy = makeCopy("people", "What made them wait?",
+      "Follow the seven widows from the events that shaped their claims to what happened when they filed.");
     const introductionHeading = document.createElement("h2");
     introductionHeading.className = "plot-introduction-heading";
     introductionHeading.textContent = "Meet the seven widows";
@@ -141,7 +141,7 @@
     benefitCaption.className = "plot-benefit-caption";
     benefitCaption.setAttribute("aria-hidden", "true");
     benefitCaption.textContent =
-      `In ${total} pension files, we can measure the time from the date benefits counted to the date a certificate was issued.`;
+      `Each dot is one of ${total} pension files. The higher the dot, the longer the gap between the date benefits began on paper and the date a certificate was issued.`;
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
