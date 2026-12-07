@@ -190,7 +190,9 @@
     let frame = 0;
     let renderedPhase;
     let inspectMeasure = null;
+    let featuredMeasure = null;
     let selectedPoint;
+    let selectedMeasure = null;
     let pinned = false;
     let hideTimer;
 
@@ -199,6 +201,7 @@
       tooltip.hidden = true;
       highlight.hidden = true;
       selectedPoint = undefined;
+      selectedMeasure = null;
       pinned = false;
     }
 
@@ -206,10 +209,9 @@
       clearTimeout(hideTimer);
       if (selectedPoint === point && !tooltip.hidden) return;
       selectedPoint = point;
+      selectedMeasure = point.person ? featuredMeasure : inspectMeasure;
       const { item, filing } = point;
-      const filingView = inspectMeasure === 1;
-      const dotX = filingView ? point.filingX : point.x;
-      const dotY = filingView ? point.filingY : point.y;
+      const filingView = selectedMeasure === 1;
       const date = (value) => fullDate.format(new Date(value));
       const dateRows = filingView
         ? [`Filed: ${date(filing.filing.date)}`, `Certificate: ${date(filing.certificate.date)}`, `${number.format(filing.days)} days from filing to certificate`]
@@ -219,6 +221,16 @@
       const page = filingView ? filing.certificate.page : item.page;
       tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
       tooltip.hidden = false;
+      highlight.hidden = false;
+      highlight.style.color = point.person?.color ?? (filingView ? filingColor : point.color);
+      positionTooltip();
+    }
+
+    function positionTooltip() {
+      const point = selectedPoint;
+      const filingView = selectedMeasure === 1;
+      const dotX = point.person ? point.ringX : filingView ? point.filingX : point.x;
+      const dotY = point.person ? point.ringY : filingView ? point.filingY : point.y;
       const width = tooltip.offsetWidth;
       const height = tooltip.offsetHeight;
       const keepInChart = (value, size, limit) => Math.max(8, Math.min(value, limit - size - 8));
@@ -229,25 +241,22 @@
       const ringClearance = 14;
       const [left, top] = placements.find(([x, y]) => layout.featuredPoints.every((featured) => {
         if (featured === point) return true;
-        const ringX = filingView ? featured.filingX : featured.x;
-        const ringY = filingView ? featured.filingY : featured.y;
+        const { ringX, ringY } = featured;
         return ringX < x - ringClearance || ringX > x + width + ringClearance ||
           ringY < y - ringClearance || ringY > y + height + ringClearance;
       })) ?? placements[0];
       tooltip.style.left = `${left}px`;
       tooltip.style.top = `${top}px`;
-      highlight.hidden = false;
       highlight.style.left = `${dotX}px`;
       highlight.style.top = `${dotY}px`;
-      highlight.style.color = point.person?.color ?? (filingView ? filingColor : point.color);
     }
 
-    function nearestPoint(points, plotX, plotY, radius) {
+    function nearestPoint(points, plotX, plotY, radius, useRingPosition = false) {
       let nearest;
       let distance = radius ** 2;
       for (const point of points) {
-        const x = inspectMeasure === 1 ? point.filingX : point.x;
-        const y = inspectMeasure === 1 ? point.filingY : point.y;
+        const x = useRingPosition ? point.ringX : inspectMeasure === 1 ? point.filingX : point.x;
+        const y = useRingPosition ? point.ringY : inspectMeasure === 1 ? point.filingY : point.y;
         const candidate = (plotX - x) ** 2 + (plotY - y) ** 2;
         if (candidate < distance) {
           nearest = point;
@@ -260,16 +269,20 @@
     function pointAt(pointer) {
       const bounds = canvas.getBoundingClientRect();
       const { clientX, clientY } = pointer;
+      const plotX = clientX - bounds.left;
+      const plotY = clientY - bounds.top;
+      if (featuredMeasure !== null) {
+        const featuredRadius = pointer.pointerType === "touch" ? 22 : 16;
+        const featured = nearestPoint(layout.featuredPoints, plotX, plotY, featuredRadius, true);
+        if (featured) return featured;
+      }
+      if (inspectMeasure === null) return;
       const copyBounds = filingCopy.getBoundingClientRect();
       if (inspectMeasure === 1 && Number(filingCopy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
         clientX >= copyBounds.left && clientX <= copyBounds.right &&
         clientY >= copyBounds.top && clientY <= copyBounds.bottom) return;
-      const plotX = clientX - bounds.left;
-      const plotY = clientY - bounds.top;
-      const featuredRadius = pointer.pointerType === "touch" ? 22 : 16;
-      const featured = nearestPoint(layout.featuredPoints, plotX, plotY, featuredRadius);
       const source = inspectMeasure === 1 ? layout.filingPoints : layout.points;
-      return featured ?? nearestPoint(source, plotX, plotY, 12);
+      return nearestPoint(source, plotX, plotY, 12);
     }
 
     function separateBenefitRings(points, left, column) {
@@ -290,7 +303,7 @@
     }
 
     stage.addEventListener("pointermove", (pointer) => {
-      if (inspectMeasure === null || pinned || pointer.pointerType === "touch") return;
+      if ((featuredMeasure === null && inspectMeasure === null) || pinned || pointer.pointerType === "touch") return;
       clearTimeout(hideTimer);
       if (tooltip.contains(pointer.target)) return;
       const point = pointAt(pointer);
@@ -301,7 +314,7 @@
       if (!pinned) closeTooltip();
     });
     canvas.addEventListener("click", (pointer) => {
-      if (inspectMeasure === null) return;
+      if (featuredMeasure === null && inspectMeasure === null) return;
       const point = pointAt(pointer);
       if (!point || (pinned && selectedPoint === point)) closeTooltip();
       else {
@@ -491,20 +504,22 @@
       handoffContext.clearRect(0, 0, width, height);
       if (reducedCut) return clearHandoff();
 
-      for (const { person, filingX, filingY, x: benefitX, y: benefitY } of featuredPoints) {
+      for (const point of featuredPoints) {
+        const { person, filingX, filingY, x: benefitX, y: benefitY } = point;
         const opacity = `--plot-${person.thread}-opacity`;
         if (isolate <= 0) {
           person.marker.classList.remove("plot-anchor-in-flight");
           story.style.setProperty(opacity, "0");
-          const chartX = stageBox.left + mix(benefitX, filingX, morph);
-          const chartY = stageBox.top + mix(benefitY, filingY, morph);
-          if (entry >= 1) {
-            paintRing(person, chartX, chartY);
-          } else {
+          let ringX = mix(benefitX, filingX, morph);
+          let ringY = mix(benefitY, filingY, morph);
+          if (entry < 1) {
             const seat = person.rosterDot.getBoundingClientRect();
-            paintRing(person, mix(seat.left + seat.width / 2, chartX, entry),
-              mix(seat.top + seat.height / 2, chartY, entry));
+            ringX = mix(seat.left + seat.width / 2 - stageBox.left, ringX, entry);
+            ringY = mix(seat.top + seat.height / 2 - stageBox.top, ringY, entry);
           }
+          point.ringX = ringX;
+          point.ringY = ringY;
+          paintRing(person, stageBox.left + ringX, stageBox.top + ringY);
           continue;
         }
         const target = person.marker.getBoundingClientRect();
@@ -529,8 +544,9 @@
       const scroll = -scene.getBoundingClientRect().top;
       const lastMarkerReached = women.at(-1).marker.getBoundingClientRect().top < 0;
       if (scroll < -height || (scroll > runway && lastMarkerReached)) {
-        if (inspectMeasure !== null) closeTooltip();
+        if (selectedPoint) closeTooltip();
         inspectMeasure = null;
+        featuredMeasure = null;
         clearHandoff();
         return;
       }
@@ -543,10 +559,10 @@
       const introductionOpacity = 1 - progressBetween(step, 0.075, 0.15);
       const isolate = progressBetween(step, 0.80, 0.90);
       const nextMeasure = entry === 1 && morph === 0 ? 0 : morph === 1 && isolate === 0 ? 1 : null;
-      if (nextMeasure !== inspectMeasure) {
-        closeTooltip();
-        inspectMeasure = nextMeasure;
-      }
+      const nextFeatured = introductionOpacity < 0.01 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
+      if (selectedPoint && selectedMeasure !== (selectedPoint.person ? nextFeatured : nextMeasure)) closeTooltip();
+      inspectMeasure = nextMeasure;
+      featuredMeasure = nextFeatured;
       const travel = reduced.matches ? 0 : progressBetween(scroll, runway * 0.88, runway + height * 0.92);
       const filingVisibility = progressBetween(step, 0.47, 0.53) * (1 - progressBetween(step, 0.61, 0.68));
       const peopleVisibility = progressBetween(step, 0.83, 0.89) * (1 - progressBetween(travel, 0.24, 0.57));
@@ -570,6 +586,7 @@
       batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.8, radius * 1.12, filingPosition);
 
       drawHandoff(isolate, scroll, entry, morph);
+      if (selectedPoint?.person) positionTooltip();
       introduction.style.opacity = introductionOpacity;
       introduction.setAttribute("aria-hidden", String(introductionOpacity < 0.01));
 
