@@ -214,42 +214,79 @@
       const dateRows = filingView
         ? [`Filed: ${date(filing.filing.date)}`, `Certificate: ${date(filing.certificate.date)}`, `${number.format(filing.days)} days from filing to certificate`]
         : [`Benefits counted from: ${date(item.date - item.days * millisecondsPerDay)}`, `Certificate: ${date(item.date)}`, `${item.years.toFixed(2)} years from benefit start to certificate`];
-      tooltip.querySelector("strong").textContent = item.name || `Pension file ${item.claim}`;
+      tooltip.querySelector("strong").textContent = point.person?.name || item.name || `Pension file ${item.claim}`;
       tooltip.querySelector("p").textContent = dateRows.join("\n");
       const page = filingView ? filing.certificate.page : item.page;
       tooltip.querySelector("a").href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
       tooltip.hidden = false;
       const width = tooltip.offsetWidth;
       const height = tooltip.offsetHeight;
-      tooltip.style.left = `${Math.max(8, Math.min(dotX + 13, layout.width - width - 8))}px`;
-      tooltip.style.top = `${dotY + height + 13 < layout.height ? dotY + 11 : Math.max(8, dotY - height - 11)}px`;
+      const keepInChart = (value, size, limit) => Math.max(8, Math.min(value, limit - size - 8));
+      const lefts = [dotX + 13, dotX - width - 13].map((x) => keepInChart(x, width, layout.width));
+      const tops = [dotY + 11, dotY - height - 11];
+      if (dotY + height + 13 >= layout.height) tops.reverse();
+      const placements = tops.flatMap((y) => lefts.map((x) => [x, keepInChart(y, height, layout.height)]));
+      const ringClearance = 14;
+      const [left, top] = placements.find(([x, y]) => layout.featuredPoints.every((featured) => {
+        if (featured === point) return true;
+        const ringX = filingView ? featured.filingX : featured.x;
+        const ringY = filingView ? featured.filingY : featured.y;
+        return ringX < x - ringClearance || ringX > x + width + ringClearance ||
+          ringY < y - ringClearance || ringY > y + height + ringClearance;
+      })) ?? placements[0];
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
       highlight.hidden = false;
       highlight.style.left = `${dotX}px`;
       highlight.style.top = `${dotY}px`;
       highlight.style.color = point.person?.color ?? (filingView ? filingColor : point.color);
     }
 
-    function pointAt(pointer) {
-      const bounds = canvas.getBoundingClientRect();
-      const clientX = pointer.clientX;
-      const clientY = pointer.clientY;
-      const copyBounds = filingCopy.getBoundingClientRect();
-      if (inspectMeasure === 1 && Number(filingCopy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
-        clientX >= copyBounds.left && clientX <= copyBounds.right &&
-        clientY >= copyBounds.top && clientY <= copyBounds.bottom) return;
+    function nearestPoint(points, plotX, plotY, radius) {
       let nearest;
-      let distance = 12 ** 2;
-      const source = inspectMeasure === 1 ? layout.filingPoints : layout.points;
-      for (const point of source) {
+      let distance = radius ** 2;
+      for (const point of points) {
         const x = inspectMeasure === 1 ? point.filingX : point.x;
         const y = inspectMeasure === 1 ? point.filingY : point.y;
-        const candidate = (clientX - bounds.left - x) ** 2 + (clientY - bounds.top - y) ** 2;
+        const candidate = (plotX - x) ** 2 + (plotY - y) ** 2;
         if (candidate < distance) {
           nearest = point;
           distance = candidate;
         }
       }
       return nearest;
+    }
+
+    function pointAt(pointer) {
+      const bounds = canvas.getBoundingClientRect();
+      const { clientX, clientY } = pointer;
+      const copyBounds = filingCopy.getBoundingClientRect();
+      if (inspectMeasure === 1 && Number(filingCopy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
+        clientX >= copyBounds.left && clientX <= copyBounds.right &&
+        clientY >= copyBounds.top && clientY <= copyBounds.bottom) return;
+      const plotX = clientX - bounds.left;
+      const plotY = clientY - bounds.top;
+      const featuredRadius = pointer.pointerType === "touch" ? 22 : 16;
+      const featured = nearestPoint(layout.featuredPoints, plotX, plotY, featuredRadius);
+      const source = inspectMeasure === 1 ? layout.filingPoints : layout.points;
+      return featured ?? nearestPoint(source, plotX, plotY, 12);
+    }
+
+    function separateBenefitRings(points, left, column) {
+      // Horizontal position within a period is just spacing. Keep the period and measured gap fixed.
+      const spacing = Math.min(28, column - 4);
+      points.forEach((point, index) => {
+        for (const other of points.slice(index + 1)) {
+          if (point.item.periodIndex !== other.item.periodIndex ||
+            Math.hypot(point.x - other.x, point.y - other.y) >= spacing) continue;
+          const [first, second] = point.x <= other.x ? [point, other] : [other, point];
+          const start = left + point.item.periodIndex * column + 2;
+          const end = start + column - 4;
+          const midpoint = (first.x + second.x) / 2;
+          first.x = Math.max(start, Math.min(midpoint - spacing / 2, end - spacing));
+          second.x = first.x + spacing;
+        }
+      });
     }
 
     stage.addEventListener("pointermove", (pointer) => {
@@ -331,6 +368,8 @@
           person: womenByClaim.get(item.claim),
         };
       });
+      const featuredPoints = points.filter((point) => point.person && point.filing);
+      separateBenefitRings(featuredPoints, left, column);
       for (const woman of women) {
         const dot = getComputedStyle(woman.marker, "::before");
         woman.ringWidth = parseFloat(dot.borderTopWidth);
@@ -350,7 +389,7 @@
       layout = { width, height, left, right, top, bottom, column, y, radius, byColor, runway, points,
         filingPoints: points.filter((point) => point.filing),
         backgroundFilingPoints: points.filter((point) => point.filing && !point.person),
-        featuredPoints: points.filter((point) => point.person && point.filing) };
+        featuredPoints };
       queueFrame();
     }
 
