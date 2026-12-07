@@ -17,11 +17,15 @@
     [monthDays * 60, "5 yr"], [monthDays * 120, "10 yr"], [monthDays * 360, "30 yr"],
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
-  const periodSummaryOverrides = {
-    "1836-1838": "The 1836 law let qualifying widows apply if they had married before their husbands finished serving.",
-    "1838-1843": "The 1838 law extended pensions to qualifying widows who married after their husbands’ service and before 1794.",
-    "1848-1853": "The July 1848 law extended pensions to qualifying widows who married before January 2, 1800.",
-    "after-1853": "The 1853 law let widows of Revolutionary Army veterans qualify regardless of when they married.",
+  const periodSummaries = {
+    "before-1836": "Most widows had few ways to get pension money.",
+    "1836-1838": "Some widows could apply if they had married before their husbands finished serving.",
+    "1838-1843": "Widows who married after their husbands served could also apply if they married before 1794.",
+    "1843-1844": "Congress restarted some pensions that had run out, for one year.",
+    "1844-1848": "Congress extended those renewed pensions for four more years.",
+    "early-1848": "Widows covered by the 1838 law could keep their pensions as long as they stayed widowed.",
+    "1848-1853": "More widows could qualify if they had married on or before January 1, 1800.",
+    "after-1853": "Widows of Revolutionary Army veterans could qualify no matter when they married.",
   };
   const number = new Intl.NumberFormat("en-US");
   const ordinal = new Intl.PluralRules("en-US", { type: "ordinal" });
@@ -190,7 +194,7 @@
       const summary = document.createElement("p");
       summary.className = "plot-period-summary";
       summary.id = `plot-period-summary-${period.id}`;
-      summary.textContent = periodSummaryOverrides[period.id] ?? period.law;
+      summary.textContent = periodSummaries[period.id] ?? period.law;
       summary.hidden = true;
       button.setAttribute("aria-controls", summary.id);
       button.setAttribute("aria-describedby", summary.id);
