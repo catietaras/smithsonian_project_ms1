@@ -74,7 +74,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=15";
+    style.href = "./plot-opening.css?v=16";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -111,13 +111,6 @@
       placeholder.setAttribute("aria-hidden", "true");
       woman.rosterDot = placeholder;
       entry.append(placeholder, ...profile.children);
-      if (profile.dataset.brief) {
-        const brief = document.createElement("p");
-        brief.className = "plot-roster-brief";
-        brief.textContent = profile.dataset.brief;
-        entry.querySelector("p").classList.add("plot-roster-full");
-        entry.append(brief);
-      }
       profile.remove();
       roster.append(entry);
     }
