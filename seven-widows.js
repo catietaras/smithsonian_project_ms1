@@ -111,6 +111,8 @@
         line = `M ${x} ${firstDotHeight} V 82 C ${x} 90 ${bottom} 94 ${bottom} 100`;
       }
       const path = threadPath(thread, line);
+      const pressure = 1 + 0.05 * Math.sin(index * 0.63 + track * 1.1);
+      path.style.setProperty("--seven-ink-pressure", pressure.toFixed(3));
       if (index > afterDeath[thread]) path.classList.add("seven-file-after");
       if (thread === "chloe" && index >= chloeLapse && index <= chloeRenewal) {
         if (index === chloeLapse) path.setAttribute("d", before);

@@ -24,7 +24,7 @@
   min-height: 100svh;
   padding: clamp(2.5rem, 8svh, 7rem) clamp(1.2rem, 8vw, 9rem);
   border-bottom: 1px solid var(--story-border);
-  background: var(--sheet);
+  background: var(--story-paper-grain) var(--sheet);
   color: var(--story-ink);
 }
 
@@ -54,6 +54,7 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
+  background: var(--story-paper-grain) var(--sheet);
   color: var(--story-ink);
   isolation: isolate;
 }
@@ -327,7 +328,7 @@
   width: min(18rem, calc(100% - 1.5rem));
   padding: 0.85rem 1rem;
   border: 1px solid var(--story-border);
-  background: var(--story-surface);
+  background: var(--story-paper-grain) var(--story-surface);
   box-shadow: 0 8px 22px rgb(34 31 28 / 15%);
   font: 500 0.78rem/1.4 var(--sans, system-ui);
 }
@@ -339,6 +340,7 @@
 
 .plot-open-tooltip[data-measure="benefit"] {
   width: min(18rem, calc(100% - 3.5rem));
+  border-top: 2px solid var(--record-ink, var(--story-law));
   overflow-wrap: anywhere;
 }
 
@@ -352,6 +354,11 @@
   display: grid;
   gap: 0.2rem;
   margin: 0.55rem 0;
+}
+
+.plot-open-tooltip[data-measure="benefit"] dl {
+  border-top: 1px solid var(--story-border);
+  padding-top: 0.45rem;
 }
 
 .plot-open-tooltip dl > div {

@@ -4,6 +4,7 @@
 
 .seven-story {
   --sheet: #fcf5f0;
+  --story-paper-grain: url("./assets/paper-grain.png");
   --story-ink: #33242d;
   --story-heading: #542739;
   --story-label: #695561;
@@ -38,7 +39,7 @@
 }
 
 #main.seven-story > .section:not(#findings):is(.story-prologue, .period-section, .chronology-close) {
-  background: var(--sheet);
+  background: var(--story-paper-grain) var(--sheet);
   color: var(--story-ink);
 }
 
@@ -114,7 +115,7 @@
 .seven-threads path {
   fill: none;
   stroke: var(--widow-color);
-  stroke-width: var(--seven-line-width);
+  stroke-width: calc(var(--seven-line-width) * var(--seven-ink-pressure, 1));
   vector-effect: non-scaling-stroke;
 }
 
@@ -182,7 +183,7 @@
 }
 
 .seven-threads .seven-pension {
-  stroke-width: clamp(7px, 1.05vw, 15px);
+  stroke-width: calc(clamp(7px, 1.05vw, 15px) * var(--seven-ink-pressure, 1));
 }
 
 .seven-threads .seven-pension-start {
@@ -326,7 +327,7 @@
   padding: clamp(0.85rem, 2vw, 1.4rem);
   border: 1px solid var(--story-border);
   border-top: 3px solid var(--widow-color, var(--story-label));
-  background: var(--story-surface);
+  background: var(--story-paper-grain) var(--story-surface);
   box-shadow: 0 12px 38px rgb(39 30 21 / 20%);
   pointer-events: auto;
 }
