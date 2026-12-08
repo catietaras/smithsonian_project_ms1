@@ -338,10 +338,6 @@ function setupPensionExplorer(canvas, groups) {
   const recordFilingGap = document.querySelector("#scatter-record-filing-gap");
   const recordSource = document.querySelector("#scatter-record-source");
   const announcement = document.querySelector("#scatter-point-announcement");
-  const applicationDates = new Map(Array.from(
-    document.querySelectorAll(".certificate-case[data-claim]"),
-    (element) => [element.dataset.claim, Date.parse(element.querySelector("time.application-date").dateTime)],
-  ));
   let selection = overall;
   let dotPositions = [];
   let followedWidow;
@@ -448,23 +444,6 @@ function setupPensionExplorer(canvas, groups) {
     setZoom(false);
   }
 
-  function datesFor(point) {
-    const application = applicationDates.get(point.claim);
-    return {
-      start: fullDate.format(point.date - point.days * millisecondsPerDay),
-      application: application === undefined ? "Date unknown" : fullDate.format(application),
-      issued: fullDate.format(point.date),
-      filingDays: application === undefined ? undefined : (point.date - application) / millisecondsPerDay,
-    };
-  }
-
-  function filingInterval(days) {
-    if (days === undefined || days < 0) return "Unavailable";
-    if (days >= 120) return `${days} days (about ${Math.round(days / 30.44)} months)`;
-    if (days >= 14) return `${days} days (about ${Math.round(days / 7)} weeks)`;
-    return `${days} ${days === 1 ? "day" : "days"}`;
-  }
-
   function positionTooltip() {
     const { x, y } = activeDot;
     const leftEdge = plotArea.scrollLeft;
@@ -481,13 +460,10 @@ function setupPensionExplorer(canvas, groups) {
     if (activeDot !== dot) {
       activeDot = dot;
       const { point } = dot;
-      const dates = datesFor(point);
       recordName.textContent = point.name ? `${point.name} (${point.claim})` : point.claim;
-      recordStart.textContent = dates.start;
-      recordApplication.textContent = dates.application;
-      recordIssued.textContent = dates.issued;
+      recordStart.textContent = fullDate.format(point.date - point.days * millisecondsPerDay);
+      recordIssued.textContent = fullDate.format(point.date);
       recordGap.textContent = `${point.years.toFixed(2)} years`;
-      recordFilingGap.textContent = filingInterval(dates.filingDays);
       const url = new URL(`https://catalog.archives.gov/id/${point.archiveId}`);
       if (point.page) url.searchParams.set("objectPage", point.page);
       recordSource.href = url.href;
@@ -592,56 +568,6 @@ if (typeof screenedGapDataByPeriod !== "undefined") {
   });
   if (scatter) setupPensionExplorer(scatter, groups);
 }
-
-function setupEligibilityTimeline(years) {
-  const tabs = [...years.querySelectorAll("a")];
-  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
-  years.setAttribute("role", "tablist");
-  years.setAttribute("aria-label", "Eligibility by year");
-
-  function selectYear(selectedIndex) {
-    tabs.forEach((tab, index) => {
-      const selected = index === selectedIndex;
-      tab.tabIndex = selected ? 0 : -1;
-      tab.setAttribute("aria-selected", String(selected));
-      panels[index].hidden = !selected;
-    });
-  }
-
-  tabs.forEach((tab, index) => {
-    const panel = panels[index];
-    tab.id = `year-${panel.id}`;
-    tab.parentElement.setAttribute("role", "presentation");
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panel.id);
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", tab.id);
-    tab.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      selectYear(index);
-    });
-    tab.addEventListener("keydown", (event) => {
-      let nextIndex;
-      switch (event.key) {
-        case "ArrowLeft": nextIndex = (index + tabs.length - 1) % tabs.length; break;
-        case "ArrowRight": nextIndex = (index + 1) % tabs.length; break;
-        case "Home": nextIndex = 0; break;
-        case "End": nextIndex = tabs.length - 1; break;
-        default: return;
-      }
-      event.preventDefault();
-      selectYear(nextIndex);
-      tabs[nextIndex].focus();
-    });
-  });
-
-  const openingYear = tabs.findIndex((tab) => tab.hash === window.location.hash);
-  selectYear(openingYear === -1 ? tabs.findIndex((tab) => tab.hash === "#law-1836") : openingYear);
-}
-
-const eligibilityYears = document.querySelector("#eligibility-years");
-if (eligibilityYears) setupEligibilityTimeline(eligibilityYears);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduceMotion || !("IntersectionObserver" in window)) {
