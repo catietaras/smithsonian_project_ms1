@@ -4,8 +4,9 @@
   if (view !== "plot-opening" && (view !== null || options.has("preview"))) return;
 
   const story = document.querySelector(".seven-story");
-  const opening = story?.querySelector(".seven-opening > .story-opening-heading");
-  if (!opening) return;
+  const opening = story?.querySelector(".story-masthead .story-opening-heading");
+  const timelineHeading = story?.querySelector("#seven-timeline-key-title");
+  if (!opening || !timelineHeading) return;
 
   const monthDays = 365.2425 / 12;
   const filingColor = "#6b6465";
@@ -69,7 +70,7 @@
   const filingHoldEnd = 0.80;
   const filingCopyEnd = 0.855;
   const handoffExtension = 0.035;
-  const peopleCopyReady = 0.90 + handoffExtension;
+  const isolateEnd = 0.90 + handoffExtension;
   const holdScale = (morphStart - benefitHoldStart) / (filingHoldEnd - filingHoldStart);
   const scrollScale = 1 + handoffExtension - (filingHoldEnd - filingHoldStart) * (1 - holdScale);
 
@@ -166,18 +167,6 @@
     return { benefitPoints, filingByFile, records };
   }
 
-  function makeCopy(phase, heading, description) {
-    const copy = document.createElement("div");
-    copy.className = "plot-opening-copy";
-    copy.dataset.phase = phase;
-    const title = document.createElement("h2");
-    title.textContent = heading;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = description;
-    copy.append(title, paragraph);
-    return copy;
-  }
-
   function mount({ benefitPoints, filingByFile, records }) {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
@@ -196,7 +185,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=40";
+    style.href = "./plot-opening.css?v=43";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -220,7 +209,7 @@
     for (const woman of women) {
       const { profile } = woman;
       const year = profile.querySelector(".seven-year");
-      profile.parentElement.append(year);
+      if (year) profile.parentElement.append(year);
       const entry = document.createElement("li");
       entry.dataset.widowThread = woman.thread;
       const placeholder = document.createElement("span");
@@ -243,8 +232,10 @@
     filingHeading.className = "plot-chart-heading";
     filingHeading.setAttribute("aria-hidden", "true");
     filingHeading.textContent = "Once widows filed for their pensions, half had an official award within about five months.";
-    const peopleCopy = makeCopy("people", "What made them wait?",
-      "Follow the seven widows from the events that shaped their claims to what happened when they filed.");
+    const transitionHeading = document.createElement("div");
+    transitionHeading.className = "plot-transition-heading";
+    transitionHeading.setAttribute("aria-hidden", "true");
+    transitionHeading.textContent = timelineHeading.textContent;
     const introductionHeading = document.createElement("h2");
     introductionHeading.className = "plot-introduction-heading";
     introductionHeading.textContent = "Meet the seven widows";
@@ -351,7 +342,7 @@
     cue.setAttribute("aria-hidden", "true");
     cue.textContent = "Scroll to compare ↓";
     const tooltip = document.createElement("div");
-    tooltip.className = "plot-open-tooltip";
+    tooltip.className = "plot-open-tooltip pension-record-card";
     tooltip.hidden = true;
     tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite"><span class="plot-open-percentile"></span><span class="plot-open-rank-comparison"></span></p><button type="button" class="plot-open-close" aria-label="Close pension box" hidden>×</button>';
     const tooltipClose = tooltip.querySelector(".plot-open-close");
@@ -362,7 +353,7 @@
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, introduction, benefitHeading, benefitFooter, filingHeading, filingFooter, peopleCopy, cue, highlight, tooltip);
+    stage.append(canvas, introduction, benefitHeading, benefitFooter, filingHeading, filingFooter, transitionHeading, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
@@ -632,10 +623,6 @@
       handoffContext.setTransform(scale, 0, 0, scale, 0, 0);
       const left = width < 550 ? 35 : 70;
       const right = width - (width < 550 ? 13 : 32);
-      benefitHeading.style.left = `${left}px`;
-      benefitHeading.style.right = `${width - right}px`;
-      filingHeading.style.left = `${left}px`;
-      filingHeading.style.right = `${width - right}px`;
       benefitFooter.style.left = `${left}px`;
       benefitFooter.style.right = `${width - right}px`;
       filingFooter.style.left = `${left}px`;
@@ -814,23 +801,24 @@
       }
       const progress = storyStep(clamp(scroll / runway));
       const step = reduced.matches
-        ? (progress < 0.18 ? 0 : progress < 0.4 ? 0.26 : progress < filingCopyEnd ? 0.74 : peopleCopyReady)
+        ? (progress < 0.18 ? 0 : progress < 0.4 ? 0.26 : progress < filingCopyEnd ? 0.74 : isolateEnd)
         : progress;
       const morph = progressBetween(step, morphStart, filingHoldStart);
       chartMorph = morph;
       const entry = progressBetween(step, 0.075, benefitHoldStart);
       const introductionOpacity = 1 - progressBetween(step, 0.075, 0.15);
-      const isolate = progressBetween(step, filingHoldEnd, peopleCopyReady);
+      const isolate = progressBetween(step, filingHoldEnd, isolateEnd);
       // Keep ordinary dots inspectable while they are shown, including during the morph.
       const nextMeasure = step >= 0.18 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
       const nextFeatured = introductionOpacity < 0.01 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
       if (selectedPoint && selectedMeasure !== (selectedPoint.person ? nextFeatured : nextMeasure)) closeTooltip();
       inspectMeasure = nextMeasure;
       featuredMeasure = nextFeatured;
-      const travel = reduced.matches ? 0 : progressBetween(scroll, runway * scrollFraction(0.88 + handoffExtension), runway + height * 0.92);
       const filingReveal = progressBetween(step, 0.47, filingHoldStart);
       const filingCopyOpacity = filingReveal * (1 - progressBetween(step, filingHoldEnd, filingCopyEnd));
-      const peopleVisibility = progressBetween(step, filingCopyEnd, peopleCopyReady) * (1 - progressBetween(travel, 0.24, 0.57));
+      const titleArrival = timelineHeading.getBoundingClientRect().top;
+      const transitionOpacity = progressBetween(step, filingCopyEnd, isolateEnd) *
+        progressBetween(titleArrival, height, height * 1.12);
       const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
       const filingAxes = filingCopyOpacity;
       const benefitOpacity = mix(0.29, 0.94, entry) * (1 - morph);
@@ -859,8 +847,7 @@
       introduction.style.opacity = introductionOpacity;
       introduction.setAttribute("aria-hidden", String(introductionOpacity < 0.01));
 
-      peopleCopy.style.setProperty("--copy-opacity", peopleVisibility);
-      peopleCopy.setAttribute("aria-hidden", String(peopleVisibility < 0.01));
+      transitionHeading.style.opacity = transitionOpacity;
       const phase = step < 0.47 ? "benefit" : step < filingCopyEnd ? "filing" : "people";
       if (phase !== renderedPhase) {
         renderedPhase = phase;
@@ -868,7 +855,7 @@
         cue.textContent = {
           benefit: "Scroll to follow the dots ↓",
           filing: "Scroll to follow their claims ↓",
-          people: "Follow their stories ↓",
+          people: "",
         }[phase];
         canvas.setAttribute("aria-label", {
           benefit: `${benefitAxisLabel} for ${total} pension files, grouped by certificate date and legal period. Rings mark the seven widows. Use the arrow keys to inspect a dot.`,
@@ -893,5 +880,9 @@
     reduced.addEventListener("change", queueFrame);
   }
 
-  prepare().then(mount).catch((error) => console.warn("Plot opening preview unavailable:", error));
+  prepare().then(mount).catch((error) => {
+    const fallbackTitle = opening.closest(".story-masthead");
+    if (fallbackTitle) fallbackTitle.hidden = false;
+    console.warn("Plot opening preview unavailable:", error);
+  });
 })();
