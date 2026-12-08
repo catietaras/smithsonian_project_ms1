@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="656" viewBox="0 0 1320 656" role="img" aria-labelledby="title description">
+  <title id="title">From pension records to the website</title>
+  <desc id="description">Historic pension files, laws, and congressional records feed data preparation. Transcriptions are searched for claims, names and dates are cleaned, and records are grouped by file. Screening keeps one usable benefit-start and certificate pair per file for 8,368 files. Matching yields 1,427 filing and certificate pairs from those files. Review of scans and laws documents seven widows’ stories. The prepared data and stories feed one website.</desc>
+  <style>
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .sans { font-family: Arial, Helvetica, sans-serif; }
+    .step { font-size: 14px; font-weight: bold; letter-spacing: 2px; }
+    .heading { font-size: 30px; }
+    .body { font-size: 19px; }
+    .detail { font-size: 17px; }
+  </style>
+
+  <rect width="1320" height="656" rx="22" fill="#f7f0e9"/>
+  <text x="60" y="88" class="serif" font-size="48" fill="#422739">From pension records to the website</text>
+  <path d="M60 115 C260 113 464 117 664 115 S1064 114 1260 115" fill="none" stroke="#c1aa9f" stroke-width="2"/>
+
+  <g transform="translate(0 52)">
+    <rect x="60" y="170" width="298" height="308" rx="14" fill="#fffaf5" stroke="#d5c4ba"/>
+    <text x="88" y="214" class="sans step" fill="#795064">SOURCE</text>
+    <text x="88" y="255" class="serif heading" fill="#422739">Historical records</text>
+    <g class="sans" fill="#302731">
+      <text x="88" y="314" class="body">Widows’ pension files</text>
+      <text x="88" y="342" class="detail" fill="#5d4d57">Original scans and transcriptions</text>
+      <text x="88" y="399" class="body">Laws and congressional</text>
+      <text x="88" y="425" class="body">records</text>
+    </g>
+  </g>
+
+  <rect x="411" y="154" width="528" height="444" rx="14" fill="#fffaf5" stroke="#d5c4ba"/>
+  <text x="443" y="199" class="sans step" fill="#795064">PROCESS</text>
+  <text x="443" y="240" class="serif heading" fill="#422739">Data preparation</text>
+  <g class="sans" fill="#302731">
+    <text x="443" y="281" class="body">Find and organize the claims</text>
+    <text x="443" y="306" class="detail" fill="#5d4d57">Search transcriptions, clean names and dates,</text>
+    <text x="443" y="328" class="detail" fill="#5d4d57">and group pages by pension file.</text>
+    <path d="M443 344 H907 M443 421 H907 M443 518 H907" stroke="#e6d8d0"/>
+    <text x="443" y="373" class="body">Measure benefit start to certificate</text>
+    <text x="443" y="398" class="detail" fill="#5d4d57">Keep one usable date pair per file.</text>
+    <text x="907" y="398" text-anchor="end" class="detail" fill="#795064">8,368 files</text>
+    <text x="443" y="450" class="body">Measure filing to certificate</text>
+    <text x="443" y="475" class="detail" fill="#5d4d57">Match filings to certificates in the same file</text>
+    <text x="443" y="497" class="detail" fill="#5d4d57">and set aside unresolved conflicts.</text>
+    <text x="907" y="497" text-anchor="end" class="detail" fill="#795064">1,427 of those files</text>
+    <text x="443" y="547" class="body">Document the seven widows’ stories</text>
+    <text x="443" y="572" class="detail" fill="#5d4d57">Check milestones against original scans and laws.</text>
+  </g>
+
+  <g transform="translate(0 52)">
+    <rect x="992" y="170" width="268" height="308" rx="14" fill="#4e2b40"/>
+    <text x="1020" y="214" class="sans step" fill="#ecd1da">OUTPUT</text>
+    <text x="1020" y="255" class="serif heading" fill="#fffaf5">The website</text>
+    <text x="1020" y="314" class="sans body" fill="#fffaf5">Pension data and</text>
+    <text x="1020" y="342" class="sans body" fill="#fffaf5">seven widows’ stories</text>
+  </g>
+
+  <g transform="translate(0 52)" fill="none" stroke="#795064" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M370 324 H398 M390 317 L398 324 L390 331"/>
+    <path d="M951 324 H979 M971 317 L979 324 L971 331"/>
+  </g>
+</svg>
