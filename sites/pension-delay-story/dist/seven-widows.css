@@ -27,6 +27,7 @@
   --seven-copy-gap: 0.55rem;
   --seven-note-font: 500 clamp(0.9rem, 1.25vw, 1.02rem)/1.45 var(--sans);
   --story-margin: clamp(1.15rem, 5vw, 5.5rem);
+  --story-heading-inset: max(var(--story-margin), calc((100% - var(--story-column)) / 2));
   --timeline-anchor-offset: 1.2rem;
 }
 
@@ -672,7 +673,7 @@
 .story-conclusion {
   width: min(var(--story-column, 1100px), 100%);
   margin-inline: auto;
-  padding-block: 0 clamp(1.75rem, 4vw, 3rem);
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(1.75rem, 4vw, 3rem);
   color: var(--story-ink, #33242d);
 }
 
