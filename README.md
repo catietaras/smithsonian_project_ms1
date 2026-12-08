@@ -15,8 +15,6 @@ The research starts with National Archives M804 pension files, available as scan
 
 Each chart groups files by the issue date of the certificate it uses. A file can contain several certificates, so the two charts can use different certificates for the same file. The benefit start is the date from which benefits counted, and the filing date may come from a sworn declaration. Neither interval measures when payment arrived.
 
-The prepared chart data is included on `main`. The research checkout contains the upstream file inventory, screening, and filing-match scripts.
-
 ## How the website works
 
 ![HTML supplies the story and timeline, CSS styles the page, and JavaScript loads chart data and handles interactions. Together they let readers compare the plots and follow the seven dots into the timeline.](sites/pension-delay-story/website-architecture.svg)
