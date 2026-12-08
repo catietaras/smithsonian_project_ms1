@@ -4,8 +4,9 @@
   if (view !== "plot-opening" && (view !== null || options.has("preview"))) return;
 
   const story = document.querySelector(".seven-story");
-  const opening = story?.querySelector(".seven-opening > .story-opening-heading");
-  if (!opening) return;
+  const opening = story?.querySelector(".story-masthead .story-opening-heading");
+  const timelineHeading = story?.querySelector("#seven-timeline-key-title");
+  if (!opening || !timelineHeading) return;
 
   const monthDays = 365.2425 / 12;
   const filingColor = "#6b6465";
@@ -14,9 +15,9 @@
   const palette = getComputedStyle(story);
   const axisColor = palette.getPropertyValue("--story-navy").trim();
   const gridColor = palette.getPropertyValue("--story-grid").trim();
-  const medianColor = palette.getPropertyValue("--story-label").trim();
   const benefitTicks = [0, 1, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
   const benefitAxisLabel = "Years between benefit start and certificate";
+  const filingAxisLabel = "Filing to certificate";
   const filingTicks = [
     [0, "0"], [monthDays, "1 mo"], [monthDays * 6, "6 mo"],
     [monthDays * 12, "1 yr"], [monthDays * 24, "2 yr"],
@@ -63,6 +64,27 @@
   const mix = (a, b, step) => a + (b - a) * step;
   const ease = (value) => value * value * (3 - 2 * value);
   const progressBetween = (value, start, end) => ease(clamp((value - start) / (end - start)));
+  const benefitHoldStart = 0.24;
+  const morphStart = 0.33;
+  const filingHoldStart = 0.51;
+  const filingHoldEnd = 0.80;
+  const filingCopyEnd = 0.855;
+  const handoffExtension = 0.035;
+  const isolateEnd = 0.90 + handoffExtension;
+  const holdScale = (morphStart - benefitHoldStart) / (filingHoldEnd - filingHoldStart);
+  const scrollScale = 1 + handoffExtension - (filingHoldEnd - filingHoldStart) * (1 - holdScale);
+
+  // Shorten the settled filing chart while keeping the scroll distance of each transition.
+  function scrollFraction(step) {
+    const held = Math.min(Math.max(step - filingHoldStart, 0), filingHoldEnd - filingHoldStart);
+    return (step - held * (1 - holdScale)) / scrollScale;
+  }
+
+  function storyStep(progress) {
+    const distance = progress * scrollScale;
+    const held = Math.min(Math.max(distance - filingHoldStart, 0), morphStart - benefitHoldStart);
+    return distance + held * (1 / holdScale - 1);
+  }
 
   function readBenefitPoints() {
     const points = periods.flatMap((period, index) => {
@@ -108,7 +130,7 @@
     unit, new Intl.NumberFormat("en-US", { style: "unit", unit, unitDisplay: "long" }),
   ]));
 
-  function formatBenefitDuration(start, end, days) {
+  function formatDuration(start, end, days) {
     const endYear = end.getUTCFullYear();
     const endMonth = end.getUTCMonth();
     const lastDay = new Date(Date.UTC(endYear, endMonth + 1, 0)).getUTCDate();
@@ -124,6 +146,14 @@
     return parts.join(", ");
   }
 
+  function shorterGapShares(sortedDays) {
+    const shares = new Map();
+    sortedDays.forEach((days, index) => {
+      if (!shares.has(days)) shares.set(days, index / sortedDays.length);
+    });
+    return shares;
+  }
+
   async function prepare() {
     const response = await fetch("./assets/widow-filing-to-certificate.json?v=2");
     if (!response.ok) throw new Error("Filing records unavailable.");
@@ -135,18 +165,6 @@
       throw new Error("A filing record does not have a corresponding benefit record.");
     }
     return { benefitPoints, filingByFile, records };
-  }
-
-  function makeCopy(phase, heading, description) {
-    const copy = document.createElement("div");
-    copy.className = "plot-opening-copy";
-    copy.dataset.phase = phase;
-    const title = document.createElement("h2");
-    title.textContent = heading;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = description;
-    copy.append(title, paragraph);
-    return copy;
   }
 
   function mount({ benefitPoints, filingByFile, records }) {
@@ -162,11 +180,12 @@
 
     const scene = document.createElement("section");
     scene.className = "plot-opening";
+    scene.style.setProperty("--plot-scroll-scale", String(scrollScale));
     const stage = document.createElement("div");
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=33";
+    style.href = "./plot-opening.css?v=43";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -182,11 +201,6 @@
     });
     const womenByClaim = new Map(women.map((person) => [person.claim, person]));
     if (!women.every(({ claim }) => records.some((item) => item.claim_id === claim))) return;
-    for (const { thread } of women) {
-      for (const path of story.querySelectorAll(`.seven-threads path[data-widow-thread="${thread}"]`)) {
-        path.style.setProperty("--plot-thread-opacity", `var(--plot-${thread}-opacity, 1)`);
-      }
-    }
 
     const roster = document.createElement("ul");
     roster.className = "plot-roster";
@@ -195,7 +209,7 @@
     for (const woman of women) {
       const { profile } = woman;
       const year = profile.querySelector(".seven-year");
-      profile.parentElement.append(year);
+      if (year) profile.parentElement.append(year);
       const entry = document.createElement("li");
       entry.dataset.widowThread = woman.thread;
       const placeholder = document.createElement("span");
@@ -208,19 +222,20 @@
     }
 
     const total = number.format(benefitPoints.length);
-    const shorterGapShares = new Map();
     const sortedBenefitDays = benefitPoints.map(({ days }) => days).sort((a, b) => a - b);
-    sortedBenefitDays.forEach((gap, index) => {
-      if (!shorterGapShares.has(gap)) shorterGapShares.set(gap, index / sortedBenefitDays.length);
-    });
+    const benefitGapShares = shorterGapShares(sortedBenefitDays);
     const matched = number.format(records.length);
     const days = records.map((record) => record.days).sort((a, b) => a - b);
+    const filingGapShares = shorterGapShares(days);
     const median = (days[Math.floor((days.length - 1) / 2)] + days[Math.floor(days.length / 2)]) / 2;
-    const differentCertificateCount = records.filter((record) => !record.uses_plotted_certificate_date).length;
-    const filingCopy = makeCopy("filing", "How long after they filed?",
-      `At least half of the ${matched} claims with both dates had a certificate within ${median} days of filing. In ${number.format(differentCertificateCount)} cases, this chart uses a different certificate from the same file.`);
-    const peopleCopy = makeCopy("people", "What made them wait?",
-      "Follow the seven widows from the events that shaped their claims to what happened when they filed.");
+    const filingHeading = document.createElement("h2");
+    filingHeading.className = "plot-chart-heading";
+    filingHeading.setAttribute("aria-hidden", "true");
+    filingHeading.textContent = "Once widows filed for their pensions, half had an official award within about five months.";
+    const transitionHeading = document.createElement("div");
+    transitionHeading.className = "plot-transition-heading";
+    transitionHeading.setAttribute("aria-hidden", "true");
+    transitionHeading.textContent = timelineHeading.textContent;
     const introductionHeading = document.createElement("h2");
     introductionHeading.className = "plot-introduction-heading";
     introductionHeading.textContent = "Meet the seven widows";
@@ -228,23 +243,21 @@
     introduction.className = "plot-introduction";
     introduction.append(introductionHeading, roster);
     const benefitHeading = document.createElement("h2");
-    benefitHeading.className = "plot-benefit-heading";
+    benefitHeading.className = "plot-chart-heading";
     benefitHeading.setAttribute("aria-hidden", "true");
     benefitHeading.textContent = "A widow’s pension typically started about three and a half years before the government made it official.";
     const benefitFooter = document.createElement("div");
-    benefitFooter.className = "plot-benefit-footer";
+    benefitFooter.className = "plot-chart-footer";
     benefitFooter.setAttribute("aria-hidden", "true");
     benefitFooter.innerHTML = `
-      <div class="plot-benefit-periods" role="group" aria-labelledby="plot-benefit-period-label"></div>
-      <p class="plot-benefit-period-label" id="plot-benefit-period-label">Certificate dates by legal period</p>
+      <p class="plot-chart-period-label" id="plot-benefit-period-label">Certificate dates by legal period</p>
       <div class="plot-benefit-footer-details">
         <div class="plot-benefit-legend">
           <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven widows</span>
           <span>Shorter gaps <span class="plot-benefit-legend-colors" aria-hidden="true"></span> Longer gaps</span>
         </div>
-        <p class="plot-benefit-count">${total} pension files</p>
+        <p class="plot-chart-count">${total} pension files</p>
       </div>`;
-    const periodRow = benefitFooter.querySelector(".plot-benefit-periods");
     let activePeriod;
     function hidePeriodSummary() {
       if (!activePeriod) return;
@@ -252,47 +265,67 @@
       activePeriod.button.setAttribute("aria-expanded", "false");
       activePeriod = undefined;
     }
-    periods.forEach((period, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.setAttribute("aria-label", periodLabels[index]);
-      button.setAttribute("aria-expanded", "false");
-      button.textContent = periodLabels[index];
-      const summary = document.createElement("p");
-      summary.className = "plot-period-summary";
-      summary.id = `plot-period-summary-${period.id}`;
-      summary.textContent = periodSummaries[period.id] ?? period.law;
-      summary.hidden = true;
-      button.setAttribute("aria-controls", summary.id);
-      button.setAttribute("aria-describedby", summary.id);
-      function showPeriodSummary() {
-        if (activePeriod?.button === button) return;
-        hidePeriodSummary();
-        summary.hidden = false;
-        const center = button.offsetLeft + button.offsetWidth / 2;
-        const left = Math.max(0, Math.min(center - summary.offsetWidth / 2, periodRow.clientWidth - summary.offsetWidth));
-        summary.style.left = `${left}px`;
-        button.setAttribute("aria-expanded", "true");
-        activePeriod = { button, summary };
-      }
-      button.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "touch") showPeriodSummary();
+    function createPeriodRow(plot) {
+      const row = document.createElement("div");
+      row.className = "plot-periods";
+      row.setAttribute("role", "group");
+      periods.forEach((period, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", periodLabels[index]);
+        button.setAttribute("aria-expanded", "false");
+        button.textContent = periodLabels[index];
+        const summary = document.createElement("p");
+        summary.className = "plot-period-summary";
+        summary.id = `plot-${plot}-period-summary-${period.id}`;
+        summary.textContent = periodSummaries[period.id] ?? period.law;
+        summary.hidden = true;
+        button.setAttribute("aria-controls", summary.id);
+        button.setAttribute("aria-describedby", summary.id);
+        function showPeriodSummary() {
+          if (activePeriod?.button === button) return;
+          hidePeriodSummary();
+          summary.hidden = false;
+          const center = button.offsetLeft + button.offsetWidth / 2;
+          const left = Math.max(0, Math.min(center - summary.offsetWidth / 2, row.clientWidth - summary.offsetWidth));
+          summary.style.left = `${left}px`;
+          button.setAttribute("aria-expanded", "true");
+          activePeriod = { button, summary, row };
+        }
+        button.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") showPeriodSummary();
+        });
+        button.addEventListener("focus", showPeriodSummary);
+        button.addEventListener("click", showPeriodSummary);
+        row.append(button, summary);
       });
-      button.addEventListener("focus", showPeriodSummary);
-      button.addEventListener("click", showPeriodSummary);
-      periodRow.append(button, summary);
-    });
-    periodRow.addEventListener("pointerleave", (event) => {
-      if (event.pointerType !== "touch" && document.activeElement !== activePeriod?.button) hidePeriodSummary();
-    });
-    periodRow.addEventListener("focusout", (event) => {
-      if (!periodRow.contains(event.relatedTarget)) hidePeriodSummary();
-    });
-    periodRow.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") hidePeriodSummary();
-    });
+      row.addEventListener("pointerleave", (event) => {
+        if (activePeriod?.row === row && event.pointerType !== "touch" && document.activeElement !== activePeriod.button) hidePeriodSummary();
+      });
+      row.addEventListener("focusout", (event) => {
+        if (activePeriod?.row === row && !row.contains(event.relatedTarget)) hidePeriodSummary();
+      });
+      row.addEventListener("keydown", (event) => {
+        if (activePeriod?.row === row && event.key === "Escape") hidePeriodSummary();
+      });
+      return row;
+    }
+    const benefitPeriods = createPeriodRow("benefit");
+    benefitPeriods.setAttribute("aria-labelledby", "plot-benefit-period-label");
+    benefitFooter.prepend(benefitPeriods);
+    const filingPeriods = createPeriodRow("filing");
+    filingPeriods.setAttribute("aria-labelledby", "plot-filing-period-label");
+    const filingFooter = document.createElement("div");
+    filingFooter.className = "plot-chart-footer";
+    filingFooter.setAttribute("aria-hidden", "true");
+    filingFooter.innerHTML = `
+      <div class="plot-filing-footer-details">
+        <p class="plot-chart-period-label" id="plot-filing-period-label">Certificate dates by legal period</p>
+        <p class="plot-chart-count">${matched} matched files</p>
+      </div>`;
+    filingFooter.prepend(filingPeriods);
     stage.addEventListener("pointerdown", (event) => {
-      if (!periodRow.contains(event.target)) hidePeriodSummary();
+      if (activePeriod && !activePeriod.row.contains(event.target)) hidePeriodSummary();
     });
     const legendColors = benefitFooter.querySelector(".plot-benefit-legend-colors");
     for (const color of benefitColors) {
@@ -309,26 +342,22 @@
     cue.setAttribute("aria-hidden", "true");
     cue.textContent = "Scroll to compare ↓";
     const tooltip = document.createElement("div");
-    tooltip.className = "plot-open-tooltip";
+    tooltip.className = "plot-open-tooltip pension-record-card";
     tooltip.hidden = true;
-    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite" hidden><span class="plot-open-percentile"></span><span class="plot-open-rank-comparison"></span></p><button type="button" class="plot-open-close" aria-label="Close pension box" hidden>×</button>';
+    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite"><span class="plot-open-percentile"></span><span class="plot-open-rank-comparison"></span></p><button type="button" class="plot-open-close" aria-label="Close pension box" hidden>×</button>';
     const tooltipClose = tooltip.querySelector(".plot-open-close");
     const rankNote = tooltip.querySelector(".plot-open-rank-note");
     const percentile = rankNote.querySelector(".plot-open-percentile");
     const rankComparison = rankNote.querySelector(".plot-open-rank-comparison");
-    const fileLink = document.createElement("a");
-    fileLink.textContent = "Open pension file";
-    fileLink.target = "_blank";
-    fileLink.rel = "noopener noreferrer";
     const highlight = document.createElement("span");
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, introduction, benefitHeading, benefitFooter, filingCopy, peopleCopy, cue, highlight, tooltip);
+    stage.append(canvas, introduction, benefitHeading, benefitFooter, filingHeading, filingFooter, transitionHeading, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
-      [0.88, "opening-people"], [1.05, "opening-handoff"],
+      [0.88 + handoffExtension, "opening-people"], [1.05 + handoffExtension, "opening-handoff"],
     ]);
     anchors.forEach((id) => {
       const anchor = document.createElement("span");
@@ -343,8 +372,7 @@
     document.head.append(style);
     document.documentElement.classList.add("plot-opening-view");
 
-    // Keep the filing research available after the story without repeating the chart.
-    story.after(document.getElementById("application-comparison"));
+    story.querySelector("#application-comparison")?.remove();
     const replacements = new Map([
       ["#findings", "#opening-benefit"], ["#gap-distribution", "#opening-benefit"],
       ["#eligibility", "#opening-benefit"], ["#application-comparison", "#opening-filing"],
@@ -396,22 +424,21 @@
       selectedMeasure = point.person ? featuredMeasure : inspectMeasure;
       const { item, filing } = point;
       const filingView = selectedMeasure === 1;
-      tooltip.dataset.measure = filingView ? "filing" : "benefit";
       tooltip.style.setProperty("--record-ink", point.person?.color ?? "var(--story-law)");
-      const gapRank = Math.round(shorterGapShares.get(item.days) * 1000) / 10;
-      const date = (value) => fullDate.format(new Date(value));
-      const benefitStart = new Date(item.date - item.days * millisecondsPerDay);
-      const rows = filingView
-        ? [["Filed", date(filing.filing.date)], ["Certificate date", date(filing.certificate.date)], ["Days between", number.format(filing.days)]]
-        : [
-            ["Benefit start date", date(benefitStart)],
-            ["Certificate date", date(item.date)],
-            ["Time between", formatBenefitDuration(benefitStart, new Date(item.date), item.days)],
-          ];
-      const widowName = point.person?.name || (filingView ? displayWidowName(item.name) : benefitWidowName(item.name));
-      const headingFileNumber = !filingView && !widowName ? item.claim : "";
-      if (item.claim && !headingFileNumber) rows.unshift(["File number", item.claim]);
-      tooltip.querySelector("strong").textContent = widowName || (filingView ? "Pension file" : item.claim || item.archiveId);
+      const elapsedDays = filingView ? filing.days : item.days;
+      const shares = filingView ? filingGapShares : benefitGapShares;
+      const shorterShare = shares.get(elapsedDays);
+      const gapRank = Math.round(shorterShare * 1000) / 10;
+      const start = new Date(filingView ? filing.filing.date : item.date - item.days * millisecondsPerDay);
+      const certificate = new Date(filingView ? filing.certificate.date : item.date);
+      const rows = [
+        [filingView ? "Filing date" : "Benefit start date", fullDate.format(start)],
+        ["Certificate date", fullDate.format(certificate)],
+        ["Time between", formatDuration(start, certificate, elapsedDays)],
+      ];
+      const widowName = point.person?.name || benefitWidowName(item.name);
+      if (widowName && item.claim) rows.unshift(["File number", item.claim]);
+      tooltip.querySelector("strong").textContent = widowName || item.claim || item.archiveId;
       tooltip.querySelector("dl").replaceChildren(...rows.map(([label, value]) => {
         const row = document.createElement("div");
         const term = document.createElement("dt");
@@ -421,16 +448,11 @@
         row.append(term, detail);
         return row;
       }));
-      rankNote.hidden = filingView;
-      percentile.textContent = filingView ? "" : formatPercentile(gapRank);
-      rankComparison.textContent = filingView ? "" : `Longer than about ${number.format(Math.round(gapRank))}% of gaps in this plot.`;
-      if (filingView) {
-        const page = filing.certificate.page;
-        fileLink.href = `https://catalog.archives.gov/id/${item.archiveId}${page ? `?objectPage=${page}` : ""}`;
-        tooltip.append(fileLink);
-      } else {
-        fileLink.remove();
-      }
+      percentile.textContent = formatPercentile(gapRank);
+      const comparison = Math.round(filingView ? shorterShare * 100 : gapRank);
+      rankComparison.textContent = filingView
+        ? `She waited longer after filing than about ${number.format(comparison)}% of the other widows.`
+        : `She had a longer pension gap than about ${number.format(comparison)}% of the other widows.`;
       tooltip.hidden = false;
       highlight.hidden = false;
       highlight.style.color = point.person?.color ?? (filingView ? filingColor : point.color);
@@ -438,11 +460,9 @@
     }
 
     function tooltipPosition(dotX, dotY, width, height, filingView) {
-      const { featuredPoints } = layout;
-      const left = filingView ? 8 : layout.left;
-      const right = filingView ? layout.width - 8 : layout.right;
-      const top = filingView ? 8 : layout.benefitTop;
-      const bottom = filingView ? layout.height - 8 : layout.benefitBottom;
+      const { featuredPoints, left, right } = layout;
+      const top = filingView ? layout.filingTop : layout.benefitTop;
+      const bottom = filingView ? layout.filingBottom : layout.benefitBottom;
       const clearance = selectedPoint.person ? 16 : 8;
       const beside = [dotX + clearance, dotX - clearance - width];
       const aboveBelow = [dotY + clearance, dotY - clearance - height];
@@ -516,10 +536,6 @@
         if (featured) return featured;
       }
       if (inspectMeasure === null) return;
-      const copyBounds = filingCopy.getBoundingClientRect();
-      if (inspectMeasure === 1 && Number(filingCopy.style.getPropertyValue("--copy-opacity")) > 0.55 &&
-        clientX >= copyBounds.left && clientX <= copyBounds.right &&
-        clientY >= copyBounds.top && clientY <= copyBounds.bottom) return;
       const source = inspectMeasure === 1 ? layout.filingPoints : layout.points;
       return nearestPoint(source, plotX, plotY, 12);
     }
@@ -593,9 +609,11 @@
       closeTooltip();
       hidePeriodSummary();
       const labels = width < 620 ? compactPeriods : periodLabels;
-      [...periodRow.querySelectorAll("button")].forEach((button, index) => {
-        button.textContent = labels[index];
-      });
+      for (const row of [benefitPeriods, filingPeriods]) {
+        [...row.querySelectorAll("button")].forEach((button, index) => {
+          button.textContent = labels[index];
+        });
+      }
       const scale = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
@@ -605,13 +623,14 @@
       handoffContext.setTransform(scale, 0, 0, scale, 0, 0);
       const left = width < 550 ? 35 : 70;
       const right = width - (width < 550 ? 13 : 32);
-      benefitHeading.style.left = `${left}px`;
-      benefitHeading.style.right = `${width - right}px`;
       benefitFooter.style.left = `${left}px`;
       benefitFooter.style.right = `${width - right}px`;
-      const filingTop = Math.max(70, height * 0.14);
-      const benefitTop = Math.max(filingTop, benefitHeading.offsetTop + benefitHeading.offsetHeight + 32);
-      const filingBottom = height - 55;
+      filingFooter.style.left = `${left}px`;
+      filingFooter.style.right = `${width - right}px`;
+      const chartTop = Math.max(70, height * 0.14);
+      const benefitTop = Math.max(chartTop, benefitHeading.offsetTop + benefitHeading.offsetHeight + 32);
+      const filingTop = Math.max(chartTop, filingHeading.offsetTop + filingHeading.offsetHeight + 38);
+      const filingBottom = filingFooter.offsetTop - 3;
       const benefitBottom = benefitFooter.offsetTop - 3;
       const column = (right - left) / periodLabels.length;
       const y = (value, measure) => {
@@ -647,14 +666,14 @@
       }
       const runway = scene.offsetHeight - height;
       anchors.forEach((id, fraction) => {
-        document.getElementById(id).style.setProperty("--spot", `${runway * fraction}px`);
+        document.getElementById(id).style.setProperty("--spot", `${runway * scrollFraction(fraction)}px`);
       });
       const byColor = benefitColors.map((color) => ({
         color,
         unmatched: points.filter((point) => point.color === color && !point.filing && !point.person),
         matched: points.filter((point) => point.color === color && point.filing && !point.person),
       }));
-      layout = { width, height, left, right, benefitTop, benefitBottom, filingBottom, column, y, radius, byColor, runway, points,
+      layout = { width, height, left, right, benefitTop, benefitBottom, filingTop, filingBottom, y, radius, byColor, runway, points,
         filingPoints: points.filter((point) => point.filing),
         backgroundFilingPoints: points.filter((point) => point.filing && !point.person),
         featuredPoints };
@@ -662,8 +681,7 @@
     }
 
     function chartAxes(morph, visibility) {
-      const { width, left, right, benefitTop, benefitBottom, filingBottom, column, y } = layout;
-      const bottom = morph === 0 ? benefitBottom : filingBottom;
+      const { width, left, right, benefitTop, benefitBottom, filingTop, filingBottom, y } = layout;
       context.font = `${width < 550 ? 9 : 12}px system-ui, sans-serif`;
       context.textBaseline = "middle";
       context.lineWidth = 1;
@@ -683,34 +701,14 @@
       };
       drawTicks(benefitTicks, 0, 1 - morph);
       drawTicks(filingTicks, 1, morph);
-      if (morph === 0) {
-        context.save();
-        context.globalAlpha = visibility;
-        context.translate(width < 550 ? 10 : 20, (benefitTop + bottom) / 2);
-        context.rotate(-Math.PI / 2);
-        context.textAlign = "center";
-        context.fillText(benefitAxisLabel, 0, 0);
-        context.restore();
-      } else {
-        context.textAlign = "left";
-        context.fillText("Time from filing to certificate", left, 23);
-      }
+      context.save();
       context.globalAlpha = visibility;
+      const axisMiddle = morph === 0 ? (benefitTop + benefitBottom) / 2 : (filingTop + filingBottom) / 2;
+      context.translate(width < 550 ? 10 : 20, axisMiddle);
+      context.rotate(-Math.PI / 2);
       context.textAlign = "center";
-      if (morph > 0) {
-        const labels = width < 620 ? compactPeriods : periodLabels;
-        labels.forEach((text, index) => context.fillText(text, left + column * (index + 0.5), bottom + 19));
-        context.globalAlpha = morph * visibility;
-        context.strokeStyle = medianColor;
-        context.fillStyle = medianColor;
-        const at = y(median, 1);
-        context.setLineDash([4, 4]);
-        context.beginPath();
-        context.moveTo(left, at);
-        context.lineTo(right, at);
-        context.stroke();
-        context.setLineDash([]);
-      }
+      context.fillText(morph === 0 ? benefitAxisLabel : filingAxisLabel, 0, 0);
+      context.restore();
       context.globalAlpha = 1;
     }
 
@@ -744,16 +742,15 @@
 
     function clearHandoff() {
       handoffContext.clearRect(0, 0, layout.width, layout.height);
-      for (const { thread, marker } of women) {
+      for (const { marker } of women) {
         marker.classList.remove("plot-anchor-in-flight");
-        story.style.removeProperty(`--plot-${thread}-opacity`);
       }
     }
 
     function drawHandoff(isolate, scroll, entry, morph) {
       const { width, height, featuredPoints, runway } = layout;
       const stageBox = stage.getBoundingClientRect();
-      const start = runway * 0.86;
+      const start = runway * scrollFraction(0.86 + handoffExtension);
       const lockHeight = height - 40;
       const align = reduced.matches ? 0 : progressBetween(scroll, start, runway);
       const reducedCut = reduced.matches && scroll >= runway;
@@ -762,10 +759,8 @@
 
       for (const point of featuredPoints) {
         const { person, filingX, filingY, x: benefitX, y: benefitY } = point;
-        const opacity = `--plot-${person.thread}-opacity`;
         if (isolate <= 0) {
           person.marker.classList.remove("plot-anchor-in-flight");
-          story.style.setProperty(opacity, "0");
           let ringX = mix(benefitX, filingX, morph);
           let ringY = mix(benefitY, filingY, morph);
           if (entry < 1) {
@@ -786,8 +781,6 @@
         const travel = reduced.matches ? 0 : progressBetween(scroll, start, landing);
         const inFlight = reduced.matches || scroll < landing;
         person.marker.classList.toggle("plot-anchor-in-flight", inFlight);
-        const reveal = inFlight ? 0 : progressBetween(scroll, landing, landing + height * 0.13);
-        story.style.setProperty(opacity, reveal);
         if (!inFlight) continue;
         paintRing(person, mix(stageBox.left + filingX, targetX, align), mix(filingY, lockHeight, travel));
       }
@@ -806,32 +799,39 @@
         clearHandoff();
         return;
       }
-      const progress = clamp(scroll / runway);
+      const progress = storyStep(clamp(scroll / runway));
       const step = reduced.matches
-        ? (progress < 0.18 ? 0 : progress < 0.4 ? 0.26 : progress < 0.66 ? 0.57 : progress < 0.82 ? 0.74 : 0.9)
+        ? (progress < 0.18 ? 0 : progress < 0.4 ? 0.26 : progress < filingCopyEnd ? 0.74 : isolateEnd)
         : progress;
-      const morph = progressBetween(step, 0.33, 0.51);
+      const morph = progressBetween(step, morphStart, filingHoldStart);
       chartMorph = morph;
-      const entry = progressBetween(step, 0.075, 0.24);
+      const entry = progressBetween(step, 0.075, benefitHoldStart);
       const introductionOpacity = 1 - progressBetween(step, 0.075, 0.15);
-      const isolate = progressBetween(step, 0.80, 0.90);
+      const isolate = progressBetween(step, filingHoldEnd, isolateEnd);
       // Keep ordinary dots inspectable while they are shown, including during the morph.
       const nextMeasure = step >= 0.18 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
       const nextFeatured = introductionOpacity < 0.01 && isolate === 0 ? (step < 0.47 ? 0 : 1) : null;
       if (selectedPoint && selectedMeasure !== (selectedPoint.person ? nextFeatured : nextMeasure)) closeTooltip();
       inspectMeasure = nextMeasure;
       featuredMeasure = nextFeatured;
-      const travel = reduced.matches ? 0 : progressBetween(scroll, runway * 0.88, runway + height * 0.92);
-      const filingVisibility = progressBetween(step, 0.47, 0.53) * (1 - progressBetween(step, 0.61, 0.68));
-      const peopleVisibility = progressBetween(step, 0.83, 0.89) * (1 - progressBetween(travel, 0.24, 0.57));
+      const filingReveal = progressBetween(step, 0.47, filingHoldStart);
+      const filingCopyOpacity = filingReveal * (1 - progressBetween(step, filingHoldEnd, filingCopyEnd));
+      const titleArrival = timelineHeading.getBoundingClientRect().top;
+      const transitionOpacity = progressBetween(step, filingCopyEnd, isolateEnd) *
+        progressBetween(titleArrival, height, height * 1.12);
       const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
-      const filingAxes = progressBetween(step, 0.68, 0.73) * (1 - isolate);
+      const filingAxes = filingCopyOpacity;
       const benefitOpacity = mix(0.29, 0.94, entry) * (1 - morph);
       benefitHeading.style.opacity = benefitAxes;
       benefitHeading.setAttribute("aria-hidden", String(benefitAxes < 0.01));
+      filingHeading.style.opacity = filingCopyOpacity;
+      filingHeading.setAttribute("aria-hidden", String(filingCopyOpacity < 0.01));
       benefitFooter.style.opacity = benefitAxes;
       benefitFooter.setAttribute("aria-hidden", String(benefitAxes < 0.01));
-      if (benefitAxes < 0.01) hidePeriodSummary();
+      filingFooter.style.opacity = filingAxes;
+      filingFooter.setAttribute("aria-hidden", String(filingAxes < 0.01));
+      const activeAxes = activePeriod?.row === filingPeriods ? filingAxes : benefitAxes;
+      if (activePeriod && activeAxes < 0.01) hidePeriodSummary();
       context.clearRect(0, 0, width, height);
       chartAxes(step < 0.47 ? 0 : 1, Math.max(benefitAxes, filingAxes));
 
@@ -847,22 +847,15 @@
       introduction.style.opacity = introductionOpacity;
       introduction.setAttribute("aria-hidden", String(introductionOpacity < 0.01));
 
-      for (const [copy, opacity, offset] of [
-        [filingCopy, filingVisibility, -progressBetween(step, 0.61, 0.68) * height * 0.28],
-        [peopleCopy, peopleVisibility, 0],
-      ]) {
-        copy.style.setProperty("--copy-opacity", opacity);
-        copy.style.setProperty("--copy-offset", `${offset}px`);
-        copy.setAttribute("aria-hidden", String(opacity < 0.01));
-      }
-      const phase = step < 0.47 ? "benefit" : step < 0.82 ? "filing" : "people";
+      transitionHeading.style.opacity = transitionOpacity;
+      const phase = step < 0.47 ? "benefit" : step < filingCopyEnd ? "filing" : "people";
       if (phase !== renderedPhase) {
         renderedPhase = phase;
         scene.dataset.stage = phase;
         cue.textContent = {
           benefit: "Scroll to follow the dots ↓",
           filing: "Scroll to follow their claims ↓",
-          people: "Follow their stories ↓",
+          people: "",
         }[phase];
         canvas.setAttribute("aria-label", {
           benefit: `${benefitAxisLabel} for ${total} pension files, grouped by certificate date and legal period. Rings mark the seven widows. Use the arrow keys to inspect a dot.`,
@@ -887,5 +880,9 @@
     reduced.addEventListener("change", queueFrame);
   }
 
-  prepare().then(mount).catch((error) => console.warn("Plot opening preview unavailable:", error));
+  prepare().then(mount).catch((error) => {
+    const fallbackTitle = opening.closest(".story-masthead");
+    if (fallbackTitle) fallbackTitle.hidden = false;
+    console.warn("Plot opening preview unavailable:", error);
+  });
 })();
