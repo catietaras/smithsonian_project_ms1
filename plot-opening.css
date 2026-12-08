@@ -22,7 +22,8 @@
   display: grid;
   align-items: center;
   min-height: 100svh;
-  padding: clamp(2.5rem, 8svh, 7rem) clamp(1.2rem, 8vw, 9rem);
+  padding-block: clamp(2.5rem, 8svh, 7rem);
+  padding-inline: var(--story-heading-inset);
   border-bottom: 1px solid var(--story-border);
   background: var(--story-paper-grain) var(--sheet);
   color: var(--story-ink);
@@ -73,10 +74,10 @@
 }
 
 .plot-introduction {
+  --plot-roster-inset: clamp(1rem, 5vw, 6rem);
   position: absolute;
-  right: clamp(1rem, 5vw, 6rem);
+  inset-inline: var(--plot-roster-inset);
   bottom: clamp(1.5rem, 6svh, 4rem);
-  left: clamp(1rem, 5vw, 6rem);
   pointer-events: none;
 }
 
@@ -147,6 +148,10 @@
   position: relative;
   z-index: 1;
   margin: 0 0 clamp(1.5rem, 3.2vw, 2.75rem);
+  margin-inline-start: max(
+    calc(var(--story-margin) - var(--plot-roster-inset)),
+    calc((100% - var(--story-column)) / 2)
+  );
   color: var(--story-ink);
   font: 500 clamp(2rem, 4.7vw, 4.5rem)/0.98 var(--serif, Georgia);
   letter-spacing: -0.05em;
@@ -157,7 +162,7 @@
 .plot-transition-heading {
   position: absolute;
   top: 1rem;
-  inset-inline: max(var(--story-margin), calc((100% - var(--story-column)) / 2));
+  inset-inline: var(--story-heading-inset);
   max-inline-size: 52ch;
   margin: 0;
   color: var(--story-heading);
