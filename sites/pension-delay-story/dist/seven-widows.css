@@ -63,11 +63,15 @@
   display: none;
 }
 
-.seven-timeline-title {
+.seven-timeline-title,
+.story-conclusion > h2 {
   margin: 0;
-  padding-block: 0.85rem 1rem;
   color: var(--story-heading);
   font: 500 clamp(1.35rem, 2vw, 1.6rem)/1.15 var(--serif, Georgia);
+}
+
+.seven-timeline-title {
+  padding-block: 0.85rem 1rem;
 }
 
 .seven-law-caption {
@@ -748,9 +752,13 @@
   text-wrap: pretty;
 }
 
-.story-conclusion p:first-child {
+.story-conclusion > :first-child {
   padding-top: clamp(1rem, 2vw, 1.5rem);
   border-top: 1px solid var(--story-border, #d4bdc2);
+}
+
+.story-conclusion > h2 {
+  margin-bottom: 0.65rem;
 }
 
 .story-conclusion p + p {

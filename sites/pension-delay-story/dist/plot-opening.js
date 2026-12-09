@@ -188,7 +188,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=49";
+    style.href = "./plot-opening.css?v=50";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -226,15 +226,13 @@
 
     const total = number.format(benefitPoints.length);
     const sortedBenefitDays = benefitPoints.map(({ days }) => days).sort((a, b) => a - b);
+    const benefitMedian = (sortedBenefitDays[Math.floor((sortedBenefitDays.length - 1) / 2)] + sortedBenefitDays[Math.floor(sortedBenefitDays.length / 2)]) / 2;
+    const benefitMedianYears = (benefitMedian / (monthDays * 12)).toFixed(1);
     const benefitGapShares = shorterGapShares(sortedBenefitDays);
     const matched = number.format(records.length);
     const days = records.map((record) => record.days).sort((a, b) => a - b);
     const filingGapShares = shorterGapShares(days);
     const median = (days[Math.floor((days.length - 1) / 2)] + days[Math.floor(days.length / 2)]) / 2;
-    const filingHeading = document.createElement("h2");
-    filingHeading.className = "plot-chart-heading";
-    filingHeading.setAttribute("aria-hidden", "true");
-    filingHeading.textContent = "Once widows filed for their pensions, half had an official award within about five months.";
     timelineHeading.classList.add("plot-transition-heading");
     const introductionHeading = document.createElement("h2");
     introductionHeading.className = "plot-introduction-heading";
@@ -247,11 +245,21 @@
     benefitCopy.setAttribute("aria-hidden", "true");
     const benefitHeading = document.createElement("h2");
     benefitHeading.className = "plot-chart-heading";
-    benefitHeading.textContent = "Some widows’ pensions dated back years before they could apply.";
+    benefitHeading.textContent = "Widows’ pensions dated back years before their certificates were issued.";
     const benefitDeck = document.createElement("p");
     benefitDeck.className = "plot-chart-deck";
-    benefitDeck.textContent = "The typical pension start date was about 3½ years before officials issued the certificate.";
+    benefitDeck.textContent = `Across ${total} widows’ pension files, the median gap from the benefit start date to the certificate date was about ${benefitMedianYears} years (${number.format(benefitMedian)} days).`;
     benefitCopy.append(benefitHeading, benefitDeck);
+    const filingCopy = document.createElement("div");
+    filingCopy.className = "plot-chart-copy";
+    filingCopy.setAttribute("aria-hidden", "true");
+    const filingHeading = document.createElement("h2");
+    filingHeading.className = "plot-chart-heading";
+    filingHeading.textContent = "Widows had to wait for the law to change before they could apply.";
+    const filingDeck = document.createElement("p");
+    filingDeck.className = "plot-chart-deck";
+    filingDeck.textContent = `In ${matched} pension files with all three dates, half the certificates were issued within about five months of filing.`;
+    filingCopy.append(filingHeading, filingDeck);
     const benefitFooter = document.createElement("div");
     benefitFooter.className = "plot-chart-footer";
     benefitFooter.setAttribute("aria-hidden", "true");
@@ -262,7 +270,6 @@
           <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven widows</span>
           <span>Shorter gaps <span class="plot-benefit-legend-colors" aria-hidden="true"></span> Longer gaps</span>
         </div>
-        <p class="plot-chart-count">${total} pension files</p>
       </div>`;
     let activePeriod;
     function hidePeriodSummary() {
@@ -361,7 +368,7 @@
     highlight.hidden = true;
     const chartHeader = document.createElement("div");
     chartHeader.className = "plot-chart-header";
-    chartHeader.append(benefitCopy, filingHeading);
+    chartHeader.append(benefitCopy, filingCopy);
     const measureGuide = story.querySelector(".claim-chart-scene .story-measure-guide");
     if (measureGuide) {
       measureGuide.classList.add("plot-measure-guide");
@@ -881,8 +888,8 @@
       }
       benefitCopy.style.opacity = benefitAxes;
       benefitCopy.setAttribute("aria-hidden", String(benefitAxes < 0.01));
-      filingHeading.style.opacity = filingCopyOpacity;
-      filingHeading.setAttribute("aria-hidden", String(filingCopyOpacity < 0.01));
+      filingCopy.style.opacity = filingCopyOpacity;
+      filingCopy.setAttribute("aria-hidden", String(filingCopyOpacity < 0.01));
       benefitFooter.style.opacity = benefitAxes;
       benefitFooter.setAttribute("aria-hidden", String(benefitAxes < 0.01));
       filingFooter.style.opacity = filingAxes;
