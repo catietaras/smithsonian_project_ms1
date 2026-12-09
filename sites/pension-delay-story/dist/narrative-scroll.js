@@ -1,14 +1,9 @@
-const scrollChapters = [...document.querySelectorAll("[data-scroll-chapter]")].map((element) => ({
+const scrollChapters = [...document.querySelectorAll("[data-scroll-chapter]:not(.seven-story [data-scroll-chapter])")].map((element) => ({
   element,
   revealInOrder: element.hasAttribute("data-scroll-reveal"),
   steps: [...element.querySelectorAll("[data-scroll-step]")],
   panels: [...element.querySelectorAll("[data-scroll-panel]")],
-  tabs: element.dataset.scrollTabs
-    ? new Map([...document.getElementById(element.dataset.scrollTabs).querySelectorAll("[role='tab']")]
-      .map((tab) => [tab.getAttribute("aria-controls"), tab]))
-    : null,
 }));
-const scrollTabPlayback = window.matchMedia("(min-height: 610px) and (prefers-reduced-motion: no-preference)");
 
 const widowThreadKey = document.querySelector(".widow-thread-key");
 const widowRails = document.querySelector(".widow-thread-rails");
@@ -24,7 +19,7 @@ document.documentElement.classList.toggle("timeline-visual-preview", visualSampl
 document.documentElement.classList.toggle("editorial-scroll-preview", editorialMode);
 document.documentElement.classList.toggle("editorial-timeline-preview", editorialTimeline);
 document.documentElement.classList.toggle("claim-dates-preview", claimDates);
-if (widowThreadKey && widowTimeline) {
+if (widowThreadKey && widowTimeline && !widowTimeline.classList.contains("seven-story")) {
   const followEntries = new Map(
     [...widowThreadKey.querySelectorAll("[data-follow-claim]")].map((entry) => [entry.dataset.widowThread, entry]),
   );
@@ -448,21 +443,11 @@ if (widowThreadKey && widowTimeline) {
 
 function updateScrollChapters() {
   const readingLine = window.innerHeight * 0.54;
-  for (const { element, steps, panels, revealInOrder, tabs } of scrollChapters) {
+  for (const { element, steps, panels, revealInOrder } of scrollChapters) {
     const reached = steps.findLast((step) => step.getBoundingClientRect().top <= readingLine);
-    if (tabs && (!scrollTabPlayback.matches || !reached || element.getBoundingClientRect().bottom < readingLine)) {
-      continue;
-    }
     const current = reached ?? steps[0];
     const key = current.dataset.scrollStep;
     if (element.dataset.scrollActive === key) continue;
-    if (tabs?.has(key)) {
-      const focusedPanel = document.activeElement?.closest("[role='tabpanel']");
-      if (focusedPanel && element.contains(focusedPanel)) continue;
-      // Reuse the year selector and keep manual selections until the next scroll beat.
-      const tab = tabs.get(key);
-      if (tab.getAttribute("aria-selected") !== "true") tab.click();
-    }
     element.dataset.scrollActive = key;
     if (revealInOrder) {
       for (const step of steps) {
@@ -487,15 +472,13 @@ function queueScrollChapterUpdate() {
 }
 
 if (scrollChapters.length) {
-  for (const { element, tabs } of scrollChapters) {
+  for (const { element } of scrollChapters) {
     const enhancement = element.querySelector("[data-scroll-enhancement]");
     if (enhancement) enhancement.hidden = false;
     element.classList.add("scroll-ready");
-    if (tabs) element.addEventListener("focusout", queueScrollChapterUpdate);
   }
   updateScrollChapters();
   window.addEventListener("scroll", queueScrollChapterUpdate, { passive: true });
   window.addEventListener("resize", queueScrollChapterUpdate);
   window.addEventListener("pageshow", queueScrollChapterUpdate);
-  scrollTabPlayback.addEventListener("change", queueScrollChapterUpdate);
 }

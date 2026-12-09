@@ -1,0 +1,524 @@
+.plot-opening-view .claim-chart-scene,
+.plot-opening-view #application-comparison > .application-waits {
+  display: none;
+}
+
+.plot-opening-view .seven-story .seven-event.seven-introduction {
+  min-height: 3.3rem;
+}
+
+.plot-opening-view #noah-damon-first-service {
+  grid-template-rows: auto;
+}
+
+.plot-opening-view #noah-damon-first-service > :is(.seven-marker, .seven-threads) {
+  position: absolute;
+  grid-area: auto;
+  inset: 0 auto 0 0;
+  width: var(--thread-field);
+}
+
+.plot-story-title {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(2.5rem, 8svh, 7rem);
+  padding-inline: var(--story-heading-inset);
+  border-bottom: 1px solid var(--story-border);
+  background: var(--story-paper-grain) var(--sheet);
+  color: var(--story-ink);
+}
+
+.plot-story-heading h1 {
+  max-width: 22ch;
+  margin: 0;
+  font: 500 clamp(2.5rem, 7.2vw, 7.25rem)/0.98 var(--serif, Georgia);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  color: var(--story-heading);
+}
+
+.plot-story-heading .story-title-question {
+  max-width: 49ch;
+  margin: clamp(1rem, 3svh, 2rem) 0 0;
+  font: 500 clamp(1.05rem, 2vw, 1.4rem)/1.45 var(--sans, system-ui);
+}
+
+.plot-chart-header {
+  position: absolute;
+  inset: 1rem var(--story-heading-inset) auto;
+  display: grid;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.plot-chart-header > .plot-chart-heading {
+  position: static;
+  grid-area: 1 / 1;
+}
+
+.plot-chart-header .plot-measure-guide {
+  --rule: var(--story-border);
+  --muted-ink: var(--story-label);
+  --measure-color: var(--story-heading);
+  width: min(100%, 26rem);
+  margin: 0;
+  background: transparent;
+  color: var(--measure-color);
+  opacity: 0;
+}
+
+.plot-opening[data-stage="filing"] .plot-chart-header .plot-measure-guide {
+  --measure-color: var(--story-navy);
+}
+
+.plot-measure-guide[aria-hidden="true"] { visibility: hidden; }
+
+.plot-measure-guide .claim-date-milestones { margin: 0; }
+
+.plot-measure-guide .claim-date-milestones::before {
+  inset-inline: calc(100% / 6);
+  height: 1px;
+  border: 0;
+  background: var(--measure-color);
+}
+
+.plot-opening[data-stage="filing"] .plot-measure-guide .claim-date-milestones::before {
+  background: linear-gradient(to right, var(--rule) 0 50%, var(--measure-color) 50%);
+}
+
+.plot-measure-guide .claim-date-milestones li {
+  padding-inline: 0.2rem;
+  text-align: center;
+}
+
+.plot-measure-guide .claim-date-milestones li::before {
+  margin-inline: auto;
+  background: var(--measure-color);
+  box-shadow: 0 0 0 2px var(--sheet);
+}
+
+.plot-opening[data-stage="benefit"] .plot-measure-guide li:nth-child(2),
+.plot-opening[data-stage="filing"] .plot-measure-guide li:first-child {
+  color: var(--story-label);
+}
+
+.plot-opening[data-stage="benefit"] .plot-measure-guide li:nth-child(2)::before,
+.plot-opening[data-stage="filing"] .plot-measure-guide li:first-child::before {
+  border: 1px solid var(--story-law);
+  background: var(--sheet);
+}
+
+.plot-measure-guide .claim-date-milestones strong {
+  font: 650 clamp(0.68rem, 1.2vw, 0.8rem)/1.25 var(--sans);
+}
+
+.plot-measure-guide .claim-date-milestones span {
+  font: 400 clamp(0.72rem, 1.15vw, 0.85rem)/1.2 var(--serif, Georgia);
+}
+
+@media (min-width: 980px) {
+  .plot-chart-header {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 31%);
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-height: 460px) {
+  .plot-measure-guide .claim-date-milestones span { display: none; }
+}
+
+.plot-opening {
+  position: relative;
+  height: calc(100svh + 295svh * var(--plot-scroll-scale, 1));
+  background: var(--sheet);
+}
+
+.plot-opening-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--story-paper-grain) var(--sheet);
+  color: var(--story-ink);
+  isolation: isolate;
+}
+
+.plot-opening canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.plot-handoff-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.plot-introduction {
+  --plot-roster-inset: clamp(1rem, 5vw, 6rem);
+  position: absolute;
+  inset-inline: var(--plot-roster-inset);
+  bottom: clamp(1.5rem, 6svh, 4rem);
+  pointer-events: none;
+}
+
+.plot-introduction[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.plot-roster {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.8rem clamp(0.55rem, 1.4vw, 1.35rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  isolation: isolate;
+  pointer-events: auto;
+}
+
+.plot-roster::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.75rem -0.65rem;
+  background: color-mix(in srgb, var(--story-surface) 95%, transparent);
+  filter: blur(1rem);
+  content: "";
+}
+
+.plot-roster-dot {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.plot-roster h2 {
+  margin: 0 0 0.3rem;
+  color: var(--widow-color);
+  font: 650 clamp(1rem, 1.55vw, 1.48rem)/1.08 var(--serif, Georgia);
+  letter-spacing: -0.02em;
+}
+
+.plot-roster p {
+  margin: 0;
+  color: var(--story-ink);
+  font: 500 clamp(0.76rem, 1.08vw, 0.91rem)/1.36 var(--sans, system-ui);
+}
+
+@media (max-width: 940px) {
+  .plot-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .plot-introduction { bottom: 1rem; }
+  .plot-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plot-roster-dot { margin-bottom: 0.08rem; }
+}
+
+@media (max-width: 600px) and (max-height: 740px) {
+  .plot-introduction > .plot-introduction-heading { font-size: clamp(1.55rem, 6vw, 2rem); }
+  .plot-roster { gap: 0.5rem 0.65rem; }
+  .plot-roster p { font-size: 0.72rem; }
+  color: var(--story-heading);
+}
+
+.plot-introduction-heading {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 clamp(1.5rem, 3.2vw, 2.75rem);
+  margin-inline-start: max(
+    calc(var(--story-margin) - var(--plot-roster-inset)),
+    calc((100% - var(--story-column)) / 2)
+  );
+  color: var(--story-ink);
+  font: 500 clamp(2rem, 4.7vw, 4.5rem)/0.98 var(--serif, Georgia);
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 4px var(--story-surface), 0 1px 7px var(--story-surface);
+}
+
+.plot-chart-heading,
+.plot-transition-heading {
+  position: absolute;
+  top: 1rem;
+  inset-inline: var(--story-heading-inset);
+  max-inline-size: 52ch;
+  margin: 0;
+  color: var(--story-heading);
+  font: 500 clamp(1.25rem, 2.6vw, 2.2rem)/1.1 var(--serif, Georgia);
+  letter-spacing: -0.025em;
+  text-align: left;
+  pointer-events: none;
+}
+
+.plot-transition-heading {
+  opacity: 0;
+}
+
+.plot-chart-heading[aria-hidden="true"],
+.plot-chart-footer[aria-hidden="true"],
+.plot-chart-footer[aria-hidden="false"] ~ .plot-opening-scroll-cue {
+  visibility: hidden;
+}
+
+.plot-chart-footer {
+  position: absolute;
+  bottom: 0.7rem;
+  color: var(--story-label);
+  font: 500 0.75rem/1.25 var(--sans, system-ui);
+  pointer-events: none;
+}
+
+.plot-chart-footer p {
+  margin: 0;
+}
+
+.plot-periods {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  pointer-events: auto;
+}
+
+.plot-periods button {
+  min-height: 1.9rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--story-navy);
+  cursor: pointer;
+  font: 500 0.75rem/1.2 var(--sans, system-ui);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.22em;
+}
+
+.plot-periods button[aria-expanded="true"] {
+  background: var(--story-selection);
+  text-decoration-style: solid;
+}
+
+.plot-periods button:focus-visible {
+  outline: 2px solid var(--story-navy);
+  outline-offset: -2px;
+}
+
+.plot-period-summary {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  width: min(19rem, 100%);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--story-border);
+  background: var(--story-surface);
+  color: var(--story-ink);
+  box-shadow: 0 5px 16px rgb(34 31 28 / 12%);
+  font: 500 0.85rem/1.4 var(--sans, system-ui);
+}
+
+@media (max-width: 619px) {
+  .plot-periods button { font-size: 0.625rem; }
+}
+
+.plot-chart-period-label {
+  padding-top: 0.4rem;
+  text-align: center;
+  color: var(--story-navy);
+}
+
+.plot-filing-footer-details {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 0 0.65rem;
+}
+
+.plot-filing-footer-details .plot-chart-period-label {
+  grid-column: 2;
+}
+
+@media (max-width: 520px) {
+  .plot-filing-footer-details {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.plot-benefit-footer-details {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1.25rem;
+  padding-top: 0.25rem;
+}
+
+.plot-benefit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  color: var(--story-ink);
+  font: 600 0.875rem/1.25 var(--sans, system-ui);
+}
+
+.plot-benefit-legend > span,
+.plot-benefit-legend-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.plot-benefit-legend-colors {
+  gap: 0.25rem;
+}
+
+.plot-benefit-legend-ring,
+.plot-benefit-legend-colors i {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+
+.plot-benefit-legend-ring {
+  box-sizing: border-box;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--story-heading);
+  background: var(--sheet);
+}
+
+.plot-chart-footer .plot-chart-count {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 440px) {
+  .plot-benefit-legend {
+    flex-basis: 100%;
+    gap: 0.4rem 0.8rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.plot-opening-view .plot-anchor-in-flight::before {
+  visibility: hidden;
+}
+
+.plot-open-tooltip {
+  position: absolute;
+  z-index: 2;
+  width: min(18rem, calc(100% - 3.5rem));
+}
+
+.plot-open-tooltip[hidden],
+.plot-open-highlight[hidden] {
+  display: none;
+}
+
+.plot-open-close {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.35rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--story-label);
+  font: 500 1.25rem/1 var(--sans, system-ui);
+  cursor: pointer;
+}
+
+.plot-open-close:is(:hover, :focus-visible) {
+  background: var(--story-selection);
+  color: var(--story-ink);
+}
+
+.plot-open-tooltip:has(.plot-open-close:not([hidden])) > strong {
+  padding-inline-end: 1.5rem;
+}
+
+.plot-open-tooltip strong {
+  display: block;
+  color: var(--story-ink);
+  font: 650 1.02rem/1.15 var(--serif, Georgia);
+}
+
+.plot-open-tooltip dl {
+  display: grid;
+  margin: 0.55rem 0;
+  border-top: 1px solid var(--story-border);
+}
+
+.plot-open-tooltip dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 52%);
+  padding-block: 0.24rem;
+  border-bottom: 1px solid var(--story-grid);
+  align-items: baseline;
+}
+
+.plot-open-tooltip dt {
+  color: var(--story-label);
+  padding-inline-end: 0.45rem;
+}
+
+.plot-open-tooltip dd {
+  margin: 0;
+  border-inline-start: 1px solid var(--story-grid);
+  padding-inline-start: 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot-open-rank-note {
+  margin: 0.55rem 0 0;
+  color: var(--story-label);
+}
+
+.plot-open-percentile {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--story-ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot-open-highlight {
+  position: absolute;
+  z-index: 1;
+  width: 0.8rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid currentColor;
+  box-shadow: 0 0 0 1px var(--story-surface);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.plot-opening-anchor {
+  position: absolute;
+  top: var(--spot);
+}
+
+.plot-opening-scroll-cue {
+  position: absolute;
+  bottom: 0.65rem;
+  right: clamp(1rem, 4vw, 4rem);
+  color: var(--story-label);
+  font: 600 0.78rem/1.2 var(--sans, system-ui);
+}
+
+@media (max-width: 550px) {
+  .plot-opening-scroll-cue { display: none; }
+}
