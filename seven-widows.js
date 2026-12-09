@@ -82,7 +82,7 @@
     "oakley-second-award": "Catharine received a second pension for William Oakley’s service. Officials deducted what she’d already been paid for the years the two awards overlapped.",
     "rebecca-revision": "New service records raised Rebecca’s pension to $480 a year for the same period. The correction came 39 years after she died. The file gives no payment date for her heirs.",
     "esther-1905": "Congress passed a law just for Esther. Her pension doubled from $12 to $24 a month.",
-    "esther-1906": "The seven widow pension stories span 131 years, from the day Esther’s future husband began serving to the day she died at 92.",
+    "esther-1906": "Esther Damon died at 92.",
   };
   const storyNotes = {
     "mccullar-marriage": "Chloe and William married after he said he’d finished serving.",

@@ -109,12 +109,14 @@
   box-shadow: 0 0 0 2px var(--sheet);
 }
 
-.plot-opening[data-stage="benefit"] .plot-measure-guide li:nth-child(2),
+.plot-opening[data-stage="benefit"] .plot-measure-guide li:nth-child(2) {
+  visibility: hidden;
+}
+
 .plot-opening[data-stage="filing"] .plot-measure-guide li:first-child {
   color: var(--story-label);
 }
 
-.plot-opening[data-stage="benefit"] .plot-measure-guide li:nth-child(2)::before,
 .plot-opening[data-stage="filing"] .plot-measure-guide li:first-child::before {
   border: 1px solid var(--story-law);
   background: var(--sheet);
