@@ -44,6 +44,102 @@
   font: 500 clamp(1.05rem, 2vw, 1.4rem)/1.45 var(--sans, system-ui);
 }
 
+.plot-chart-header {
+  position: absolute;
+  inset: 1rem var(--story-heading-inset) auto;
+  display: grid;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.plot-chart-header > :is(.plot-chart-heading, .plot-chart-copy) {
+  grid-area: 1 / 1;
+}
+
+.plot-chart-header .plot-chart-heading { position: static; }
+
+.plot-chart-copy .plot-chart-heading { text-wrap: balance; }
+
+.plot-chart-deck {
+  max-inline-size: 76ch;
+  margin: 0.4rem 0 0;
+  color: var(--story-label);
+  font: 400 clamp(0.9rem, 1.4vw, 1.08rem)/1.35 var(--serif, Georgia);
+  text-wrap: pretty;
+}
+
+.plot-chart-header .plot-measure-guide {
+  --rule: var(--story-border);
+  --muted-ink: var(--story-label);
+  --measure-color: var(--story-heading);
+  width: min(100%, 26rem);
+  margin: 0;
+  background: transparent;
+  color: var(--measure-color);
+  opacity: 0;
+}
+
+.plot-opening[data-stage="filing"] .plot-chart-header .plot-measure-guide {
+  --measure-color: var(--story-navy);
+}
+
+.plot-measure-guide[aria-hidden="true"] { visibility: hidden; }
+
+.plot-measure-guide .claim-date-milestones { margin: 0; }
+
+.plot-measure-guide .claim-date-milestones::before {
+  inset-inline: calc(100% / 6);
+  height: 1px;
+  border: 0;
+  background: var(--measure-color);
+}
+
+.plot-opening[data-stage="filing"] .plot-measure-guide .claim-date-milestones::before {
+  background: linear-gradient(to right, var(--rule) 0 50%, var(--measure-color) 50%);
+}
+
+.plot-measure-guide .claim-date-milestones li {
+  padding-inline: 0.2rem;
+  text-align: center;
+}
+
+.plot-measure-guide .claim-date-milestones li::before {
+  margin-inline: auto;
+  background: var(--measure-color);
+  box-shadow: 0 0 0 2px var(--sheet);
+}
+
+.plot-opening[data-stage="benefit"] .plot-measure-guide li:nth-child(2),
+.plot-opening[data-stage="filing"] .plot-measure-guide li:first-child {
+  color: var(--story-label);
+}
+
+.plot-opening[data-stage="benefit"] .plot-measure-guide li:nth-child(2)::before,
+.plot-opening[data-stage="filing"] .plot-measure-guide li:first-child::before {
+  border: 1px solid var(--story-law);
+  background: var(--sheet);
+}
+
+.plot-measure-guide .claim-date-milestones strong {
+  font: 650 clamp(0.68rem, 1.2vw, 0.8rem)/1.25 var(--sans);
+}
+
+.plot-measure-guide .claim-date-milestones span {
+  font: 400 clamp(0.72rem, 1.15vw, 0.85rem)/1.2 var(--serif, Georgia);
+}
+
+@media (min-width: 980px) {
+  .plot-chart-header {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 31%);
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-height: 460px) {
+  .plot-measure-guide .claim-date-milestones span { display: none; }
+}
+
 .plot-opening {
   position: relative;
   height: calc(100svh + 295svh * var(--plot-scroll-scale, 1));
@@ -158,8 +254,7 @@
   text-shadow: 0 0 4px var(--story-surface), 0 1px 7px var(--story-surface);
 }
 
-.plot-chart-heading,
-.plot-transition-heading {
+.plot-chart-heading {
   position: absolute;
   top: 1rem;
   inset-inline: var(--story-heading-inset);
@@ -172,11 +267,19 @@
   pointer-events: none;
 }
 
-.plot-transition-heading {
+.seven-timeline-title.plot-transition-heading {
+  position: relative;
+  z-index: 2;
+  max-inline-size: 52ch;
+  transform: translateY(var(--timeline-heading-offset, 0px));
+  font: 500 clamp(1.25rem, 2.6vw, 2.2rem)/1.1 var(--serif, Georgia);
+  letter-spacing: -0.025em;
   opacity: 0;
+  pointer-events: none;
 }
 
 .plot-chart-heading[aria-hidden="true"],
+.plot-chart-copy[aria-hidden="true"],
 .plot-chart-footer[aria-hidden="true"],
 .plot-chart-footer[aria-hidden="false"] ~ .plot-opening-scroll-cue {
   visibility: hidden;

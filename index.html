@@ -8,13 +8,13 @@
     <link rel="stylesheet" href="./styles.css?v=97" />
     <link rel="stylesheet" href="./widow-comparison.css?v=25" />
     <link rel="stylesheet" href="./narrative.css?v=85" />
-    <link rel="stylesheet" href="./seven-widows.css?v=77" />
+    <link rel="stylesheet" href="./seven-widows.css?v=81" />
     <script src="./gap-screened.js?v=3" defer></script>
     <script src="./app.js?v=62" defer></script>
-    <script src="./seven-widows.js?v=68" defer></script>
+    <script src="./seven-widows.js?v=74" defer></script>
     <script src="./narrative-scroll.js?v=26" defer></script>
     <script src="./application-comparison.js?v=12" defer></script>
-    <script src="./plot-opening.js?v=88" defer></script>
+    <script src="./plot-opening.js?v=106" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#findings">Skip to findings</a>
@@ -82,22 +82,9 @@
       <div class="section story-prologue" data-scroll-chapter data-scroll-reveal>
         <div class="story-opening">
           <div class="story-opening-lead" id="story-start">
-            <template id="seven-timeline-key">
-              <aside class="seven-timeline-key" aria-labelledby="seven-timeline-key-title">
-                <h2 id="seven-timeline-key-title">The seven widow pension stories span 131 years.</h2>
-                <ul class="seven-key-items" role="list">
-                  <li><span class="seven-key-mark" aria-hidden="true"><span class="seven-key-symbol"></span></span>Widow</li>
-                  <li class="seven-key-line"><span class="seven-key-mark" aria-hidden="true"><svg viewBox="0 0 56 16" data-widow-thread="esther"><path d="M1 8H55" /></svg></span>One widow’s story</li>
-                  <li class="seven-key-line"><span class="seven-key-mark" aria-hidden="true"><span class="seven-history-band"></span></span>Historical event</li>
-                  <li><span class="seven-key-mark" aria-hidden="true"><span class="seven-key-symbol" data-event-symbol="story"></span></span>Event in her story</li>
-                  <li class="seven-key-line"><span class="seven-key-mark" aria-hidden="true"><svg viewBox="0 0 56 16"><path d="M1 9.5C9 6 14 6 20 8S29 6 35 7S43 9.5 48 8S53 7.5 55 8.5" /></svg></span>Change in pension laws</li>
-                  <li><span class="seven-key-mark" aria-hidden="true"><svg class="seven-key-symbol seven-benefit-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14.5 13.5H1.5Z" /></svg></span>Benefits began to count</li>
-                  <li class="seven-key-line"><span class="seven-key-mark" aria-hidden="true"><svg viewBox="0 0 56 16" data-widow-thread="pamela"><path d="M1 8H14C20 8 17 3 23 3S25 13 31 13 36 8 42 8H55" /></svg></span>Obstacle in the pension process</li>
-                  <li><span class="seven-key-mark" aria-hidden="true"><span class="seven-key-symbol" data-event-symbol="filing"></span></span>Claim filed</li>
-                  <li><span class="seven-key-mark" aria-hidden="true"><span class="seven-key-symbol" data-event-symbol="certificate"></span></span>Certificate issued</li>
-                  <li class="seven-key-line"><span class="seven-key-mark" aria-hidden="true"><svg viewBox="0 0 56 16" data-widow-thread="rebecca"><path d="M1 8H55" stroke-dasharray="4 6" /></svg></span>Pension record continues after death</li>
-                </ul>
-              </aside>
+            <h2 id="seven-timeline-title" class="seven-timeline-title" hidden>The seven widow pension stories span 131 years.</h2>
+            <template id="seven-benefit-symbol">
+              <svg class="seven-benefit-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14.5 13.5H1.5Z" /></svg>
             </template>
             <article class="opening-beat chronology-beat chronology-story-date chronology-context" id="noah-damon-first-service" data-widow-thread="esther" data-historical-event="April 19, 1775 · Battles of Lexington and Concord">
               <time class="chronology-year" datetime="1775-04-19"><span class="chronology-year-label">1775</span></time>
@@ -466,8 +453,8 @@
               <div>
                 <h4><span class="story-date-label"><span data-standard-date-copy>March 14–Aug. 1</span><span data-claim-date-copy>Aug. 1</span></span> <span data-standard-date-copy>Dinah’s claim in two numbers</span><span data-claim-date-copy>Dinah’s certificate is issued</span></h4>
                 <dl class="chronology-wait-comparison" data-timeline-waits>
-                  <div><dt>Benefit start to certificate</dt><dd><strong data-right-duration="6 years, 4 months, 28 days">6.41 years</strong></dd></div>
-                  <div><dt>Filing to certificate</dt><dd><strong data-right-duration="4 months, 18 days">140 days</strong></dd></div>
+                  <div><dt data-right-label="Benefit start → certificate">Benefit start to certificate</dt><dd><strong data-right-duration="6 years, 4 months, 28 days">6.41 years</strong></dd></div>
+                  <div><dt data-right-label="Filing → certificate">Filing to certificate</dt><dd><strong data-right-duration="4 months, 18 days">140 days</strong></dd></div>
                 </dl>
                 <p>Dinah’s wait was slightly shorter than the <a href="#application-comparison">146-day median</a>. Her $105-a-year award counted back to 1831. <a href="https://huggingface.co/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/resolve/main/media/pdfs/111440514-111450518/111446541.pdf#page=2" target="_blank" rel="noopener noreferrer">Dinah’s certificate</a></p>
                 <div class="timeline-source-pages">
