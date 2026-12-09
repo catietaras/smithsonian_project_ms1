@@ -29,16 +29,16 @@
     return label;
   }
 
-  function labelInline(copy, date, kind) {
+  function labelInline(copy, kind, thread) {
     const year = copy.querySelector(":scope > .seven-year");
     const metadata = year ?? document.createElement("span");
     if (!year) {
       metadata.className = "seven-year";
-      metadata.textContent = date;
+      metadata.classList.add("seven-type-only");
       copy.prepend(metadata);
     }
     metadata.classList.add("seven-inline-meta");
-    metadata.append(" ", eventLabel(kind));
+    metadata.append(" ", eventLabel(kind, thread));
   }
   const profiles = new Map(
     [...document.getElementById("seven-introductions").content.children]
@@ -426,7 +426,8 @@
     if (historyLabel) {
       const label = document.createElement("div");
       label.className = "seven-history-heading";
-      label.textContent = historyLabel;
+      const [date, eventTitle] = historyLabel.split(" · ", 2);
+      label.append(date, " ", eventLabel("history"), " · ", eventTitle);
       row.append(label);
     }
 
@@ -464,6 +465,13 @@
       copy.append(narrative);
       if (sentence) row.classList.add("seven-beat");
     }
+    const symbol = historical ? "history" : eventSymbol(row.id);
+    const widowMarker = index === spans[track]?.[0] || index === deathPositions[thread];
+    const kind = lawLabel ? "law" : widowMarker && !historical ? "widow" : symbol;
+    const labelThread = thread ?? (marked.length === 1 ? marked[0] : undefined);
+    const obstacle = row.querySelector(".seven-threads .seven-claim-obstacle");
+    const continuation = thread && row.querySelector(`.seven-threads .seven-file-after[data-widow-thread="${thread}"]`);
+
     if (copy.childElementCount) {
       const date = repeatsYear ? shortDate : recordDate;
       if (date && !year.closest(".seven-profile") && !inlineDates) {
@@ -472,15 +480,17 @@
         year.removeAttribute("aria-hidden");
         copy.prepend(year);
       }
+      // A bend or dashed thread identifies the main story beat when no milestone symbol applies.
+      if (kind === "story" && obstacle) {
+        labelInline(copy, "obstacle", obstacle.dataset.widowThread);
+      } else if (kind === "story" && continuation) {
+        labelInline(copy, "continuation", thread);
+      } else {
+        labelInline(copy, kind, labelThread);
+      }
       row.append(copy);
     }
-    const symbol = historical ? "history" : eventSymbol(row.id);
-    const widowMarker = index === spans[track]?.[0] || index === deathPositions[thread];
-    const kind = lawLabel ? "law" : widowMarker && !historical ? "widow" : symbol;
-    if (row.id === "war-ends") {
-      labelInline(copy, recordDate, kind);
-      return;
-    }
+    if (row.id === "war-ends") return;
 
     let hoverExit;
     const keepOpen = () => window.clearTimeout(hoverExit);
@@ -496,12 +506,9 @@
     const right = dotPositions.at(-1) ?? left;
     trigger.type = "button";
     trigger.dataset.eventSymbol = widowMarker ? "widow" : symbol;
-    const labelThread = thread ?? (marked.length === 1 ? marked[0] : undefined);
     recordYear.append(" ", eventLabel(kind, labelThread));
     if (widowMarker && historical) recordYear.append(" ", eventLabel("widow", thread));
-    const obstacle = row.querySelector(".seven-threads .seven-claim-obstacle");
     if (obstacle) recordYear.append(" ", eventLabel("obstacle", obstacle.dataset.widowThread));
-    const continuation = thread && row.querySelector(`.seven-threads .seven-file-after[data-widow-thread="${thread}"]`);
     if (continuation) recordYear.append(" ", eventLabel("continuation", thread));
     trigger.setAttribute("aria-label", `${recordDate} · ${notesOnly ? lawLabel ?? title : title}`);
     trigger.setAttribute("aria-expanded", "false");
@@ -539,7 +546,6 @@
     const containsRecord = (target) => trigger.contains(target) || panel.contains(target);
     const record = { button: trigger, panel, contains: containsRecord, x: `${(left + right) / 2}%`, pinned: false };
     event.record = record;
-    event.inlineLabel = () => labelInline(copy, recordDate, kind);
     trigger.addEventListener("pointerenter", (pointer) => {
       if (pointer.pointerType !== "mouse") return;
       keepOpen();
@@ -608,7 +614,6 @@
     if (button?.matches(".seven-context-trigger") && !panel.querySelector("p:not(.seven-record-year), img, details, a[href]")) {
       button.replaceWith(button.textContent);
       panel.remove();
-      event.inlineLabel();
       delete event.record;
     }
   });

@@ -453,6 +453,7 @@
 }
 
 .seven-inline-meta { line-height: 1.4; }
+.seven-type-only > .seven-event-type::before { content: none; }
 
 .seven-record .widow-thread-start::before {
   display: none;
