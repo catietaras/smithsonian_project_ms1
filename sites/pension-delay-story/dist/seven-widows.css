@@ -25,7 +25,10 @@
   --story-column: 1100px;
   --seven-copy-inset: clamp(0.85rem, 2.5vw, 2rem);
   --seven-copy-gap: 0.55rem;
-  --seven-note-font: 500 clamp(0.9rem, 1.25vw, 1.02rem)/1.45 var(--sans);
+  --timeline-date-font: 650 0.78rem/1.25 var(--sans);
+  --timeline-headline-font: 500 clamp(1.35rem, 2.35vw, 2rem)/1.18 var(--serif, Georgia);
+  --timeline-support-font: 400 clamp(1rem, 1.45vw, 1.15rem)/1.48 var(--serif, Georgia);
+  --seven-note-font: var(--timeline-support-font);
   --story-margin: clamp(1.15rem, 5vw, 5.5rem);
   --story-heading-inset: max(var(--story-margin), calc((100% - var(--story-column)) / 2));
   --timeline-anchor-offset: 1.2rem;
@@ -60,58 +63,56 @@
   display: none;
 }
 
-.seven-timeline-key {
-  max-width: 44rem;
-  padding: 0.85rem 0 1rem;
-  color: var(--story-label);
-  font: 500 0.8rem/1.35 var(--sans);
-}
-
-.seven-timeline-key h2 {
+.seven-timeline-title {
   margin: 0;
+  padding-block: 0.85rem 1rem;
   color: var(--story-heading);
   font: 500 clamp(1.35rem, 2vw, 1.6rem)/1.15 var(--serif, Georgia);
 }
 
-.seven-key-items {
+.seven-law-caption {
+  position: fixed;
+  z-index: 3;
+  inset-block-start: 0;
+  inset-inline: var(--story-heading-inset);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
-  gap: 0.3rem 0.85rem;
-  margin: 0.5rem 0 0;
-  padding: 0.5rem 0 0;
-  border-top: 1px solid var(--story-border);
-  list-style: none;
+  grid-template-columns: var(--thread-field) minmax(0, 1fr);
+  pointer-events: none;
+  visibility: hidden;
 }
 
-@media (min-width: 760px) {
-  .seven-key-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.seven-law-caption[data-active] { visibility: visible; }
 
-.seven-key-items > li {
+.seven-law-caption > a {
+  grid-column: 2;
   display: grid;
-  grid-template-columns: clamp(1.75rem, 5vw, 3.5rem) minmax(0, 1fr);
-  align-items: start;
-  gap: 0.4rem;
+  gap: 0.15rem;
+  align-self: start;
+  justify-self: start;
+  max-inline-size: calc(100% - var(--seven-copy-inset));
+  margin-inline-start: var(--seven-copy-inset);
+  padding: 0.55rem 0.6rem 0.35rem 0;
+  border-bottom: 1px solid var(--story-border);
+  background: var(--sheet);
+  color: var(--story-heading);
+  text-decoration: none;
 }
 
-.seven-key-mark {
-  display: grid;
-  place-items: center;
-  height: 1.35em;
+.seven-law-caption[data-active] > a { pointer-events: auto; }
+
+.seven-law-caption > a:is(:hover, :focus-visible) .seven-law-caption-name {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-.seven-key-mark > .seven-history-band {
-  width: 100%;
+.seven-law-caption-year {
+  color: var(--story-label);
+  font: var(--timeline-date-font);
+  font-variant-numeric: tabular-nums;
 }
 
-.seven-key-line svg {
-  display: block;
-  width: 100%;
-  fill: none;
-  stroke: var(--widow-color, var(--story-law));
-  stroke-width: 2;
-  stroke-linecap: round;
+.seven-law-caption-name {
+  font: 500 clamp(0.9rem, 1.6vw, 1.12rem)/1.25 var(--serif, Georgia);
 }
 
 .seven-story .seven-event.seven-introduction {
@@ -225,7 +226,7 @@
   justify-self: start;
   padding-inline-start: var(--seven-copy-inset);
   color: var(--story-label);
-  font: 650 0.75rem/1.2 var(--sans);
+  font: var(--timeline-date-font);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
 }
@@ -253,8 +254,7 @@
 }
 
 .seven-dot::before,
-.seven-group-dot:not(.seven-benefit-icon),
-.seven-key-symbol:not(.seven-benefit-icon) {
+.seven-group-dot:not(.seven-benefit-icon) {
   box-sizing: border-box;
   display: block;
   width: 0.67rem;
@@ -286,20 +286,19 @@
 }
 
 .seven-dot:is([data-event-symbol="story"], [data-event-symbol="filing"], [data-event-symbol="certificate"])::before,
-.seven-dot-group[data-event-symbol="story"] .seven-group-dot,
-.seven-key-symbol[data-event-symbol] {
+.seven-dot-group[data-event-symbol="story"] .seven-group-dot {
   border: 2px solid currentColor;
   background: var(--sheet);
 }
 
 .seven-dot[data-event-symbol="filing"]::before,
-.seven-key-symbol[data-event-symbol="filing"] {
+.seven-event-symbol[data-event-symbol="filing"] {
   border-radius: 1px;
   rotate: 45deg;
 }
 
 .seven-dot[data-event-symbol="certificate"]::before,
-.seven-key-symbol[data-event-symbol="certificate"] {
+.seven-event-symbol[data-event-symbol="certificate"] {
   border-radius: 1px;
 }
 
@@ -393,6 +392,69 @@
   font-variant-numeric: tabular-nums;
 }
 
+.seven-event-type {
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.seven-event-type::before {
+  margin-inline: 0.15em 0.45em;
+  content: "·" / "";
+}
+
+.seven-event-symbol {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-inline: 0 0.35rem;
+  border-radius: 50%;
+  color: var(--widow-color, var(--story-heading));
+  vertical-align: -0.04em;
+}
+
+.seven-event-symbol[data-event-symbol="widow"] { background: currentColor; }
+
+.seven-event-symbol:is([data-event-symbol="story"], [data-event-symbol="filing"], [data-event-symbol="certificate"]) {
+  border: 1.5px solid currentColor;
+}
+
+.seven-event-symbol.seven-benefit-icon {
+  width: 0.8rem;
+  height: 0.8rem;
+  vertical-align: -0.12em;
+}
+
+.seven-event-symbol:is([data-event-symbol="history"], [data-event-symbol="law"], [data-event-symbol="obstacle"], [data-event-symbol="continuation"]) {
+  width: 1rem;
+  border-radius: 0;
+  vertical-align: 0.1em;
+}
+
+.seven-event-symbol[data-event-symbol="history"] {
+  height: 0.27rem;
+  background: var(--story-history);
+}
+
+.seven-event-symbol[data-event-symbol="law"] {
+  height: 0.4rem;
+  background: var(--story-law);
+  mask: var(--story-ink-stroke);
+}
+
+.seven-event-symbol[data-event-symbol="obstacle"] {
+  height: 0.55rem;
+  background: currentColor;
+  mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M0 5H4C7 5 6 1 9 1S11 9 14 9 15 5 18 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+.seven-event-symbol[data-event-symbol="continuation"] {
+  height: 0;
+  border-top: 2px dashed currentColor;
+}
+
+.seven-inline-meta { line-height: 1.4; }
+.seven-type-only > .seven-event-type::before { content: none; }
+
 .seven-record .widow-thread-start::before {
   display: none;
 }
@@ -461,7 +523,7 @@
 }
 
 .seven-event-copy:not(:has(> .seven-year)) {
-  --seven-anchor-line: calc(clamp(1.25rem, 2.5vw, 2.5rem) * 1.2);
+  --seven-anchor-line: calc(clamp(1.35rem, 2.35vw, 2rem) * 1.18);
 }
 
 .seven-event-copy:not(:has(> .seven-year)):has(> .seven-line-note) {
@@ -469,7 +531,7 @@
 }
 
 .seven-event-copy:not(:has(> .seven-year)):has(> .seven-context-heading) {
-  --seven-anchor-line: calc(clamp(1.05rem, 2vw, 1.55rem) * 1.15);
+  --seven-anchor-line: calc(clamp(1.35rem, 2.35vw, 2rem) * 1.18);
 }
 
 .seven-event-copy:not(:has(> .seven-year)):has(.seven-wait-comparison) {
@@ -494,8 +556,8 @@
 .seven-narration > .seven-duration ~ p {
   margin: 0;
   color: var(--story-ink);
-  font: 500 clamp(1.25rem, 2.5vw, 2.5rem)/1.2 var(--serif, Georgia);
-  letter-spacing: -0.035em;
+  font: var(--timeline-headline-font);
+  letter-spacing: -0.018em;
   text-wrap: pretty;
 }
 
@@ -573,8 +635,7 @@
   mask: var(--story-ink-stroke);
 }
 
-.seven-history::before,
-.seven-history-band {
+.seven-history::before {
   height: 0.35rem;
   background: var(--story-history);
 }
@@ -584,7 +645,8 @@
   grid-row: 1;
   padding-inline-start: var(--seven-copy-inset);
   color: var(--story-label);
-  font: 650 0.85rem/1.3 var(--sans);
+  font: var(--timeline-date-font);
+  letter-spacing: 0.035em;
 }
 
 .seven-opening.seven-history > .seven-profile {
@@ -610,7 +672,8 @@
 .seven-story .seven-event-copy > .seven-context-heading {
   margin: 0;
   color: var(--story-heading);
-  font: 650 clamp(1.05rem, 2vw, 1.55rem)/1.15 var(--serif, Georgia);
+  font: var(--timeline-headline-font);
+  letter-spacing: -0.018em;
   text-wrap: pretty;
 }
 
@@ -629,8 +692,9 @@
 }
 
 .seven-context-heading + .seven-narration > p:first-child {
-  font-size: clamp(1.05rem, 1.75vw, 1.45rem);
-  letter-spacing: -0.01em;
+  color: var(--story-ink);
+  font: var(--timeline-support-font);
+  letter-spacing: 0;
 }
 
 .seven-story #esther-1906 {

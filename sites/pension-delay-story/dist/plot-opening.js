@@ -5,14 +5,16 @@
 
   const story = document.querySelector(".seven-story");
   const opening = story?.querySelector(".story-masthead .story-opening-heading");
-  const timelineHeading = story?.querySelector("#seven-timeline-key-title");
-  if (!opening || !timelineHeading) return;
+  const timelineStart = story?.querySelector("#story-start");
+  const timelineHeading = story?.querySelector("#seven-timeline-title:not([hidden])");
+  if (!opening || !timelineStart || !timelineHeading) return;
 
   const monthDays = 365.2425 / 12;
   const filingColor = "#6b6465";
   const benefitColors = ["#657e9a", "#707e5f", "#a36f80", "#a2784d"];
   const openingColorsByQuartile = new Map(quartileColors.map((color, index) => [color, benefitColors[index]]));
   const palette = getComputedStyle(story);
+  const dotGapColor = palette.getPropertyValue("--story-surface").trim();
   const axisColor = palette.getPropertyValue("--story-navy").trim();
   const gridColor = palette.getPropertyValue("--story-grid").trim();
   const benefitTicks = [0, 1, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
@@ -68,6 +70,7 @@
   const morphStart = 0.33;
   const filingHoldStart = 0.51;
   const filingHoldEnd = 0.80;
+  const filingDotScale = 1.12;
   const filingCopyEnd = 0.855;
   const handoffExtension = 0.035;
   const isolateEnd = 0.90 + handoffExtension;
@@ -185,7 +188,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=45";
+    style.href = "./plot-opening.css?v=49";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -232,20 +235,23 @@
     filingHeading.className = "plot-chart-heading";
     filingHeading.setAttribute("aria-hidden", "true");
     filingHeading.textContent = "Once widows filed for their pensions, half had an official award within about five months.";
-    const transitionHeading = document.createElement("div");
-    transitionHeading.className = "plot-transition-heading";
-    transitionHeading.setAttribute("aria-hidden", "true");
-    transitionHeading.textContent = timelineHeading.textContent;
+    timelineHeading.classList.add("plot-transition-heading");
     const introductionHeading = document.createElement("h2");
     introductionHeading.className = "plot-introduction-heading";
     introductionHeading.textContent = "Meet the seven widows";
     const introduction = document.createElement("div");
     introduction.className = "plot-introduction";
     introduction.append(introductionHeading, roster);
+    const benefitCopy = document.createElement("div");
+    benefitCopy.className = "plot-chart-copy";
+    benefitCopy.setAttribute("aria-hidden", "true");
     const benefitHeading = document.createElement("h2");
     benefitHeading.className = "plot-chart-heading";
-    benefitHeading.setAttribute("aria-hidden", "true");
-    benefitHeading.textContent = "A widow’s pension typically started about three and a half years before the government made it official.";
+    benefitHeading.textContent = "Some widows’ pensions dated back years before they could apply.";
+    const benefitDeck = document.createElement("p");
+    benefitDeck.className = "plot-chart-deck";
+    benefitDeck.textContent = "The typical pension start date was about 3½ years before officials issued the certificate.";
+    benefitCopy.append(benefitHeading, benefitDeck);
     const benefitFooter = document.createElement("div");
     benefitFooter.className = "plot-chart-footer";
     benefitFooter.setAttribute("aria-hidden", "true");
@@ -353,7 +359,17 @@
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
     highlight.hidden = true;
-    stage.append(canvas, introduction, benefitHeading, benefitFooter, filingHeading, filingFooter, transitionHeading, cue, highlight, tooltip);
+    const chartHeader = document.createElement("div");
+    chartHeader.className = "plot-chart-header";
+    chartHeader.append(benefitCopy, filingHeading);
+    const measureGuide = story.querySelector(".claim-chart-scene .story-measure-guide");
+    if (measureGuide) {
+      measureGuide.classList.add("plot-measure-guide");
+      measureGuide.querySelector(".claim-date-measures")?.remove();
+      measureGuide.setAttribute("aria-hidden", "true");
+      chartHeader.append(measureGuide);
+    }
+    stage.append(canvas, introduction, chartHeader, benefitFooter, filingFooter, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
       [0.26, "opening-benefit"], [0.56, "filing-introduction"], [0.73, "opening-filing"],
@@ -628,8 +644,9 @@
       filingFooter.style.left = `${left}px`;
       filingFooter.style.right = `${width - right}px`;
       const chartTop = Math.max(70, height * 0.14);
-      const benefitTop = Math.max(chartTop, benefitHeading.offsetTop + benefitHeading.offsetHeight + 32);
-      const filingTop = Math.max(chartTop, filingHeading.offsetTop + filingHeading.offsetHeight + 38);
+      const headerBottom = chartHeader.offsetTop + chartHeader.offsetHeight;
+      const benefitTop = Math.max(chartTop, headerBottom + 28);
+      const filingTop = Math.max(chartTop, headerBottom + 28);
       const filingBottom = filingFooter.offsetTop - 3;
       const benefitBottom = benefitFooter.offsetTop - 3;
       const column = (right - left) / periodLabels.length;
@@ -740,6 +757,26 @@
       handoffContext.stroke();
     }
 
+    function paintChartDot(person, x, y, settled, plotRadius) {
+      const fullRadius = person.ringRadius + (person.ringWidth + 3) / 2;
+      const radius = mix(fullRadius, plotRadius, settled);
+      if (settled > 0) {
+        const gap = 1.15 * settled;
+        const lineWidth = 1.1 * settled;
+        handoffContext.beginPath();
+        handoffContext.arc(x, y, radius + gap + lineWidth / 2, 0, Math.PI * 2);
+        handoffContext.fillStyle = dotGapColor;
+        handoffContext.fill();
+        handoffContext.strokeStyle = person.color;
+        handoffContext.lineWidth = lineWidth;
+        handoffContext.stroke();
+      }
+      handoffContext.beginPath();
+      handoffContext.arc(x, y, radius, 0, Math.PI * 2);
+      handoffContext.fillStyle = person.color;
+      handoffContext.fill();
+    }
+
     function clearHandoff() {
       handoffContext.clearRect(0, 0, layout.width, layout.height);
       for (const { marker } of women) {
@@ -747,9 +784,10 @@
       }
     }
 
-    function drawHandoff(isolate, scroll, entry, morph) {
-      const { width, height, featuredPoints, runway } = layout;
+    function drawHandoff(isolate, scroll, entry, morph, settled) {
+      const { width, height, featuredPoints, radius, runway } = layout;
       const stageBox = stage.getBoundingClientRect();
+      const plotRadius = morph === 0 ? radius : radius * filingDotScale;
       const start = runway * scrollFraction(0.86 + handoffExtension);
       const lockHeight = height - 40;
       const align = reduced.matches ? 0 : progressBetween(scroll, start, runway);
@@ -770,7 +808,7 @@
           }
           point.ringX = ringX;
           point.ringY = ringY;
-          paintRing(person, stageBox.left + ringX, stageBox.top + ringY);
+          paintChartDot(person, stageBox.left + ringX, stageBox.top + ringY, settled, plotRadius);
           continue;
         }
         const target = person.marker.getBoundingClientRect();
@@ -791,6 +829,20 @@
       if (!layout) return;
       const { width, height, byColor, backgroundFilingPoints, radius, runway } = layout;
       const scroll = -scene.getBoundingClientRect().top;
+      const progress = storyStep(clamp(scroll / runway));
+      const headingOpacity = reduced.matches ? 1 : progressBetween(progress, filingCopyEnd, isolateEnd);
+      let headingOffset = 0;
+      if (!reduced.matches && headingOpacity > 0) {
+        const landingTop = timelineStart.getBoundingClientRect().top;
+        const handoffStart = runway * scrollFraction(0.86 + handoffExtension);
+        const travel = progressBetween(scroll, handoffStart, runway);
+        const travelTop = travel * Math.max(0, height * 0.75 - timelineHeading.offsetHeight);
+        // Release the heading into its natural place as the timeline catches up.
+        headingOffset = Math.min(0, travelTop - landingTop);
+      }
+      timelineHeading.style.setProperty("--timeline-heading-offset", `${headingOffset}px`);
+      timelineHeading.style.opacity = headingOpacity;
+      timelineHeading.setAttribute("aria-hidden", String(headingOpacity < 0.01));
       const lastMarkerReached = women.at(-1).marker.getBoundingClientRect().top < 0;
       if (scroll < -height || (scroll > runway && lastMarkerReached)) {
         if (selectedPoint) closeTooltip();
@@ -799,13 +851,16 @@
         clearHandoff();
         return;
       }
-      const progress = storyStep(clamp(scroll / runway));
       const step = reduced.matches
         ? (progress < 0.18 ? 0 : progress < 0.4 ? 0.26 : progress < filingCopyEnd ? 0.74 : isolateEnd)
         : progress;
       const morph = progressBetween(step, morphStart, filingHoldStart);
       chartMorph = morph;
       const entry = progressBetween(step, 0.075, benefitHoldStart);
+      const benefitSettled = progressBetween(step, 0.19, benefitHoldStart) *
+        (1 - progressBetween(step, morphStart - 0.035, morphStart));
+      const filingSettled = progressBetween(step, filingHoldStart - 0.035, filingHoldStart) *
+        (1 - progressBetween(step, filingHoldEnd - 0.035, filingHoldEnd));
       const introductionOpacity = 1 - progressBetween(step, 0.075, 0.15);
       const isolate = progressBetween(step, filingHoldEnd, isolateEnd);
       // Keep ordinary dots inspectable while they are shown, including during the morph.
@@ -816,14 +871,16 @@
       featuredMeasure = nextFeatured;
       const filingReveal = progressBetween(step, 0.47, filingHoldStart);
       const filingCopyOpacity = filingReveal * (1 - progressBetween(step, filingHoldEnd, filingCopyEnd));
-      const titleArrival = timelineHeading.getBoundingClientRect().top;
-      const transitionOpacity = progressBetween(step, filingCopyEnd, isolateEnd) *
-        progressBetween(titleArrival, height, height * 1.12);
       const benefitAxes = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, 0.38, 0.46));
       const filingAxes = filingCopyOpacity;
       const benefitOpacity = mix(0.29, 0.94, entry) * (1 - morph);
-      benefitHeading.style.opacity = benefitAxes;
-      benefitHeading.setAttribute("aria-hidden", String(benefitAxes < 0.01));
+      if (measureGuide) {
+        const guideOpacity = progressBetween(step, 0.18, 0.23) * (1 - progressBetween(step, filingHoldEnd, filingCopyEnd));
+        measureGuide.style.opacity = guideOpacity;
+        measureGuide.setAttribute("aria-hidden", String(guideOpacity < 0.01));
+      }
+      benefitCopy.style.opacity = benefitAxes;
+      benefitCopy.setAttribute("aria-hidden", String(benefitAxes < 0.01));
       filingHeading.style.opacity = filingCopyOpacity;
       filingHeading.setAttribute("aria-hidden", String(filingCopyOpacity < 0.01));
       benefitFooter.style.opacity = benefitAxes;
@@ -840,18 +897,20 @@
         batchDots(unmatched, color, benefitOpacity, radius, (point) => [point.x, point.y]);
         batchDots(matched, color, benefitOpacity, radius, filingPosition);
       }
-      batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.94, radius * 1.12, filingPosition);
+      batchDots(backgroundFilingPoints, filingColor, morph * (1 - isolate) * 0.94, radius * filingDotScale, filingPosition);
 
-      drawHandoff(isolate, scroll, entry, morph);
+      drawHandoff(isolate, scroll, entry, morph, benefitSettled + filingSettled);
       if (selectedPoint) positionTooltip();
       introduction.style.opacity = introductionOpacity;
       introduction.setAttribute("aria-hidden", String(introductionOpacity < 0.01));
 
-      transitionHeading.style.opacity = transitionOpacity;
       const phase = step < 0.47 ? "benefit" : step < filingCopyEnd ? "filing" : "people";
       if (phase !== renderedPhase) {
         renderedPhase = phase;
         scene.dataset.stage = phase;
+        measureGuide?.setAttribute("aria-label", phase === "filing"
+          ? "This chart measures application date to certificate date"
+          : "This chart measures benefit start to certificate date");
         cue.textContent = {
           benefit: "Scroll to follow the dots ↓",
           filing: "Scroll to follow their claims ↓",

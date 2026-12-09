@@ -3,8 +3,43 @@
   if (options.has("preview") || ["full", "presentation"].includes(options.get("view"))) return;
 
   const story = document.querySelector(".story-chronology");
-  const key = story.querySelector("#seven-timeline-key");
-  const benefitIcon = key.content.querySelector(".seven-benefit-icon");
+  const timelineTitle = story.querySelector("#seven-timeline-title");
+  const benefitIcon = story.querySelector("#seven-benefit-symbol").content.firstElementChild;
+  const eventLabels = {
+    widow: "Widow’s story",
+    story: "Event in her story",
+    history: "Historical event",
+    law: "Change in pension laws",
+    obstacle: "Obstacle in the pension process",
+    benefit: "Benefits began to count",
+    filing: "Claim filed",
+    certificate: "Certificate issued",
+    continuation: "Pension record continues after death",
+  };
+
+  function eventLabel(kind, thread) {
+    const label = document.createElement("span");
+    label.className = "seven-event-type";
+    if (thread) label.dataset.widowThread = thread;
+    const symbol = kind === "benefit" ? benefitIcon.cloneNode(true) : document.createElement("span");
+    symbol.classList.add("seven-event-symbol");
+    symbol.dataset.eventSymbol = kind;
+    symbol.setAttribute("aria-hidden", "true");
+    label.append(symbol, eventLabels[kind]);
+    return label;
+  }
+
+  function labelInline(copy, kind, thread) {
+    const year = copy.querySelector(":scope > .seven-year");
+    const metadata = year ?? document.createElement("span");
+    if (!year) {
+      metadata.className = "seven-year";
+      metadata.classList.add("seven-type-only");
+      copy.prepend(metadata);
+    }
+    metadata.classList.add("seven-inline-meta");
+    metadata.append(" ", eventLabel(kind, thread));
+  }
   const profiles = new Map(
     [...document.getElementById("seven-introductions").content.children]
       .map((profile) => [profile.dataset.widowThread, profile]),
@@ -23,6 +58,7 @@
     "law-1855": "Navy widows can qualify regardless of marriage date",
     "law-1878": "Shorter military service can qualify",
   };
+  const lawCaptions = [];
   const sentences = {
     "walden-fort-griswold": "Mary and Andrew had been married less than eight months when he was killed defending Fort Griswold.",
     "war-ends": "The Revolutionary War ended. Most of these women still had decades to wait before they could apply.",
@@ -328,9 +364,9 @@
     panel.hidden = true;
     const recordYear = document.createElement("p");
     recordYear.className = "seven-record-year";
+    recordYear.textContent = recordDate;
+    panel.append(recordYear);
     if (!row.hasAttribute("data-record-dates-in-copy")) {
-      recordYear.textContent = recordDate;
-      panel.append(recordYear);
       heading.querySelector(".story-date-label")?.remove();
     }
     panel.append(...[...row.children].filter((child) => child !== year));
@@ -390,7 +426,8 @@
     if (historyLabel) {
       const label = document.createElement("div");
       label.className = "seven-history-heading";
-      label.textContent = historyLabel;
+      const [date, eventTitle] = historyLabel.split(" · ", 2);
+      label.append(date, " ", eventLabel("history"), " · ", eventTitle);
       row.append(label);
     }
 
@@ -408,6 +445,7 @@
     if (lawLabel) {
       row.classList.add("seven-law");
       contextHeading.textContent = lawLabel;
+      lawCaptions.push({ id: row.id, copy, year: caption, label: lawLabel });
     }
     if (sentence || lineNote) {
       const narrative = document.createElement("div");
@@ -417,8 +455,8 @@
       narrative.append(text);
       const waits = panel.querySelector("[data-timeline-waits]");
       if (waits) {
-        waits.querySelectorAll("[data-right-duration]").forEach((value) => {
-          value.textContent = value.dataset.rightDuration;
+        waits.querySelectorAll("[data-right-duration], [data-right-label]").forEach((value) => {
+          value.textContent = value.dataset.rightDuration ?? value.dataset.rightLabel;
         });
         waits.hidden = false;
         waits.classList.add("seven-wait-comparison");
@@ -427,6 +465,13 @@
       copy.append(narrative);
       if (sentence) row.classList.add("seven-beat");
     }
+    const symbol = historical ? "history" : eventSymbol(row.id);
+    const widowMarker = index === spans[track]?.[0] || index === deathPositions[thread];
+    const kind = lawLabel ? "law" : widowMarker && !historical ? "widow" : symbol;
+    const labelThread = thread ?? (marked.length === 1 ? marked[0] : undefined);
+    const obstacle = row.querySelector(".seven-threads .seven-claim-obstacle");
+    const continuation = thread && row.querySelector(`.seven-threads .seven-file-after[data-widow-thread="${thread}"]`);
+
     if (copy.childElementCount) {
       const date = repeatsYear ? shortDate : recordDate;
       if (date && !year.closest(".seven-profile") && !inlineDates) {
@@ -434,6 +479,14 @@
         year.hidden = false;
         year.removeAttribute("aria-hidden");
         copy.prepend(year);
+      }
+      // A bend or dashed thread identifies the main story beat when no milestone symbol applies.
+      if (kind === "story" && obstacle) {
+        labelInline(copy, "obstacle", obstacle.dataset.widowThread);
+      } else if (kind === "story" && continuation) {
+        labelInline(copy, "continuation", thread);
+      } else {
+        labelInline(copy, kind, labelThread);
       }
       row.append(copy);
     }
@@ -452,9 +505,11 @@
     const left = dotPositions[0] ?? 0;
     const right = dotPositions.at(-1) ?? left;
     trigger.type = "button";
-    const symbol = historical ? "history" : eventSymbol(row.id);
-    const widowMarker = index === spans[track]?.[0] || index === deathPositions[thread];
     trigger.dataset.eventSymbol = widowMarker ? "widow" : symbol;
+    recordYear.append(" ", eventLabel(kind, labelThread));
+    if (widowMarker && historical) recordYear.append(" ", eventLabel("widow", thread));
+    if (obstacle) recordYear.append(" ", eventLabel("obstacle", obstacle.dataset.widowThread));
+    if (continuation) recordYear.append(" ", eventLabel("continuation", thread));
     trigger.setAttribute("aria-label", `${recordDate} · ${notesOnly ? lawLabel ?? title : title}`);
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-controls", panel.id);
@@ -464,7 +519,6 @@
       trigger.style.setProperty("--group-span", `${right - left}%`);
       marked.forEach((name, dotIndex) => {
         const dot = symbol === "benefit" ? benefitIcon.cloneNode(true) : document.createElement("span");
-        dot.classList.remove("seven-key-symbol");
         dot.classList.add("seven-group-dot");
         dot.dataset.widowThread = name;
         dot.setAttribute("aria-hidden", "true");
@@ -477,7 +531,6 @@
       trigger.style.setProperty("--dot-x", `${left}%`);
       if (symbol === "benefit") {
         const icon = benefitIcon.cloneNode(true);
-        icon.classList.remove("seven-key-symbol");
         trigger.append(icon);
       }
     } else {
@@ -485,7 +538,6 @@
       trigger.textContent = lawLabel ?? title;
       contextHeading.replaceChildren(trigger);
       heading.hidden = true;
-      recordYear.remove();
       copy.append(panel);
     }
     if (!notesOnly) {
@@ -559,7 +611,7 @@
 
   events.forEach((event) => {
     const { button, panel } = event.record ?? {};
-    if (button?.matches(".seven-context-trigger") && !panel.querySelector("p, img, details, a[href]")) {
+    if (button?.matches(".seven-context-trigger") && !panel.querySelector("p:not(.seven-record-year), img, details, a[href]")) {
       button.replaceWith(button.textContent);
       panel.remove();
       delete event.record;
@@ -577,8 +629,55 @@
   masthead.hidden = true;
   masthead.removeAttribute("id");
   story.querySelector(".story-prologue").id = "top";
-  key.replaceWith(key.content.cloneNode(true));
+  timelineTitle.hidden = false;
   story.classList.add("seven-story");
+
+  const lawCaption = document.createElement("div");
+  lawCaption.className = "seven-law-caption";
+  const lawLink = document.createElement("a");
+  const lawYear = document.createElement("span");
+  lawYear.className = "seven-law-caption-year";
+  const lawName = document.createElement("span");
+  lawName.className = "seven-law-caption-name";
+  lawLink.append(lawYear, lawName);
+  lawCaption.append(lawLink);
+  story.prepend(lawCaption);
+
+  const conclusion = story.querySelector("#story-conclusion");
+  let activeLaw;
+  let lawCaptionFrame = 0;
+  function updateLawCaption() {
+    lawCaptionFrame = 0;
+    let latestLaw;
+    let nextLawTop = Infinity;
+    for (const law of lawCaptions) {
+      const { top, bottom } = law.copy.getBoundingClientRect();
+      if (bottom > 0) {
+        nextLawTop = top;
+        break;
+      }
+      latestLaw = law;
+    }
+    if (latestLaw && latestLaw !== activeLaw) {
+      lawLink.href = `#${latestLaw.id}`;
+      const dateLabel = latestLaw.year.includes("–") ? "Laws of" : "Law of";
+      lawYear.textContent = `${dateLabel} ${latestLaw.year}`;
+      lawName.textContent = latestLaw.label;
+    }
+    activeLaw = latestLaw;
+    // Measure the wrapped caption so it clears before the next law reaches it.
+    const captionBottom = lawCaption.getBoundingClientRect().bottom;
+    const nextSectionTop = Math.min(nextLawTop, conclusion.getBoundingClientRect().top);
+    lawCaption.toggleAttribute("data-active", Boolean(activeLaw) && nextSectionTop > captionBottom);
+  }
+
+  function queueLawCaption() {
+    if (!lawCaptionFrame) lawCaptionFrame = requestAnimationFrame(updateLawCaption);
+  }
+
+  window.addEventListener("scroll", queueLawCaption, { passive: true });
+  new ResizeObserver(queueLawCaption).observe(story);
+  queueLawCaption();
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && openRecord) {
