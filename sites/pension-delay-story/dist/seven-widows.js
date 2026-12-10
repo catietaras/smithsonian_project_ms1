@@ -70,7 +70,7 @@
       "Mary Walden said she had no means of support after Andrew Baker was killed defending Fort Griswold. He’d gone back as a volunteer. The law at the time covered officers’ widows.",
     ],
     "war-ends": [
-      "The war ended.",
+      "The war ended",
       "The 1780 law still offered half pay only to widows of officers who had died in service.",
     ],
     "early-pension-files": [
@@ -162,7 +162,7 @@
       "Congress doubled Esther’s pension",
       "Congress passed a law just for Esther nearly 49 years after her certificate was issued.",
     ],
-    "esther-1906": ["Esther Damon died at 92."],
+    "esther-1906": ["Esther Damon died at 92"],
     "mccullar-marriage": [
       "Chloe married William after his service",
       "William said he’d finished serving before they married. The 1780 law was for widows of officers who died in service, so his earlier service gave her no claim.",
@@ -504,6 +504,7 @@
     row.style.removeProperty("--record-extra-space");
     button.setAttribute("aria-expanded", "false");
     panel.hidden = true;
+    queueLawCaption();
   }
 
   function showRecord(record, pinned = false) {
@@ -518,6 +519,7 @@
     if (opening) {
       fitOpenRecord();
       recordResize.observe(record.panel);
+      updateLawCaption();
     }
   }
 
@@ -913,8 +915,12 @@
   let activeLaw;
   let lawCaptionFrame = 0;
   function updateLawCaption() {
-    lawCaptionFrame = 0;
-    const readingLine = window.innerHeight / 2;
+    const viewportHeight = window.innerHeight;
+    const openLaw = lawCaptions.find(({ row }) => row === openRecord?.row);
+    const openLawTop = openLaw?.marker.getBoundingClientRect().top;
+    const readingLine = openLawTop >= 0 && openLawTop < viewportHeight
+      ? Math.max(viewportHeight / 2, openLawTop)
+      : viewportHeight / 2;
     let latestLaw;
     let nextDateTop = Infinity;
     for (const law of lawCaptions) {
@@ -945,7 +951,12 @@
   }
 
   function queueLawCaption() {
-    if (!lawCaptionFrame) lawCaptionFrame = requestAnimationFrame(updateLawCaption);
+    if (!lawCaptionFrame) {
+      lawCaptionFrame = requestAnimationFrame(() => {
+        lawCaptionFrame = 0;
+        updateLawCaption();
+      });
+    }
   }
 
   window.addEventListener("scroll", queueLawCaption, { passive: true });
@@ -972,6 +983,7 @@
       target.scrollIntoView({ block: "start", behavior: "instant" });
     }
     fitOpenRecord();
+    updateLawCaption();
   };
   window.addEventListener("hashchange", openLinkedRecord);
   if (location.hash) openLinkedRecord();
