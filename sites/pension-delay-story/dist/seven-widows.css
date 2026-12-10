@@ -28,8 +28,9 @@
   --story-column: 1100px;
   --seven-copy-inset: clamp(0.85rem, 2.5vw, 2rem);
   --seven-copy-gap: 0.55rem;
+  --seven-support-gap: 0.4rem;
   --timeline-date-font: 650 0.78rem/1.25 var(--sans);
-  --timeline-headline-font: 500 clamp(1.125rem, 1.8vw, 1.6rem)/1.28 var(--serif, Georgia);
+  --timeline-headline-font: 550 clamp(1.125rem, 1.8vw, 1.6rem)/1.28 var(--serif, Georgia);
   --timeline-support-font: 400 clamp(1rem, 1.45vw, 1.15rem)/1.48 var(--serif, Georgia);
   --story-margin: clamp(1.15rem, 5vw, 5.5rem);
   --story-heading-inset: max(var(--story-margin), calc((100% - var(--story-column)) / 2));
@@ -266,7 +267,7 @@
   color: var(--story-label);
   font: var(--timeline-date-font);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.035em;
 }
 
 .seven-marker {
@@ -416,6 +417,28 @@
 .seven-record p:not(.seven-record-year) {
   margin: 0.55rem 0 0;
   font: inherit;
+}
+
+.seven-record-testimony {
+  margin: 0 0 0.75rem;
+  padding-inline-start: 0.65rem;
+  border-inline-start: 2px solid var(--story-border);
+}
+
+.seven-record-testimony blockquote {
+  margin: 0;
+  color: var(--story-ink);
+  font: 500 1rem/1.35 var(--serif, Georgia);
+}
+
+.seven-record-testimony figcaption {
+  margin-block-start: 0.3rem;
+  font-size: 0.72rem;
+}
+
+.seven-record-testimony a {
+  color: var(--story-label);
+  text-underline-offset: 0.15em;
 }
 
 .seven-record .chronology-support {
@@ -619,7 +642,7 @@
 
 .seven-event-copy > .seven-year {
   display: block;
-  margin-bottom: var(--seven-copy-gap);
+  margin: 0 0 var(--seven-copy-gap);
   padding: 0;
 }
 
@@ -628,7 +651,7 @@
 }
 
 .seven-context-heading + .seven-narration {
-  margin-top: var(--seven-copy-gap);
+  margin-block-start: var(--seven-support-gap);
 }
 
 .seven-event-copy > .seven-context-heading,
@@ -720,12 +743,8 @@
   min-height: clamp(12rem, 32vh, 20rem);
 }
 
-.seven-story #esther-1906 .seven-duration + p {
-  margin-block-start: 0.8rem;
-}
-
-.seven-story #esther-1906 .seven-duration + p + p {
-  margin-block-start: 0.35rem;
+.seven-event-copy .seven-duration {
+  margin-block: 0.8rem var(--seven-support-gap);
 }
 
 .seven-story #esther-1906 .seven-record {

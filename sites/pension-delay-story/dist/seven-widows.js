@@ -101,13 +101,13 @@
     "walden-fort-griswold": "Mary and Andrew had been married less than eight months. Andrew had gone back to defend the fort as a volunteer.",
     "richard-goode-death": "Rebecca’s sworn declaration places Richard’s death around 1800. Her certificates give 1807.",
     "walden-second-widowhood": "Isaac died before the July 4, 1836 cutoff. Mary had been widowed a second time for nearly 12 years when the 1837 amendment let her apply through Andrew’s service.",
-    "backdated-starts": "The first chart measures from this benefit start to the certificate date used for each widow.",
+    "backdated-starts": "Dinah’s, Mary’s, Pamela’s, and Rebecca’s awards all counted from March 4, 1831. The first chart measures from that date to the certificate date used for each widow.",
     "oakley-douglass-death": "",
     "catharine-covered": "Her pension counted from the day her first husband died. The first chart measures from that date to the 1858 revision.",
     "damon-marriage": "Esther married Noah in 1835, decades after the marriage cutoffs Congress would set in 1838 and 1848.",
-    "oakley-second-widowhood": "Catharine gave different years for William Oakley’s death. Both accounts put it before the July 1836 cutoff, so either date left her eligible under the remarriage rule.",
-    "law-scroll-1836": "Garret’s record credited him with 21 months of service. Dinah’s certificate was issued 140 days after she filed. Section 3 covered Dinah and Pamela, while Chloe had married too late to qualify under it.",
-    "law-1837": "Mary filed on April 29, 1837, and her certificate was issued 59 days later. Catharine Oakley filed under the same amendment and waited just as long.",
+    "oakley-second-widowhood": "Catharine gave different years for William Oakley’s death. Both accounts put it before the July 1836 cutoff, so she could apply under the 1837 amendment.",
+    "law-scroll-1836": "Garret’s record credited him with 21 months of service. Dinah’s certificate was issued 140 days after she filed.",
+    "law-1837": "Mary filed on April 29, 1837, and her certificate was issued 59 days later.",
     "mary-certificate-date": "Mary filed on April 29, 1837. Her award counted back to March 4, 1831.",
     "catharine-certificate-date": "This award was based on William Douglass’s service. The second chart uses this first certificate.",
     "walden-first-certificate": "Mary filed on April 29, 59 days before her certificate was issued. Nearly 56 years had passed since Andrew died. A witness said friends and the town helped Mary get by.",
@@ -141,6 +141,8 @@
   const recordTitles = {
     "mccullar-marriage": "Chloe McCullar married William",
     "backdated-starts": "Benefits began to count for Dinah, Mary, Pamela, and Rebecca",
+    "law-scroll-1836": "The 1836 law let Dinah Van Cleef apply",
+    "law-1837": "The 1837 amendment let Mary Walden apply",
     "walden-first-certificate": "Mary Walden’s long wait to apply",
     "widow-comparison": "Dinah’s pension certificate",
     "chloe-renewal-certificate": "Chloe’s renewal certificate",
@@ -150,6 +152,73 @@
     "esther-certificate": "Esther’s pension certificate",
     "esther-1905": "The Pension Office recorded Esther Damon’s increase",
   };
+  const sharedRecordNotes = {
+    "law-scroll-1836": "Pamela Allen’s certificate cited Section 3, and Rebecca Goode applied under the same law. Mary Walden and Catharine Oakley could apply after the 1837 amendment covered women widowed twice. Chloe McCullar had married after William finished serving and qualified under the 1838 law.",
+    "law-1837": "Catharine Oakley also qualified because her second husband died before the cutoff. Officials issued her certificate 59 days after she filed, the same wait as Mary’s.",
+    "law-1853": "Dropping the marriage cutoff also meant Esther Damon could apply after Noah died, even though they had married in 1835.",
+  };
+  const highlightTestimony = {
+    "law-scroll-1836": {
+      quote: "he was away from home in service, almost the whole time after they were married",
+      source: "Dinah Van Cleef’s declaration",
+      file: 111446541,
+      page: 4,
+    },
+    "law-1837": {
+      quote: "from joy & pleasure to mourning and sorrow",
+      source: "Mary Walden’s declaration on losing her first husband",
+      file: 53866376,
+      page: 5,
+    },
+    "chloe-renewal": {
+      quote: "unable to attend court, or leave her room",
+      source: "Judge Samuel Bancroft on Chloe’s 1839 application",
+      file: 144178250,
+      page: 12,
+    },
+    "pamela-certificate": {
+      quote: "she is unable to state the different times of his service",
+      source: "Pamela Allen’s 1840 petition to Congress",
+      file: 53808041,
+      page: 46,
+    },
+    "law-1853": {
+      quote: "I was there with him during that time and drew his rations.",
+      source: "Catharine Oakley’s 1837 declaration on her first husband’s service",
+      file: 196319131,
+      page: 22,
+    },
+    "rebecca-revision": {
+      quote: "she has no documentary evidence of the services of her said husband except two letters",
+      source: "Rebecca Goode’s 1837 declaration",
+      file: 54688275,
+      page: 6,
+    },
+    "esther-1905": {
+      quote: "Esther went out to work to maintain herself",
+      source: "Elizabeth Frink, Esther’s mother, on how Esther supported herself before her pension",
+      file: 54364648,
+      page: 10,
+    },
+  };
+
+  function addHighlightTestimony(heading, { quote, source, file, page }) {
+    const testimony = document.createElement("figure");
+    testimony.className = "seven-record-testimony";
+    const quotation = document.createElement("blockquote");
+    quotation.textContent = `“${quote}”`;
+    const attribution = document.createElement("figcaption");
+    const link = document.createElement("a");
+    link.href = `https://catalog.archives.gov/id/${file}?objectPage=${page}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.dataset.recordSource = "";
+    link.textContent = `${source} · Page ${page}`;
+    attribution.append(link);
+    testimony.append(quotation, attribution);
+    heading.after(testimony);
+  }
+
   const benefitStarts = {
     esther: "esther-covered",
     rebecca: "backdated-starts",
@@ -391,13 +460,15 @@
     if (row.id in recordNotes) {
       panel.querySelectorAll("p:not(.seven-record-year, [data-record-detail], [data-record-detail] p)")
         .forEach((paragraph) => paragraph.remove());
-      const note = recordNotes[row.id];
-      if (note) {
+      let previous = heading;
+      for (const note of [recordNotes[row.id], sharedRecordNotes[row.id]].filter(Boolean)) {
         const paragraph = document.createElement("p");
         paragraph.textContent = note;
-        heading.after(paragraph);
+        previous.after(paragraph);
+        previous = paragraph;
       }
     }
+    if (highlightTestimony[row.id]) addHighlightTestimony(heading, highlightTestimony[row.id]);
     const waits = panel.querySelector("[data-timeline-waits]");
     if (waits) {
       waits.querySelectorAll("[data-right-duration]").forEach((value) => {
@@ -605,7 +676,7 @@
     const citationContainers = new Set();
     const scanLink = panel.querySelector(".seven-record-scans a[href]");
     const sources = scanLink ? [recordSource(scanLink)] : [];
-    panel.querySelectorAll('a[href]:not([href^="#"], .seven-record-scans a)').forEach((link) => {
+    panel.querySelectorAll('a[href]:not([href^="#"], .seven-record-scans a, .seven-record-testimony a)').forEach((link) => {
       if (link.hasAttribute("data-record-source")) {
         const source = recordSource(link);
         const repeated = sources.some((other) => other.document === source.document &&
@@ -661,8 +732,7 @@
   const estherEnding = document.querySelector("#esther-1906 .seven-narration");
   const finalSentence = document.createElement("p");
   finalSentence.textContent = "She was the last Revolutionary War widow on the Pension Bureau’s roll.";
-  estherEnding.prepend(ending);
-  estherEnding.append(finalSentence);
+  estherEnding.append(ending, finalSentence);
   masthead.hidden = true;
   masthead.removeAttribute("id");
   story.querySelector(".story-prologue").id = "top";
