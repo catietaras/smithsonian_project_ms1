@@ -19,24 +19,14 @@
   const axisColor = palette.getPropertyValue("--story-navy").trim();
   const gridColor = palette.getPropertyValue("--story-grid").trim();
   const benefitTicks = [0, 1, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
-  const benefitAxisLabel = "Years between benefit start and certificate";
-  const filingAxisLabel = "Application to certificate";
+  const benefitAxisLabel = "Years Between Benefit Start and Certificate";
+  const filingAxisLabel = "Application to Certificate";
   const filingTicks = [
     [0, "0"], [monthDays, "1 mo"], [monthDays * 6, "6 mo"],
     [monthDays * 12, "1 yr"], [monthDays * 24, "2 yr"],
     [monthDays * 60, "5 yr"], [monthDays * 120, "10 yr"], [monthDays * 360, "30 yr"],
   ];
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
-  const periodSummaries = {
-    "before-1836": "Most widows had few ways to get pension money.",
-    "1836-1838": "Widows could apply if they married before their husbands’ last period of qualifying service ended.",
-    "1838-1843": "Widows who married after their husbands finished serving could apply if they married before January 1, 1794.",
-    "1843-1844": "Congress renewed benefits for eligible widows for one year, starting March 4, 1843.",
-    "1844-1848": "Congress extended those renewed pensions for four more years.",
-    "early-1848": "Widows who married before 1794 could receive a pension if they could prove their husbands had served at least six months in the Revolutionary War. The pension continued as long as they stayed widowed.",
-    "1848-1853": "More widows could qualify if they had married on or before January 1, 1800.",
-    "after-1853": "Widows of Revolutionary Army veterans could qualify no matter when they married.",
-  };
   const number = new Intl.NumberFormat("en-US");
   const ordinal = new Intl.PluralRules("en-US", { type: "ordinal" });
   const ordinalSuffixes = { one: "st", two: "nd", few: "rd", other: "th" };
@@ -266,11 +256,11 @@
     benefitFooter.className = "plot-chart-footer";
     benefitFooter.setAttribute("aria-hidden", "true");
     benefitFooter.innerHTML = `
-      <p class="plot-chart-period-label" id="plot-benefit-period-label">Certificate dates by legal period</p>
+      <p class="plot-chart-period-label" id="plot-benefit-period-label">Certificate Dates by Legal Period</p>
       <div class="plot-benefit-footer-details">
         <div class="plot-benefit-legend">
-          <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven widows</span>
-          <span>Shorter gaps <span class="plot-benefit-legend-colors" aria-hidden="true"></span> Longer gaps</span>
+          <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven Widows</span>
+          <span>Shorter Gaps <span class="plot-benefit-legend-colors" aria-hidden="true"></span> Longer Gaps</span>
         </div>
       </div>`;
     let activePeriod;
@@ -293,7 +283,7 @@
         const summary = document.createElement("p");
         summary.className = "plot-period-summary";
         summary.id = `plot-${plot}-period-summary-${period.id}`;
-        summary.textContent = periodSummaries[period.id] ?? period.law;
+        summary.textContent = period.law;
         summary.hidden = true;
         button.setAttribute("aria-controls", summary.id);
         button.setAttribute("aria-describedby", summary.id);
@@ -335,7 +325,7 @@
     filingFooter.setAttribute("aria-hidden", "true");
     filingFooter.innerHTML = `
       <div class="plot-filing-footer-details">
-        <p class="plot-chart-period-label" id="plot-filing-period-label">Certificate dates by legal period</p>
+        <p class="plot-chart-period-label" id="plot-filing-period-label">Certificate Dates by Legal Period</p>
       </div>`;
     filingFooter.prepend(filingPeriods);
     stage.addEventListener("pointerdown", (event) => {
@@ -359,11 +349,9 @@
     const tooltip = document.createElement("div");
     tooltip.className = "plot-open-tooltip pension-record-card";
     tooltip.hidden = true;
-    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite"><span class="plot-open-percentile"></span><span class="plot-open-rank-comparison"></span></p><button type="button" class="plot-open-close" aria-label="Close pension box" hidden>×</button>';
+    tooltip.innerHTML = '<strong></strong><dl aria-live="polite"></dl><p class="plot-open-rank-note" aria-live="polite"><span class="plot-open-percentile"></span></p><button type="button" class="plot-open-close" aria-label="Close pension box" hidden>×</button>';
     const tooltipClose = tooltip.querySelector(".plot-open-close");
-    const rankNote = tooltip.querySelector(".plot-open-rank-note");
-    const percentile = rankNote.querySelector(".plot-open-percentile");
-    const rankComparison = rankNote.querySelector(".plot-open-rank-comparison");
+    const percentile = tooltip.querySelector(".plot-open-percentile");
     const highlight = document.createElement("span");
     highlight.className = "plot-open-highlight";
     highlight.setAttribute("aria-hidden", "true");
@@ -457,12 +445,12 @@
       const start = new Date(filingView ? filing.filing.date : item.date - item.days * millisecondsPerDay);
       const certificate = new Date(filingView ? filing.certificate.date : item.date);
       const rows = [
-        [filingView ? "Application Date" : "Benefit start date", fullDate.format(start)],
-        ["Certificate date", fullDate.format(certificate)],
-        ["Time between", formatDuration(start, certificate, elapsedDays)],
+        [filingView ? "Application Date" : "Benefit Start Date", fullDate.format(start)],
+        ["Certificate Date", fullDate.format(certificate)],
+        ["Time Between", formatDuration(start, certificate, elapsedDays)],
       ];
       const widowName = point.person?.name || benefitWidowName(item.name);
-      if (widowName && item.claim) rows.unshift(["File number", item.claim]);
+      if (widowName && item.claim) rows.unshift(["File Number", item.claim]);
       tooltip.querySelector("strong").textContent = widowName || item.claim || item.archiveId;
       tooltip.querySelector("dl").replaceChildren(...rows.map(([label, value]) => {
         const row = document.createElement("div");
@@ -474,10 +462,6 @@
         return row;
       }));
       percentile.textContent = formatPercentile(gapRank);
-      const comparison = Math.round(filingView ? shorterShare * 100 : gapRank);
-      rankComparison.textContent = filingView
-        ? `She waited longer after filing than about ${number.format(comparison)}% of the other widows.`
-        : `She had a longer pension gap than about ${number.format(comparison)}% of the other widows.`;
       tooltip.hidden = false;
       highlight.hidden = false;
       highlight.style.color = point.person?.color ?? (filingView ? filingColor : point.color);

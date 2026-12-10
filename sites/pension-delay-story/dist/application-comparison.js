@@ -94,8 +94,8 @@
 
     context.font = `bold 13px ${typeface}`;
     const overallMarkers = [
-      { days: medianDays, label: `${medianDays}-day overall median`, color: accent, dash: [4, 3], labelY: 1 },
-      { days: meanDays, label: `${Math.round(meanDays)}-day overall mean`, color: marker, dash: [1, 3], labelY: 19 },
+      { days: medianDays, label: `${medianDays}-Day Overall Median`, color: accent, dash: [4, 3], labelY: 1 },
+      { days: meanDays, label: `${Math.round(meanDays)}-Day Overall Mean`, color: marker, dash: [1, 3], labelY: 19 },
     ];
     for (const { days, label, color, dash, labelY } of overallMarkers) {
       const lineX = x(days);
@@ -125,8 +125,8 @@
       context.font = `11px ${typeface}`;
       context.fillText(`${points.length} files`, 0, center - 8);
       context.font = `bold 11px ${typeface}`;
-      context.fillText(periodMedian === null ? "No median" : `Median ${periodMedian} d`, 0, center + 4);
-      context.fillText(periodMean === null ? "No mean" : `Mean ${Math.round(periodMean)} d`, 0, center + 15);
+      context.fillText(periodMedian === null ? "No Median" : `Median ${periodMedian} d`, 0, center + 4);
+      context.fillText(periodMean === null ? "No Mean" : `Mean ${Math.round(periodMean)} d`, 0, center + 15);
 
       if (periodMedian !== null) {
         const markX = x(periodMedian);

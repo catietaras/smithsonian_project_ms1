@@ -1,50 +1,58 @@
 const periods = [
   {
     id: "before-1836", label: "Before 1836-07-04",
-    law: "Before the 1836 law, widows generally relied on unpaid balances from a veteran’s pension or on special acts of Congress.",
+    timelineLaw: "law-in-opening",
+    law: "In 1780, Congress granted seven years of half pay to widows of officers who died in service. In 1836, Congress expanded who could apply.",
     note: "The earlier claims include several benefit start dates and different routes to a pension.",
     source: "https://www.archives.gov/files/research/microfilm/m804.pdf",
   },
   {
     id: "1836-1838", label: "1836-07-04 to 1838-07-06",
-    law: "The 1836 law let some widows claim a pension dating back to March 4, 1831.",
-    note: "The most common start was already more than five years earlier when Congress passed the law.",
+    timelineLaw: "law-scroll-1836",
+    law: "Widows could apply if their husbands had served at least six months in the Revolutionary War and they had married before their husbands finished serving.",
+    note: "March 4, 1831 was the most common benefit start date, more than five years before Congress passed the law.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00915_00_00-024-0065-0000/pdf/SERIALSET-00915_00_00-024-0065-0000.pdf",
   },
   {
     id: "1838-1843", label: "1838-07-07 to 1843-03-02",
-    law: "The 1838 law extended eligibility to qualifying widows who married after their husbands’ service and before 1794. It dated the five-year pension back to March 4, 1836.",
-    note: "The most common start was already more than two years earlier when the law passed.",
+    timelineLaw: "law-1838",
+    law: "Widows who married after their husbands finished serving could apply if they married before January 1, 1794.",
+    note: "The law dated the five-year pension back to March 4, 1836, more than two years before it passed.",
     source: "https://www.archives.gov/publications/prologue/2008/winter/follow-money.html",
   },
   {
     id: "1843-1844", label: "1843-03-03 to 1844-06-16",
-    law: "The 1843 law renewed the earlier benefit for one year starting March 4, 1843.",
+    timelineLaw: "chloe-renewal",
+    law: "Congress renewed benefits for eligible widows for one year, starting March 4, 1843.",
     note: "The most common start was the day after the renewal passed, and the median gap was under a year.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
   },
   {
     id: "1844-1848", label: "1844-06-17 to 1848-02-01",
-    law: "In June 1844, Congress extended the earlier benefit for four more years, effective March 4, 1844.",
+    timelineLaw: "law-1844-extension",
+    law: "In 1843, Congress restored expired widow pensions for one year. The 1844 law added four more years, starting March 4, 1844.",
     note: "Many certificates still record start dates from earlier provisions, including the 1843 renewal.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
   },
   {
     id: "early-1848", label: "1848-02-02 to 1848-07-28",
-    law: "The February 1848 law continued pensions for qualifying women during widowhood.",
+    timelineLaw: "law-feb-1848",
+    law: "Widows who married before January 1, 1794 could receive a pension if they could prove their husbands had served at least six months in the Revolutionary War. The pension continued as long as they stayed widowed.",
     note: "Most files in this roughly six-month group recorded a March 1848 start, close to their certificate dates.",
     source: "https://www.archives.gov/files/research/microfilm/m804.pdf",
   },
   {
     id: "1848-1853", label: "1848-07-29 to 1853-02-02",
-    law: "The July 1848 law moved the marriage cutoff to 1800 and set March 4, 1848 as the start date.",
-    note: "This group spans more than four years of certificates. The same benefit start can appear alongside much later certificates.",
+    timelineLaw: "law-1848",
+    law: "The July 1848 law expanded eligibility to widows who married on or before January 1, 1800.",
+    note: "The law set March 4, 1848 as the benefit start date. This group spans more than four years of certificates, so the same benefit start can appear alongside much later certificates.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
   },
   {
     id: "after-1853", label: "1853-02-03 onward",
-    law: "The 1853 law broadened eligibility to cover later marriages of Revolutionary Army veterans. This chart group also includes certificates issued under later laws.",
-    note: "A start in 1853 was most common. Many later certificates also record a start in 1848.",
+    timelineLaw: "law-1853",
+    law: "Widows of Revolutionary Army veterans could qualify no matter when they married.",
+    note: "This group also includes certificates issued under later laws. A start in 1853 was most common. Many later certificates also record a start in 1848.",
     source: "https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg154.pdf",
   },
 ];
@@ -187,7 +195,7 @@ function drawPensionPeriodDots(canvas, { points, stats }, selectedPoint) {
   }
 
   context.fillStyle = "#374c56";
-  context.fillText("Years from pension start to certificate", left, 17);
+  context.fillText("Years From Pension Start to Certificate", left, 17);
   context.textAlign = "right";
   context.strokeStyle = "#d9d5cb";
   const ticks = [0, 0.5, 1, 2, 5, 10, 20, 40].filter((years) => years < maxYears).concat(maxYears);
@@ -250,7 +258,7 @@ function drawPensionScatter(canvas, selection, zoomed, selectedPoint) {
     .map((point) => ({ point, x: x(point.years), y: y(point.date) }));
 
   context.fillStyle = "#374c56";
-  context.fillText("Certificate issue date", left, plotTop - 11);
+  context.fillText("Certificate Issue Date", left, plotTop - 11);
   context.strokeStyle = "#ceccc2";
   context.beginPath();
   context.moveTo(left, plotTop);
@@ -306,7 +314,7 @@ function drawPensionScatter(canvas, selection, zoomed, selectedPoint) {
   for (let years = 0; years <= maxYears; years += tickStep) {
     context.fillText(years, x(years), bottom + 18);
   }
-  context.fillText("Years from pension start to certificate", (left + right) / 2, height - 8, right - left + 20);
+  context.fillText("Years From Pension Start to Certificate", (left + right) / 2, height - 8, right - left + 20);
 
   return dots;
 }
