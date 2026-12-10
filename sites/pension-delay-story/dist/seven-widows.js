@@ -40,63 +40,60 @@
   );
   const lawLabels = {
     "law-in-opening": "Half pay for widows of officers who died in service",
-    "law-1792": "Congress reopens early half-pay claims",
-    "law-scroll-1836": "Widows who married before their husbands’ last period of qualifying service ended can apply",
-    "law-1837": "Women widowed a second time can apply",
+    "law-1792": "Congress reopened early half-pay claims",
+    "law-scroll-1836": "Widows who married before their husbands finished serving could apply",
+    "law-1837": "Women widowed a second time could apply",
     "law-1838": "Widows who married after their husbands finished serving could apply if they married before January 1, 1794.",
-    "law-1842": "Another way to apply after remarriage",
-    "chloe-renewal": "Congress renews benefits for eligible widows for one year",
-    "law-1844-extension": "Congress extends the 1843 renewal for four more years",
-    "law-feb-1848": "Qualifying pensions can last through widowhood",
-    "law-1848": "Congress widens eligibility to marriages through Jan. 1, 1800",
-    "law-1853": "Congress drops the marriage cutoff for Army widows",
-    "law-1855": "Navy widows can qualify regardless of marriage date",
-    "law-1878": "Shorter military service can qualify",
+    "law-1842": "Women widowed again could apply under the 1838 law",
+    "chloe-renewal": "Congress renewed benefits for eligible widows for one year",
+    "law-1844-extension": "Congress extended the 1843 renewal for four more years",
+    "law-feb-1848": "Congress allowed pensions to continue through widowhood",
+    "law-1848": "Congress widened eligibility to marriages through Jan. 1, 1800",
+    "law-1853": "Congress dropped the marriage cutoff for Army widows",
+    "law-1855": "Navy widows could qualify regardless of marriage date",
+    "law-1878": "Shorter military service could qualify",
   };
   const stickyLawLabels = {
     ...Object.fromEntries(periods.map(({ timelineLaw, law }) => [timelineLaw, law])),
-    "law-1792": "Congress reopens eligible half-pay claims for two years.",
+    "law-1792": "Congress reopened eligible half-pay claims for two years.",
     "law-1837": "Women whose second husbands had died by July 4, 1836 could apply based on their first husbands’ service.",
     "law-1842": "Women whose second husbands had died by the time they applied could claim under the 1838 law.",
-    "law-1855": "Congress removes the marriage cutoff for widows of Revolutionary Navy veterans.",
+    "law-1855": "Congress removed the marriage cutoff for widows of Revolutionary Navy veterans.",
     "law-1878": "A widow could qualify if her husband had served fourteen days or taken part in a military engagement.",
-    "esther-1905": "Congress doubles Esther Damon’s pension, from $12 to $24 a month.",
+    "esther-1905": "Congress doubled Esther Damon’s pension, from $12 to $24 a month.",
   };
   const lawCaptions = [];
   const sentences = {
-    "walden-fort-griswold": "Mary Walden said she had no means of support when Andrew was killed defending Fort Griswold. At the time, the pension provision covered only qualifying officers’ widows.",
-    "war-ends": "The Revolutionary War ended. Congress would take decades to widen pension eligibility for veterans’ widows.",
-    "early-pension-files": "The fire appears to have destroyed some of the earliest pension records.",
-    "damon-marriage": "Esther was 21 when she married Noah. He was around 75. Her mother said Esther worked to support herself.",
-    "law-scroll-1836": "Dinah Van Cleef and Pamela Allen had married men who served after their weddings. Both could claim under the new law, and both had benefits counted back to 1831.",
-    "law-1837": "Mary Walden and Catharine Oakley could apply after being widowed twice. Mary had been in her second widowhood for nearly 12 years when the law changed. Her certificate was issued 59 days after she filed.",
-    "widow-comparison": "Dinah’s certificate took 140 days from filing and counted benefits back more than six years to 1831.",
-    "rebecca-first-certificate": "Rebecca Goode’s first certificate was issued 412 days after she filed. That’s the gap in the second chart.",
-    "law-1838": "Chloe McCullar had married after William finished serving. Once the law covered marriages like hers, she could apply for five years of benefits.",
-    "pamela-proof": "Pamela Allen turned to Congress after the Pension Office put her claim on hold. Witnesses had given different accounts of how long Samuel served.",
-    "chloe-lapse": "Chloe’s first pension ran out. The break marks roughly two years without coverage.",
-    "chloe-renewal": "Congress restored Chloe’s coverage for one year. Her renewed benefits counted from March 1843.",
-    "law-1844-extension": "Chloe marked a receipt in July 1844 for installments from her one-year renewal. Congress had just extended coverage for four more years.",
-    "pamela-dies": "Pamela died while her claim was still pending.",
-    "law-feb-1848": "Chloe’s pension had already run out once. She died before the February law, which let qualifying women keep their pensions for as long as they remained widowed.",
-    "law-1848": "Esther Damon was 21 when she married Noah in 1835, after the new cutoff. By the time Noah died in 1853, Congress had removed the cutoff for Revolutionary Army widows.",
-    "pamela-certificate": "Pamela’s certificate was issued nearly 12½ years after she filed. By then she had been dead for six years, and it named her five surviving children. The certificate was issued in 1849 under the 1836 law.",
-    "law-1853": "Dropping the marriage cutoff let Esther apply after Noah died. Catharine’s representative cited the same law to ask for an increase in her first pension.",
-    "esther-certificate": "Esther’s own certificate was issued 184 days after she filed.",
-    "oakley-second-award": "Catharine received a second pension based on William Oakley’s service. That left officials to sort out the years when her two pensions overlapped.",
-    "rebecca-revision": "New service evidence changed Rebecca’s award 39 years after she died. The first chart uses this corrected certificate, nearly 57 years after her benefits began to count.",
-    "esther-1905": "The private act raised her pension from $12 to $24 a month, nearly 49 years after her certificate was issued.",
+    "walden-fort-griswold": "Mary Walden said she had no means of support after Andrew Baker was killed defending Fort Griswold. He’d gone back as a volunteer. The law at the time covered officers’ widows.",
+    "war-ends": "The war ended. The 1780 law still offered half pay only to widows of officers who had died in service.",
+    "early-pension-files": "The fire appears to have destroyed some of the earliest pension records. That leaves gaps in what we know about the half-pay claims.",
+    "damon-marriage": "Esther was 21 when she married Noah, who was about 75. The early half-pay claims window had closed decades earlier.",
+    "law-scroll-1836": "Dinah Van Cleef married Garret before he finished serving. He’d served at least six months, so she could apply under the new law. Her pension counted back to 1831, more than five years before the law passed.",
+    "law-1837": "Mary’s first husband died fighting in the Revolutionary War. She remarried and was widowed again. Nearly 12 years after her second husband died, the new law let her apply for a pension based on her first husband’s service.",
+    "rebecca-first-certificate": "Rebecca Goode had already applied under the 1836 law when Congress opened claims to women widowed twice. Her certificate came 412 days after she filed.",
+    "law-1838": "Chloe had married before the new cutoff, so she could now apply. Her pension counted back to March 1836.",
+    "pamela-proof": "The 1836 law covered Pamela’s marriage. When witnesses disagreed about how long Samuel had served, her claim stalled.",
+    "chloe-lapse": "The 1838 law gave Chloe a pension for five years. Now it had run out.",
+    "chloe-renewal": "Chloe married William after he said he’d finished serving, so she couldn’t apply under the 1836 law. The 1838 law let her apply because they’d married before 1794. Her five-year pension counted back to 1836 and ended in 1841. A new law restored it for one year in 1843.",
+    "pamela-dies": "The new law was for widows whose pensions had run out. Pamela was still waiting for her first award when she died.",
+    "law-feb-1848": "Chloe had already gone two years without coverage. She died before Congress let eligible widows keep their pensions as long as they stayed widowed.",
+    "law-1848": "Esther Damon had married Noah in 1835. Even the later cutoff left her out.",
+    "pamela-certificate": "The Pension Office put Pamela’s claim on hold while it asked for more proof of Samuel’s service. She died while she was still waiting. Six years later, officials issued a certificate under the 1836 law naming her five surviving children. They could claim the benefits Pamela was owed up to her death.",
+    "law-1853": "Catharine Oakley already had a pension when Congress dropped the marriage cutoff. Her representative used the new law to ask for an increase.",
+    "esther-certificate": "Congress lifted the marriage cutoff for Navy widows in 1855. Esther already qualified through Noah’s Army service under the 1853 law. Her certificate came 184 days after she filed.",
+    "oakley-second-award": "Catharine’s second pension was based on William Oakley’s service. Officials had to work out what she was owed for the years both pensions covered.",
+    "rebecca-revision": "Rebecca had been dead for 39 years when new evidence of Richard’s service led officials to raise her award.",
+    "esther-1905": "Congress passed a law just for Esther, which doubled her pension nearly 49 years after her certificate was issued.",
     "esther-1906": "Esther Damon died at 92.",
   };
   const storyNotes = {
-    "mccullar-marriage": "Chloe and William married after he said he’d finished serving.",
-    "richard-goode-death": "Rebecca’s testimony and certificates give different years for Richard’s death.",
-    "backdated-starts": "Dinah, Mary, Pamela, and Rebecca all had benefits counted from this date, years before they filed.",
-    "catharine-covered": "Catharine’s first pension counted from the day William Douglass died.",
-    "chloe-certificate-date": "Chloe’s first certificate was issued 37 days after she filed. The second chart uses this first award.",
-    "chloe-first-payment": "Chloe’s first recorded payment came in May, after her February certificate.",
-    "chloe-renewal-certificate": "Chloe’s renewal certificate was issued 444 days after her restored benefits began to count. The first chart follows this renewal.",
-    "oakley-first-award-revised": "Officials revised Catharine’s first award so it ended when her second began. The first chart follows that revision, nearly 26 years after the original benefit start. The second chart uses her first certificate from 1837.",
+    "mccullar-marriage": "Chloe married William after he said he’d finished serving. The 1780 law was for widows of officers who died in service, so his earlier service gave her no claim.",
+    "richard-goode-death": "The records disagree on when Richard died. Both dates put Rebecca’s widowhood after the early half-pay claims window had closed.",
+    "backdated-starts": "The early half-pay claims window had already closed. Years later, the pensions for Dinah, Mary, Pamela, and Rebecca would count back to this date.",
+    "catharine-covered": "The early half-pay claims window had been closed for decades when William died. Catharine’s first pension would later count from the day he died.",
+    "chloe-certificate-date": "Once the 1838 law let Chloe apply, officials issued her first certificate 37 days after she filed.",
+    "chloe-first-payment": "Chloe’s pension counted back to March 1836 under the 1838 law. Her first recorded payment came more than three years after that start date.",
+    "oakley-first-award-revised": "Catharine’s pensions covered some of the same years. Officials revised the first one so it ended when the second began.",
   };
   const recordNotes = {
     "early-pension-files": "The fire appears to have destroyed early pension records, leaving gaps in what we know about the first awards.",
@@ -104,53 +101,54 @@
     "walden-fort-griswold": "Mary and Andrew had been married less than eight months. Andrew had gone back to defend the fort as a volunteer.",
     "richard-goode-death": "Rebecca’s sworn declaration places Richard’s death around 1800. Her certificates give 1807.",
     "walden-second-widowhood": "Isaac died before the July 4, 1836 cutoff. Mary had been widowed a second time for nearly 12 years when the 1837 amendment let her apply through Andrew’s service.",
-    "backdated-starts": "The first chart measures each gap from March 4, 1831 to the certificate date used for that widow.",
+    "backdated-starts": "The first chart measures from this benefit start to the certificate date used for each widow.",
     "oakley-douglass-death": "",
     "catharine-covered": "Her pension counted from the day her first husband died. The first chart measures from that date to the 1858 revision.",
     "damon-marriage": "Esther married Noah in 1835, decades after the marriage cutoffs Congress would set in 1838 and 1848.",
     "oakley-second-widowhood": "Catharine gave different years for William Oakley’s death. Both accounts put it before the July 1836 cutoff, so either date left her eligible under the remarriage rule.",
-    "law-scroll-1836": "Pamela’s certificate cites Section 3. Chloe had married after William finished serving, so that section didn’t cover her marriage.",
-    "law-1837": "Mary Walden and Catharine Oakley could apply through their first husbands’ service because each had already been widowed a second time by the cutoff.",
-    "mary-certificate-date": "Mary’s award counted back to March 4, 1831.",
+    "law-scroll-1836": "Garret’s record credited him with 21 months of service. Dinah’s certificate was issued 140 days after she filed. Section 3 covered Dinah and Pamela, while Chloe had married too late to qualify under it.",
+    "law-1837": "Mary filed on April 29, 1837, and her certificate was issued 59 days later. Catharine Oakley filed under the same amendment and waited just as long.",
+    "mary-certificate-date": "Mary filed on April 29, 1837. Her award counted back to March 4, 1831.",
     "catharine-certificate-date": "This award was based on William Douglass’s service. The second chart uses this first certificate.",
-    "walden-first-certificate": "Nearly 56 years had passed since Andrew died. A witness said friends and the town helped Mary get by.",
-    "widow-comparison": "The first chart measures from Dinah’s backdated benefit start. The second measures from the day she applied.",
+    "walden-first-certificate": "Mary filed on April 29, 59 days before her certificate was issued. Nearly 56 years had passed since Andrew died. A witness said friends and the town helped Mary get by.",
+    "widow-comparison": "Dinah applied on March 14, 1837. Her certificate records March 4, 1831, as her benefit start date.",
     "rebecca-first-certificate": "The second chart uses this first certificate. Officials credited Richard with 13 months as a captain.",
     "law-1838": "The law let Chloe apply even though she married after William finished serving. Her five-year award counted back to March 4, 1836.",
     "chloe-certificate-date": "The second chart uses this first certificate. Her five-year award counted back to March 4, 1836.",
-    "chloe-first-payment": "After her certificate was issued in February, Chloe’s agent collected six installments in one payment on May 11, 1839.",
+    "chloe-first-payment": "Chloe’s agent collected six installments in one payment after her certificate was issued in February.",
     "pamela-petition": "Pamela sent witness statements to support her claim that Samuel had served about two years.",
     "pamela-proof": "A Senate committee found that the evidence established six months of Samuel’s service.",
-    "walden-child-payment": "April 10 is the date of the Treasury letter. It gives the dates the payment covered but doesn’t say when it was made.",
+    "walden-child-payment": "The letter gives the period the payment covered. It doesn’t record the day it was made.",
     "chloe-lapse": "The five-year term began in March 1836 and expired in March 1841.",
     "law-1842": "Women widowed again by the time they applied could claim under the 1838 law.",
     "chloe-renewal": "Chloe’s renewed benefits began to count on March 4, 1843, the day after Congress passed the law.",
-    "chloe-renewal-certificate": "The first chart uses this renewal certificate and measures from March 4, 1843, when her renewed benefits began to count.",
+    "chloe-renewal-certificate": "Chloe’s renewed benefits counted from March 4, 1843. The first chart uses this renewal certificate.",
     "law-1844-extension": "Chloe’s July 27 receipt covered two installments under the earlier one-year renewal.",
     "chloe-last-payment": "The payment covered benefits through Sept. 4.",
     "chloe-dies": "The National Archives places her death between her last signed voucher on Sept. 4, 1845 and the next payment due March 4, 1846.",
     "pamela-senate-recommendation": "The committee found evidence of six months of Samuel’s service and recommended a separate bill. Pamela’s eventual certificate cited the 1836 law.",
-    "pamela-heirs-proof": "The court recorded affidavits confirming that Pamela died a widow and identifying her five surviving children.",
-    "pamela-certificate": "Pamela’s award covered March 4, 1831 through May 5, 1843, the day she died.",
-    "law-1853": "A House committee had recommended keeping a marriage cutoff three years earlier.",
-    "esther-covered": "Esther’s roll counts her benefits from the day Noah died, July 2, 1853. The first chart uses that date.",
+    "pamela-heirs-proof": "The court affidavits also confirm that Pamela was still a widow when she died.",
+    "pamela-certificate": "Pamela’s award covered March 4, 1831, through May 5, 1843, the day she died. In 1848, a court identified the five surviving children officials later named on the certificate.",
+    "law-1853": "The request concerned Catharine’s first pension, based on William Douglass’s service.",
+    "esther-covered": "Esther’s roll counts her benefits from the day Noah died. The first chart uses that entry.",
     "esther-files": "",
     "esther-certificate": "Esther filed on Oct. 25, 1855.",
     "oakley-first-award-revised": "The interval below begins on March 1, 1832, when benefits from Catharine’s first pension began to count.",
-    "rebecca-revision": "New records credited Richard with two years of service. Officials raised Rebecca’s award for the same benefit period.",
-    "esther-1905": "",
+    "rebecca-revision": "Officials credited Richard with two years of service and raised the annual award from $260 to $480 for the same benefit period.",
+    "esther-1905": "The Pension Office recorded the change from $12 to $24 a month.",
     "esther-1906": "",
   };
   const recordTitles = {
-    "mccullar-marriage": "Chloe McCullar marries William",
-    "backdated-starts": "Benefits begin to count for Dinah, Mary, Pamela, and Rebecca",
+    "mccullar-marriage": "Chloe McCullar married William",
+    "backdated-starts": "Benefits began to count for Dinah, Mary, Pamela, and Rebecca",
     "walden-first-certificate": "Mary Walden’s long wait to apply",
     "widow-comparison": "Dinah’s pension certificate",
     "chloe-renewal-certificate": "Chloe’s renewal certificate",
-    "pamela-senate-recommendation": "A Senate committee recommends a pension for Pamela Allen",
-    "pamela-certificate": "Pamela’s certificate names her children",
+    "pamela-senate-recommendation": "A Senate committee recommended a pension for Pamela Allen",
+    "pamela-certificate": "Pamela’s certificate named her children",
+    "law-1853": "Catharine’s representative asked for an increase",
     "esther-certificate": "Esther’s pension certificate",
-    "esther-1905": "The Pension Office records Esther Damon’s increase",
+    "esther-1905": "The Pension Office recorded Esther Damon’s increase",
   };
   const benefitStarts = {
     esther: "esther-covered",
@@ -302,27 +300,64 @@
   }
 
   let openRecord;
+  const recordResize = new ResizeObserver(fitOpenRecord);
+
+  function fitOpenRecord() {
+    if (!openRecord) return;
+    const { button, panel, row } = openRecord;
+    const inset = 12;
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = window.innerHeight;
+    panel.style.removeProperty("--record-shift-x");
+    panel.style.removeProperty("--record-shift-y");
+    row.style.removeProperty("--record-extra-space");
+    const anchor = button.getBoundingClientRect();
+    // A card only needs viewport fitting while its marker is in view.
+    if (anchor.bottom <= 0 || anchor.top >= viewportHeight) return;
+    const bounds = panel.getBoundingClientRect();
+    const left = Math.max(inset, Math.min(bounds.left, viewportWidth - inset - bounds.width));
+    let top = bounds.top;
+    if (bounds.height <= viewportHeight - 2 * inset) {
+      const above = anchor.top - inset - bounds.height;
+      if (bounds.bottom > viewportHeight - inset && above >= inset) top = above;
+      top = Math.max(inset, Math.min(top, viewportHeight - inset - bounds.height));
+    } else {
+      const extra = Math.ceil(bounds.bottom + inset - row.getBoundingClientRect().bottom);
+      if (extra > 0) row.style.setProperty("--record-extra-space", `${extra}px`);
+    }
+    panel.style.setProperty("--record-shift-x", `${left - bounds.left}px`);
+    panel.style.setProperty("--record-shift-y", `${top - bounds.top}px`);
+  }
+
+  window.addEventListener("resize", fitOpenRecord);
+
   function closeRecord(restoreFocus = false) {
     if (!openRecord) return;
-    const { button, panel } = openRecord;
+    const { button, panel, row } = openRecord;
     if (restoreFocus && panel.contains(document.activeElement)) button.focus();
     openRecord = null;
+    recordResize.unobserve(panel);
+    row.style.removeProperty("--record-extra-space");
     button.setAttribute("aria-expanded", "false");
     panel.hidden = true;
   }
 
   function showRecord(record, pinned = false) {
     if (openRecord?.pinned && openRecord !== record && !pinned) return;
-    if (openRecord !== record) closeRecord();
+    const opening = openRecord !== record;
+    if (opening) closeRecord();
     openRecord = record;
     record.pinned = pinned || (record.pinned && !record.panel.hidden);
     record.button.setAttribute("aria-expanded", "true");
     record.panel.style.setProperty("--record-x", record.x);
     record.panel.hidden = false;
+    if (opening) {
+      fitOpenRecord();
+      recordResize.observe(record.panel);
+    }
   }
 
   const monthAndDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-  let previousVisibleYear;
   events.forEach((event, index) => {
     const { row, thread, year, heading } = event;
     const caption = year.textContent.trim();
@@ -389,7 +424,6 @@
       impacted.includes(name) &&
       row.querySelector(`svg path[data-widow-thread="${name}"]`));
     const notesOnly = marked.length === 0;
-    const calendarYear = caption.match(/^\d{4}$/)?.[0];
     if (track >= 0 && index === spans[track][0]) {
       const profile = profiles.get(thread).cloneNode(true);
       profile.className = "seven-profile";
@@ -412,7 +446,7 @@
     if (stickyLaw || historyTitle || hasContextDetails) {
       contextHeading = document.createElement("h3");
       contextHeading.className = "seven-context-heading";
-      contextHeading.textContent = lawLabel ?? row.dataset.stickyLaw ?? historyTitle ?? "";
+      contextHeading.textContent = (lawLabel ?? row.dataset.stickyLaw ?? historyTitle) || title;
       copy.append(contextHeading);
     }
     if (lawLabel) row.classList.add("seven-law");
@@ -437,9 +471,8 @@
     const continuation = thread && row.querySelector(`.seven-threads .seven-file-after[data-widow-thread="${thread}"]`);
 
     if (copy.childElementCount) {
-      const repeatsYear = calendarYear && calendarYear === previousVisibleYear;
       year.className = "seven-year";
-      year.textContent = repeatsYear && datedDay ? datedDay : recordDate;
+      year.textContent = recordDate;
       copy.prepend(year);
       // A bend or dashed thread identifies the main story beat when no milestone symbol applies.
       if (kind === "story" && obstacle) {
@@ -450,7 +483,6 @@
         labelInline(year, kind, labelThread);
       }
       row.append(copy);
-      previousVisibleYear = calendarYear;
     }
     if (row.id === "war-ends") return;
 
@@ -464,11 +496,13 @@
     };
     const trigger = document.createElement("button");
     const dotPositions = marked.map((name) => lane(index, threads.indexOf(name)));
-    const left = dotPositions[0] ?? 0;
+    const left = dotPositions[0] ?? 50;
     const right = dotPositions.at(-1) ?? left;
     trigger.type = "button";
     trigger.dataset.eventSymbol = widowMarker ? "widow" : symbol;
-    recordYear.append(" ", eventLabel(kind, labelThread));
+    if (kind !== "story" || (!obstacle && !continuation)) {
+      recordYear.append(" ", eventLabel(kind, labelThread));
+    }
     if (widowMarker && historical) recordYear.append(" ", eventLabel(widowKind, thread));
     if (obstacle) recordYear.append(" ", eventLabel("obstacle", obstacle.dataset.widowThread));
     if (continuation) recordYear.append(" ", eventLabel("continuation", thread));
@@ -496,17 +530,12 @@
         trigger.append(icon);
       }
     } else {
-      trigger.className = "seven-context-trigger";
-      trigger.textContent = lawLabel ?? title;
-      contextHeading.replaceChildren(trigger);
+      trigger.className = "seven-context-rail";
       heading.hidden = true;
-      copy.append(panel);
     }
-    if (!notesOnly) {
-      marker.append(trigger, panel);
-    }
+    marker.append(trigger, panel);
     const containsRecord = (target) => trigger.contains(target) || panel.contains(target);
-    const record = { button: trigger, panel, contains: containsRecord, x: `${(left + right) / 2}%`, pinned: false };
+    const record = { button: trigger, panel, row, contains: containsRecord, x: `${(left + right) / 2}%`, pinned: false };
     event.record = record;
     trigger.addEventListener("pointerenter", (pointer) => {
       if (pointer.pointerType !== "mouse") return;
@@ -521,6 +550,9 @@
     });
     panel.addEventListener("pointerenter", keepOpen);
     panel.addEventListener("pointerleave", leave);
+    panel.addEventListener("toggle", (event) => {
+      if (openRecord === record && event.target.open) record.pinned = true;
+    }, true);
     row.addEventListener("focusout", (event) => {
       if (openRecord?.panel === panel && !containsRecord(event.relatedTarget)) closeRecord();
     });
@@ -544,9 +576,45 @@
   const estherRoll = document.querySelector("#esther-certificate-record .timeline-source-pages");
   estherStartRecord.append(estherRoll);
 
+  const recordScans = new Map(
+    [...document.getElementById("seven-record-scans").content.children]
+      .map((scans) => [scans.dataset.recordRow, scans]),
+  );
+
+  function recordSource(link) {
+    const url = new URL(link.href);
+    const page = new URLSearchParams(url.hash.slice(1)).get("page");
+    if (url.hostname === "catalog.archives.gov") {
+      const file = url.pathname.match(/^\/id\/(\d+)\/?$/)?.[1];
+      if (file) return { document: `nara:${file}`, page: url.searchParams.get("objectPage") };
+    }
+    if (url.hostname === "huggingface.co" && url.pathname.startsWith("/datasets/RevolutionCrossroads/nara_revolutionary_war_pension_files_PDFs/")) {
+      const file = url.pathname.match(/\/(\d+)\.pdf$/i)?.[1];
+      if (file) return { document: `nara:${file}`, page };
+    }
+    if (/\.pdf$/i.test(url.pathname)) return { document: `${url.origin}${url.pathname}${url.search}`, page };
+    return { document: url.href, page: null };
+  }
+
   story.querySelectorAll(".seven-record").forEach((panel) => {
+    const scans = recordScans.get(panel.closest(".seven-event").id);
+    if (scans) {
+      panel.querySelectorAll(".timeline-source-pages, .wc-certificates").forEach((gallery) => gallery.remove());
+      panel.append(scans.cloneNode(true));
+    }
     const citationContainers = new Set();
-    panel.querySelectorAll('a[href]:not([href^="#"], [data-record-source])').forEach((link) => {
+    const scanLink = panel.querySelector(".seven-record-scans a[href]");
+    const sources = scanLink ? [recordSource(scanLink)] : [];
+    panel.querySelectorAll('a[href]:not([href^="#"], .seven-record-scans a)').forEach((link) => {
+      if (link.hasAttribute("data-record-source")) {
+        const source = recordSource(link);
+        const repeated = sources.some((other) => other.document === source.document &&
+          (!source.page || !other.page || other.page === source.page));
+        if (!repeated) {
+          sources.push(source);
+          return;
+        }
+      }
       if (link.matches(".timeline-source-page > a")) {
         link.replaceWith(link.querySelector("img"));
       } else if (link.matches(".wc-certificate-scan")) {
@@ -578,9 +646,10 @@
   });
 
   events.forEach((event) => {
-    const { button, panel } = event.record ?? {};
-    if (button?.matches(".seven-context-trigger") && !panel.querySelector("p:not(.seven-record-year), img, details, a[href]")) {
-      button.replaceWith(button.textContent);
+    if (!event.record) return;
+    const { button, panel } = event.record;
+    if (button.matches(".seven-context-rail") && !panel.querySelector("p:not(.seven-record-year), img, details, a[href]")) {
+      button.remove();
       panel.remove();
       delete event.record;
     }
@@ -658,13 +727,13 @@
 
   const lawCaption = document.createElement("div");
   lawCaption.className = "seven-law-caption";
-  const lawLink = document.createElement("a");
+  const lawCopy = document.createElement("div");
   const lawYear = document.createElement("span");
   lawYear.className = "seven-law-caption-year";
   const lawName = document.createElement("span");
   lawName.className = "seven-law-caption-name";
-  lawLink.append(lawYear, lawName);
-  lawCaption.append(lawLink);
+  lawCopy.append(lawYear, lawName);
+  lawCaption.append(lawCopy);
   story.prepend(lawCaption);
 
   const conclusion = story.querySelector("#story-conclusion");
@@ -672,11 +741,12 @@
   let lawCaptionFrame = 0;
   function updateLawCaption() {
     lawCaptionFrame = 0;
+    const readingLine = window.innerHeight / 2;
     let latestLaw;
     let nextDateTop = Infinity;
     for (const law of lawCaptions) {
       const { top } = law.marker.getBoundingClientRect();
-      if (top > 0) {
+      if (top > readingLine) {
         nextDateTop = top;
         break;
       }
@@ -685,19 +755,20 @@
     if (latestLaw !== activeLaw) {
       activeLaw?.row.removeAttribute("data-law-stuck");
       if (latestLaw) {
-        lawLink.href = `#${latestLaw.row.id}`;
         const dateLabel = latestLaw.row.hasAttribute("data-sticky-law") ? "Private Act of" : "Law of";
         lawYear.textContent = `${dateLabel} ${latestLaw.date}`;
         lawName.textContent = latestLaw.label;
       }
       activeLaw = latestLaw;
     }
-    // Let the next inline date enter the caption area before pinning it.
     const captionBottom = lawCaption.getBoundingClientRect().bottom;
     const nextSectionTop = Math.min(nextDateTop, conclusion.getBoundingClientRect().top);
     const showCaption = Boolean(activeLaw) && nextSectionTop > captionBottom;
     lawCaption.toggleAttribute("data-active", showCaption);
-    activeLaw?.row.toggleAttribute("data-law-stuck", showCaption);
+    if (activeLaw) {
+      const inlineTop = activeLaw.marker.getBoundingClientRect().top;
+      activeLaw.row.toggleAttribute("data-law-stuck", showCaption && inlineTop < captionBottom);
+    }
   }
 
   function queueLawCaption() {
@@ -705,6 +776,7 @@
   }
 
   window.addEventListener("scroll", queueLawCaption, { passive: true });
+  window.addEventListener("resize", queueLawCaption);
   new ResizeObserver(queueLawCaption).observe(story);
   queueLawCaption();
 
@@ -721,9 +793,12 @@
     const target = document.getElementById(location.hash.slice(1));
     const event = events.find(({ row }) => row === target || row.contains(target));
     if (!event?.record) return;
+    event.row.scrollIntoView({ block: "start", behavior: "instant" });
     showRecord(event.record, true);
-    // A deep link can point into record content that was previously hidden.
-    (target === event.row ? event.row : target).scrollIntoView({ block: "start" });
+    if (target !== event.row && target.getClientRects().length) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    fitOpenRecord();
   };
   window.addEventListener("hashchange", openLinkedRecord);
   if (location.hash) openLinkedRecord();

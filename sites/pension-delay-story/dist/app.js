@@ -23,7 +23,7 @@ const periods = [
   {
     id: "1843-1844", label: "1843-03-03 to 1844-06-16",
     timelineLaw: "chloe-renewal",
-    law: "Congress renewed benefits for eligible widows for one year, starting March 4, 1843.",
+    law: "Five-year pensions under the 1838 law expired in 1841. Congress restored them for one year starting March 4, 1843.",
     note: "The most common start was the day after the renewal passed, and the median gap was under a year.",
     source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
   },
