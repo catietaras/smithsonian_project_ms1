@@ -7,14 +7,15 @@
   const benefitIcon = story.querySelector("#seven-benefit-symbol").content.firstElementChild;
   const eventLabels = {
     widow: "Widow",
-    story: "Event in her story",
-    history: "Historical event",
-    law: "Change in pension laws",
-    obstacle: "Obstacle in the pension process",
+    death: "Widow Death",
+    story: "Event in Her Story",
+    history: "Historical Event",
+    law: "Change in Pension Laws",
+    obstacle: "Obstacle in the Pension Process",
     benefit: "Benefit Start Date",
-    filing: "Application filed",
-    certificate: "Certificate issued",
-    continuation: "Pension record continues after death",
+    filing: "Application Filed",
+    certificate: "Certificate Issued",
+    continuation: "Pension Record Continues After Death",
   };
 
   function eventLabel(kind, thread) {
@@ -23,7 +24,7 @@
     if (thread) label.dataset.widowThread = thread;
     const symbol = kind === "benefit" ? benefitIcon.cloneNode(true) : document.createElement("span");
     symbol.classList.add("seven-event-symbol");
-    symbol.dataset.eventSymbol = kind;
+    symbol.dataset.eventSymbol = kind === "death" ? "widow" : kind;
     symbol.setAttribute("aria-hidden", "true");
     label.append(symbol, eventLabels[kind]);
     return label;
@@ -53,14 +54,10 @@
     "law-1878": "Shorter military service can qualify",
   };
   const stickyLawLabels = {
-    "law-in-opening": "Widows of qualifying officers who died in service could receive seven years of half pay.",
+    ...Object.fromEntries(periods.map(({ timelineLaw, law }) => [timelineLaw, law])),
     "law-1792": "Congress reopens eligible half-pay claims for two years.",
     "law-1837": "Women whose second husbands had died by July 4, 1836 could apply based on their first husbands’ service.",
-    "law-1838": "Widows who married after their husbands finished serving could apply if they married before January 1, 1794.",
     "law-1842": "Women whose second husbands had died by the time they applied could claim under the 1838 law.",
-    "law-1844-extension": "In 1843, Congress restored expired widow pensions for one year. The 1844 law added four more years, starting March 4, 1844.",
-    "law-feb-1848": "Widows who married before 1794 could receive a pension while widowed if they could prove their husbands had served at least six months in the Revolutionary War.",
-    "law-1853": "Congress removes the marriage cutoff for widows of Revolutionary Army veterans.",
     "law-1855": "Congress removes the marriage cutoff for widows of Revolutionary Navy veterans.",
     "law-1878": "A widow could qualify if her husband had served fourteen days or taken part in a military engagement.",
     "esther-1905": "Congress doubles Esther Damon’s pension, from $12 to $24 a month.",
@@ -102,49 +99,58 @@
     "oakley-first-award-revised": "Officials revised Catharine’s first award so it ended when her second began. The first chart follows that revision, nearly 26 years after the original benefit start. The second chart uses her first certificate from 1837.",
   };
   const recordNotes = {
-    "noah-damon-first-service": "",
+    "early-pension-files": "The fire appears to have destroyed early pension records, leaving gaps in what we know about the first awards.",
+    "mccullar-second-enlistment": "William said he served the full term. By his account, his service ended before he married Chloe. That timing mattered under the 1836 law.",
     "walden-fort-griswold": "Mary and Andrew had been married less than eight months. Andrew had gone back to defend the fort as a volunteer.",
-    "early-pension-files": "The surviving records don’t establish when the first payment was made or how many early awards there were.",
-    "richard-goode-death": "Rebecca remembered Richard dying around 1800. Her certificates give 1807.",
-    "walden-second-widowhood": "Isaac died before the July 1836 cutoff. That mattered when the 1837 amendment let widows like Mary claim through their first husbands.",
-    "backdated-starts": "",
+    "richard-goode-death": "Rebecca’s sworn declaration places Richard’s death around 1800. Her certificates give 1807.",
+    "walden-second-widowhood": "Isaac died before the July 4, 1836 cutoff. Mary had been widowed a second time for nearly 12 years when the 1837 amendment let her apply through Andrew’s service.",
+    "backdated-starts": "The first chart measures each gap from March 4, 1831 to the certificate date used for that widow.",
     "oakley-douglass-death": "",
     "catharine-covered": "Her pension counted from the day her first husband died. The first chart measures from that date to the 1858 revision.",
-    "damon-marriage": "Esther’s mother said the town agreed to support Noah alone and took some of Esther’s savings for his expenses.",
+    "damon-marriage": "Esther married Noah in 1835, decades after the marriage cutoffs Congress would set in 1838 and 1848.",
     "oakley-second-widowhood": "Catharine gave different years for William Oakley’s death. Both accounts put it before the July 1836 cutoff, so either date left her eligible under the remarriage rule.",
-    "law-scroll-1836": "The law covered qualifying marriages that took place before the husband’s last period of service ended. Chloe’s marriage came after William finished serving. Pamela’s certificate cites Section 3 of this law.",
-    "law-1837": "A widow who remarried could apply if her second husband had died by July 4, 1836.",
-    "mary-certificate-date": "Mary’s certificate set her pension at $80 a year.",
-    "catharine-certificate-date": "",
-    "walden-first-certificate": "Mary filed 55 years and seven months after Andrew died. A witness said friends and the town helped her get by.",
-    "widow-comparison": "Dinah’s award was $105 a year.",
-    "rebecca-first-certificate": "The $260 annual award credited Richard with 13 months as a captain.",
-    "law-1838": "The marriage had to take place after the husband’s last period of service and before January 1, 1794.",
-    "chloe-certificate-date": "The five-year award counted back to March 4, 1836.",
-    "chloe-first-payment": "Chloe’s agent collected six installments in one payment on May 11, 1839.",
+    "law-scroll-1836": "Pamela’s certificate cites Section 3. Chloe had married after William finished serving, so that section didn’t cover her marriage.",
+    "law-1837": "Mary Walden and Catharine Oakley could apply through their first husbands’ service because each had already been widowed a second time by the cutoff.",
+    "mary-certificate-date": "Mary’s award counted back to March 4, 1831.",
+    "catharine-certificate-date": "This award was based on William Douglass’s service. The second chart uses this first certificate.",
+    "walden-first-certificate": "Nearly 56 years had passed since Andrew died. A witness said friends and the town helped Mary get by.",
+    "widow-comparison": "The first chart measures from Dinah’s backdated benefit start. The second measures from the day she applied.",
+    "rebecca-first-certificate": "The second chart uses this first certificate. Officials credited Richard with 13 months as a captain.",
+    "law-1838": "The law let Chloe apply even though she married after William finished serving. Her five-year award counted back to March 4, 1836.",
+    "chloe-certificate-date": "The second chart uses this first certificate. Her five-year award counted back to March 4, 1836.",
+    "chloe-first-payment": "After her certificate was issued in February, Chloe’s agent collected six installments in one payment on May 11, 1839.",
     "pamela-petition": "Pamela sent witness statements to support her claim that Samuel had served about two years.",
-    "walden-child-payment": "The letter records the period covered. The payment date is unknown.",
+    "pamela-proof": "A Senate committee found that the evidence established six months of Samuel’s service.",
+    "walden-child-payment": "April 10 is the date of the Treasury letter. It gives the dates the payment covered but doesn’t say when it was made.",
     "chloe-lapse": "The five-year term began in March 1836 and expired in March 1841.",
     "law-1842": "Women widowed again by the time they applied could claim under the 1838 law.",
-    "chloe-renewal-certificate": "Her renewed benefits counted from March 4, 1843.",
+    "chloe-renewal": "Chloe’s renewed benefits began to count on March 4, 1843, the day after Congress passed the law.",
+    "chloe-renewal-certificate": "The first chart uses this renewal certificate and measures from March 4, 1843, when her renewed benefits began to count.",
+    "law-1844-extension": "Chloe’s July 27 receipt covered two installments under the earlier one-year renewal.",
     "chloe-last-payment": "The payment covered benefits through Sept. 4.",
     "chloe-dies": "The National Archives places her death between her last signed voucher on Sept. 4, 1845 and the next payment due March 4, 1846.",
-    "pamela-heirs-proof": "The affidavits established who survived Pamela and could be named on her certificate.",
+    "pamela-senate-recommendation": "The committee found evidence of six months of Samuel’s service and recommended a separate bill. Pamela’s eventual certificate cited the 1836 law.",
+    "pamela-heirs-proof": "The court recorded affidavits confirming that Pamela died a widow and identifying her five surviving children.",
+    "pamela-certificate": "Pamela’s award covered March 4, 1831 through May 5, 1843, the day she died.",
     "law-1853": "A House committee had recommended keeping a marriage cutoff three years earlier.",
-    "esther-covered": "The first chart uses July 2, 1853, the benefit start date recorded on Esther’s pension roll.",
+    "esther-covered": "Esther’s roll counts her benefits from the day Noah died, July 2, 1853. The first chart uses that date.",
     "esther-files": "",
     "esther-certificate": "Esther filed on Oct. 25, 1855.",
-    "oakley-first-award-revised": "The revision set her first award at $59.16 a year.",
-    "rebecca-revision": "The correction credited Richard with two years of service and raised the annual award from $260 to $480 for the same benefit period. The file gives no payment date for her heirs.",
+    "oakley-first-award-revised": "The interval below begins on March 1, 1832, when benefits from Catharine’s first pension began to count.",
+    "rebecca-revision": "New records credited Richard with two years of service. Officials raised Rebecca’s award for the same benefit period.",
+    "esther-1905": "",
     "esther-1906": "",
   };
   const recordTitles = {
+    "mccullar-marriage": "Chloe McCullar marries William",
     "backdated-starts": "Benefits begin to count for Dinah, Mary, Pamela, and Rebecca",
+    "walden-first-certificate": "Mary Walden’s long wait to apply",
     "widow-comparison": "Dinah’s pension certificate",
     "chloe-renewal-certificate": "Chloe’s renewal certificate",
-    "pamela-senate-recommendation": "A Senate committee proposes $20 a year",
+    "pamela-senate-recommendation": "A Senate committee recommends a pension for Pamela Allen",
     "pamela-certificate": "Pamela’s certificate names her children",
     "esther-certificate": "Esther’s pension certificate",
+    "esther-1905": "The Pension Office records Esther Damon’s increase",
   };
   const benefitStarts = {
     esther: "esther-covered",
@@ -155,21 +161,14 @@
     mary: "backdated-starts",
     pamela: "backdated-starts",
   };
-  // Each point is [vertical offset from the event dot, horizontal turn].
-  // The shapes evoke the documented process; their dimensions carry no time scale.
-  const obstacleBends = {
-    "law-scroll-1836": { chloe: [[-26, 1], [-13, 3.4], [22, 1.3]] },
-    "law-1837": {
-      mary: [[-24, 2.3], [22, 1.2]],
-      catharine: [[-19, 2.5], [30, 1.7]],
-    },
-    "pamela-petition": { pamela: [[-27, 2.2], [21, 3.3], [34, 1.5]] },
-    "pamela-proof": { pamela: [[-35, 1.5], [-23, 5.8], [-12, 2.8], [12, 6.2], [24, 2.7], [36, 4.3]] },
-    "pamela-senate-recommendation": { pamela: [[-28, 3.6], [-13, 1.1], [17, 4.6], [32, 2.2]] },
-    "pamela-heirs-proof": { pamela: [[-26, 1.6], [26, 2.7]] },
-    "goode-heirs": { rebecca: [[-29, 3.8]] },
-    "law-1853": { esther: [[-30, 3.6], [-16, 3.6], [24, 1.7]] },
-    "oakley-second-award": { catharine: [[-33, 1.5], [-17, 4.5], [14, 2.6], [28, 4.8]] },
+  // Levels emphasize the role of the event in the claim story. They carry no time scale.
+  const bendDepths = [0, 1.1, 2.1, 3.2, 4.4, 5.8];
+  const bendIntensityByEvent = {
+    "law-scroll-1836": { chloe: 4 },
+    "law-1837": { mary: 3, catharine: 3 },
+    "pamela-proof": { pamela: 5 },
+    "goode-heirs": { rebecca: 2 },
+    "oakley-second-award": { catharine: 4 },
   };
   const benefitDates = new Set(Object.values(benefitStarts));
   const filingDates = new Set([
@@ -213,27 +212,12 @@
   };
   const chloeLapse = position.get("chloe-lapse");
   const chloeRenewal = position.get("chloe-renewal");
-  const pamelaTrack = threads.indexOf("pamela");
-  const pamelaBenefit = position.get(benefitStarts.pamela);
-  const pamelaFiling = position.get("pamela-files");
-  const pamelaCertificate = position.get("pamela-certificate");
   const svgNamespace = "http://www.w3.org/2000/svg";
   const firstDotHeight = 23;
   const introductionDotHeight = 26;
 
-  function bendProgress(step, start, end) {
-    const progress = Math.max(0, Math.min(1, (step - start) / (end - start)));
-    return progress * progress * (3 - 2 * progress);
-  }
-
   function lane(step, track) {
-    const x = 9 + track * 12 + 2.6 * Math.sin(step * 0.43 + track * 0.57);
-    if (track !== pamelaTrack || step <= pamelaBenefit || step >= pamelaCertificate) return x;
-    // Use row positions for the sweep. The certificate labels give the actual durations.
-    const shallow = 5.5 * bendProgress(step, pamelaBenefit, pamelaBenefit + 0.5);
-    const deeper = 8 * bendProgress(step, pamelaFiling, pamelaFiling + 0.5);
-    const returnToLane = bendProgress(step, pamelaCertificate - 0.65, pamelaCertificate);
-    return x + (shallow + deeper) * (1 - returnToLane);
+    return 9 + track * 12 + 2.6 * Math.sin(step * 0.43 + track * 0.57);
   }
 
   function threadField(className) {
@@ -253,14 +237,14 @@
     return path;
   }
 
-  function obstaclePath(top, x, bottom, profile, stretch, anchor) {
-    const points = [...profile, [0, 0]].sort(([a], [b]) => a - b)
-      .map(([offset, depth]) => {
-        const available = offset < 0 ? anchor : 100 - anchor;
-        return [x - depth, anchor + offset * stretch * (available / 50)];
-      });
-    points.unshift([top, 0]);
-    points.push([bottom, 100]);
+  function obstaclePath(top, x, bottom, depth, anchor) {
+    const points = [
+      [top, 0],
+      [x - depth, anchor * 0.62],
+      [x, anchor],
+      [x - depth * 0.42, anchor + (100 - anchor) * 0.13],
+      [bottom, 100],
+    ];
     const line = [`M ${top} 0`];
     for (let i = 1; i < points.length; i += 1) {
       const [previousX, previousY] = points[i - 1];
@@ -274,8 +258,7 @@
   function drawThreads(event, index, anchor = 50) {
     const field = threadField("seven-threads");
     const remaining = 100 - anchor;
-    const obstacles = event.row.dataset.claimObstacle;
-    const obstacleThreads = obstacles === undefined ? [] : obstacles ? obstacles.split(" ") : [event.thread];
+    const bendIntensities = bendIntensityByEvent[event.row.id];
     threads.forEach((thread, track) => {
       const [start, end] = spans[track];
       if (index < start || index > end) return;
@@ -285,18 +268,17 @@
       const before = `M ${top} 0 C ${top} ${anchor * 0.42} ${x} ${anchor * 0.58} ${x} ${anchor}`;
       const after = `C ${x} ${anchor + remaining * 0.42} ${bottom} ${anchor + remaining * 0.58} ${bottom} 100`;
       const dashed = index > deathPositions[thread];
-      const obstacle = obstacleThreads.includes(thread);
+      const intensity = bendIntensities?.[thread];
       let line = index === start ? `M ${x} ${introductionDotHeight} V ${anchor}` : before;
       if (index !== end) line += ` ${after}`;
-      if (obstacle) {
-        const profile = obstacleBends[event.row.id]?.[thread] ?? [[-24, 2.3], [23, 1.5]];
-        line = obstaclePath(top, x, bottom, profile, sentences[event.row.id] ? 0.3 : 1, anchor);
+      if (intensity) {
+        line = obstaclePath(top, x, bottom, bendDepths[intensity], anchor);
       }
       if (index === 0) {
         line = `M ${x} ${firstDotHeight} V 82 C ${x} 90 ${bottom} 94 ${bottom} 100`;
       }
       const path = threadPath(thread, line);
-      if (obstacle) path.classList.add("seven-claim-obstacle");
+      if (intensity) path.classList.add("seven-claim-obstacle");
       const pressure = 1 + 0.09 * Math.sin(index * 0.42 + track * 1.1);
       path.style.setProperty("--seven-ink-pressure", pressure.toFixed(3));
       if (dashed) path.classList.add("seven-file-after");
@@ -372,7 +354,8 @@
     panel.append(...[...row.children].filter((child) => child !== year));
     if (recordTitles[row.id]) heading.textContent = recordTitles[row.id];
     if (row.id in recordNotes) {
-      panel.querySelectorAll("p:not(.seven-record-year)").forEach((paragraph) => paragraph.remove());
+      panel.querySelectorAll("p:not(.seven-record-year, [data-record-detail], [data-record-detail] p)")
+        .forEach((paragraph) => paragraph.remove());
       const note = recordNotes[row.id];
       if (note) {
         const paragraph = document.createElement("p");
@@ -445,8 +428,10 @@
       copy.append(narrative);
     }
     const symbol = historical ? "history" : eventSymbol(row.id);
-    const widowMarker = index === spans[track]?.[0] || index === deathPositions[thread];
-    const kind = lawLabel ? "law" : widowMarker && !historical ? "widow" : symbol;
+    const widowDeath = index === deathPositions[thread];
+    const widowMarker = index === spans[track]?.[0] || widowDeath;
+    const widowKind = widowDeath ? "death" : "widow";
+    const kind = lawLabel ? "law" : widowMarker && !historical ? widowKind : symbol;
     const labelThread = thread ?? (marked.length === 1 ? marked[0] : undefined);
     const obstacle = row.querySelector(".seven-threads .seven-claim-obstacle");
     const continuation = thread && row.querySelector(`.seven-threads .seven-file-after[data-widow-thread="${thread}"]`);
@@ -484,7 +469,7 @@
     trigger.type = "button";
     trigger.dataset.eventSymbol = widowMarker ? "widow" : symbol;
     recordYear.append(" ", eventLabel(kind, labelThread));
-    if (widowMarker && historical) recordYear.append(" ", eventLabel("widow", thread));
+    if (widowMarker && historical) recordYear.append(" ", eventLabel(widowKind, thread));
     if (obstacle) recordYear.append(" ", eventLabel("obstacle", obstacle.dataset.widowThread));
     if (continuation) recordYear.append(" ", eventLabel("continuation", thread));
     trigger.setAttribute("aria-label", `${recordDate} · ${notesOnly ? lawLabel ?? title : title}`);
@@ -545,7 +530,7 @@
   const certificateDatesDetails = document.createElement("details");
   certificateDatesDetails.className = "chronology-support";
   const certificateDatesSummary = document.createElement("summary");
-  certificateDatesSummary.textContent = "Certificate dates in the dataset";
+  certificateDatesSummary.textContent = "Certificate Dates in the Dataset";
   certificateDatesDetails.append(
     certificateDatesSummary,
     story.querySelector(".chronology-analysis-note"),
@@ -701,7 +686,7 @@
       activeLaw?.row.removeAttribute("data-law-stuck");
       if (latestLaw) {
         lawLink.href = `#${latestLaw.row.id}`;
-        const dateLabel = latestLaw.row.hasAttribute("data-sticky-law") ? "Private act of" : "Law of";
+        const dateLabel = latestLaw.row.hasAttribute("data-sticky-law") ? "Private Act of" : "Law of";
         lawYear.textContent = `${dateLabel} ${latestLaw.date}`;
         lawName.textContent = latestLaw.label;
       }
