@@ -924,6 +924,7 @@
       const alias = replacements.get(location.hash);
       const target = document.getElementById((alias ?? location.hash).slice(1));
       if (target) target.scrollIntoView({ behavior: "instant" });
+      window.dispatchEvent(new Event("pension:plot-layout-ready"));
     }, { once: true });
     new ResizeObserver(resize).observe(stage);
     addEventListener("scroll", queueFrame, { passive: true });

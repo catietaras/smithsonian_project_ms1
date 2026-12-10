@@ -59,6 +59,7 @@
     "law-1792": "Congress reopened eligible half-pay claims for two years.",
     "law-1837": "Women whose second husbands had died by July 4, 1836 could apply based on their first husbands’ service.",
     "law-1842": "Women whose second husbands had died by the time they applied could claim under the 1838 law.",
+    "law-1848": "Widows who married on or before January 1, 1800, could qualify for a pension.",
     "law-1855": "Congress removed the marriage cutoff for widows of Revolutionary Navy veterans.",
     "law-1878": "A widow could qualify if her husband had served fourteen days or taken part in a military engagement.",
     "esther-1905": "Congress doubled Esther Damon’s pension, from $12 to $24 a month.",
@@ -553,6 +554,7 @@
       heading.querySelector(".story-date-label")?.remove();
     }
     panel.append(...[...row.children].filter((child) => child !== year));
+    heading.classList.add("seven-record-title");
     if (recordTitles[row.id]) heading.textContent = recordTitles[row.id];
     if (row.id in recordNotes) {
       panel.querySelectorAll("p:not(.seven-record-year, [data-record-detail], [data-record-detail] p)")
@@ -701,7 +703,6 @@
       }
     } else {
       trigger.className = "seven-context-rail";
-      heading.hidden = true;
     }
     marker.append(trigger);
     row.append(panel);
@@ -979,12 +980,22 @@
     if (!event?.record) return;
     event.row.scrollIntoView({ block: "start", behavior: "instant" });
     showRecord(event.record, true);
-    if (target !== event.row && target.getClientRects().length) {
+    if (event.row.id === "pamela-certificate" && (target === event.row || target === event.record.panel)) {
+      updateLawCaption();
+      const date = event.row.querySelector(".seven-event-copy > .seven-year");
+      if (date && lawCaption.hasAttribute("data-active")) {
+        const offset = lawCaption.getBoundingClientRect().bottom + 16;
+        window.scrollBy({ top: date.getBoundingClientRect().top - offset, behavior: "instant" });
+      }
+    } else if (target !== event.row && target.getClientRects().length) {
       target.scrollIntoView({ block: "start", behavior: "instant" });
     }
     fitOpenRecord();
     updateLawCaption();
   };
   window.addEventListener("hashchange", openLinkedRecord);
+  window.addEventListener("pension:plot-layout-ready", () => {
+    if (openRecord?.row.id === "pamela-certificate") openLinkedRecord();
+  });
   if (location.hash) openLinkedRecord();
 })();

@@ -409,7 +409,7 @@
   pointer-events: auto;
 }
 
-.seven-record :is(h2, h3, h4) {
+.seven-record .seven-record-title {
   margin: 0 0 0.6rem;
   padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--story-border);
@@ -616,8 +616,8 @@
   --record-scan-focus: 64%;
 }
 
-.seven-record-scans[data-record-row="pamela-certificate"] {
-  --record-scan-focus: 72%;
+.seven-record-scans[data-record-row="pamela-certificate"] img {
+  max-height: none;
 }
 
 .seven-record-scans[data-record-row="oakley-second-award"] {
