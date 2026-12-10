@@ -943,22 +943,23 @@
   let lawCaptionFrame = 0;
   function updateLawCaption() {
     const viewportHeight = window.innerHeight;
-    const openLaw = lawCaptions.find(({ row }) => row === openRecord?.row);
-    const openBounds = openLaw && openRecord.panel.getBoundingClientRect();
-    const visibleOpenLaw = openBounds && openBounds.bottom > 0 && openBounds.top < viewportHeight
-      ? openLaw : undefined;
+    const openBounds = openRecord?.panel.getBoundingClientRect();
+    const visibleRecordPosition = openBounds && openBounds.bottom > 0 && openBounds.top < viewportHeight
+      ? position.get(openRecord.row.id) : undefined;
     const readingLine = viewportHeight / 2;
     let latestLaw;
     let nextDateTop = Infinity;
     for (const law of lawCaptions) {
       const { top } = law.marker.getBoundingClientRect();
-      if (top > readingLine) {
+      // An open record keeps the context of its own timeline row, even if the next law is on screen.
+      const isAhead = visibleRecordPosition === undefined
+        ? top > readingLine : position.get(law.row.id) > visibleRecordPosition;
+      if (isAhead) {
         nextDateTop = top;
         break;
       }
       latestLaw = law;
     }
-    if (visibleOpenLaw) latestLaw = visibleOpenLaw;
     if (latestLaw !== activeLaw) {
       activeLaw?.row.removeAttribute("data-law-stuck");
       if (latestLaw) {
@@ -969,7 +970,8 @@
       activeLaw = latestLaw;
     }
     const captionBottom = lawCaption.getBoundingClientRect().bottom;
-    const nextSectionTop = visibleOpenLaw ? Infinity : Math.min(nextDateTop, conclusion.getBoundingClientRect().top);
+    const nextSectionTop = visibleRecordPosition === undefined
+      ? Math.min(nextDateTop, conclusion.getBoundingClientRect().top) : Infinity;
     const showCaption = Boolean(activeLaw) && nextSectionTop > captionBottom;
     lawCaption.toggleAttribute("data-active", showCaption);
     if (activeLaw) {
@@ -1001,14 +1003,15 @@
   document.addEventListener("pointerdown", (event) => {
     if (openRecord && !openRecord.contains(event.target)) closeRecord();
   });
+  const landsBelowCaption = (row) =>
+    ["pamela-certificate", "rebecca-revision"].includes(row.id) || lawCaptions.some((law) => law.row === row);
   const openLinkedRecord = () => {
     const target = document.getElementById(location.hash.slice(1));
     const event = events.find(({ row }) => row === target || row.contains(target));
     if (!event?.record) return;
     event.row.scrollIntoView({ block: "start", behavior: "instant" });
     showRecord(event.record, true);
-    const isLaw = lawCaptions.some(({ row }) => row === event.row);
-    if ((isLaw || event.row.id === "pamela-certificate") && (target === event.row || target === event.record.panel)) {
+    if (landsBelowCaption(event.row) && (target === event.row || target === event.record.panel)) {
       updateLawCaption();
       const date = event.row.querySelector(".seven-event-copy > .seven-year");
       if (date && lawCaption.hasAttribute("data-active")) {
@@ -1025,9 +1028,7 @@
   window.addEventListener("pension:plot-layout-ready", () => {
     const target = document.getElementById(location.hash.slice(1));
     if (!openRecord?.row.contains(target)) return;
-    if (openRecord?.row.id === "pamela-certificate" || lawCaptions.some(({ row }) => row === openRecord?.row)) {
-      openLinkedRecord();
-    }
+    if (landsBelowCaption(openRecord.row)) openLinkedRecord();
   });
   if (location.hash) openLinkedRecord();
 })();
