@@ -828,7 +828,7 @@
 
   const ending = document.createElement("p");
   ending.className = "seven-duration";
-  ending.innerHTML = "<strong>53 years</strong>\n<span>From the start date on Esther’s pension roll to her death.</span>";
+  ending.innerHTML = "<strong>53 years</strong>\n<span>From her benefit start date to her death.</span>";
   const estherEnding = document.querySelector("#esther-1906 .seven-narration");
   const finalSentence = document.createElement("p");
   finalSentence.textContent = "She was the last Revolutionary War widow on the Pension Bureau’s roll.";
