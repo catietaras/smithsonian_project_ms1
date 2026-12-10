@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="624" viewBox="0 0 1320 624" role="img" aria-labelledby="title description">
+  <title id="title">How the website works</title>
+  <desc id="description">HTML provides the story, legal timeline, and citations. CSS styles the layout, charts, and timeline. JavaScript loads the prepared data, draws the charts, and moves the highlighted dots into the timeline as the reader scrolls. All three run in the browser.</desc>
+  <style>
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .sans { font-family: Arial, Helvetica, sans-serif; }
+    .label { font-size: 14px; font-weight: bold; letter-spacing: 2px; }
+    .heading { font-size: 30px; }
+    .body { font-size: 19px; }
+    .detail { font-size: 17px; }
+  </style>
+
+  <rect width="1320" height="624" rx="22" fill="#f7f0e9"/>
+  <text x="60" y="88" class="serif" font-size="48" fill="#422739">How the website works</text>
+  <path d="M60 115 C260 113 464 117 664 115 S1064 114 1260 115" fill="none" stroke="#c1aa9f" stroke-width="2"/>
+
+  <g fill="#fffaf5" stroke="#d5c4ba">
+    <rect x="60" y="154" width="378" height="255" rx="14"/>
+    <rect x="471" y="154" width="378" height="255" rx="14"/>
+    <rect x="882" y="154" width="378" height="255" rx="14"/>
+  </g>
+
+  <g class="sans label" fill="#795064">
+    <text x="88" y="198">HTML</text>
+    <text x="499" y="198">CSS</text>
+    <text x="910" y="198">JAVASCRIPT</text>
+  </g>
+  <g class="serif heading" fill="#422739">
+    <text x="88" y="240">Provides the story</text>
+    <text x="499" y="240">Styles the page</text>
+    <text x="910" y="240">Runs the interaction</text>
+  </g>
+  <g class="sans body" fill="#302731">
+    <text x="88" y="284">Stores the widow profiles, laws,</text>
+    <text x="88" y="312">dated events, and source links.</text>
+    <text x="499" y="284">Sets the layout, typography,</text>
+    <text x="499" y="312">widow colors, and marker styles.</text>
+    <text x="910" y="284">Loads the prepared chart data,</text>
+    <text x="910" y="312">draws the plots, and responds</text>
+    <text x="910" y="340">to scroll and pointer input.</text>
+  </g>
+  <g class="sans detail" fill="#795064">
+    <text x="88" y="377">index.html</text>
+    <text x="499" y="377">styles.css and section styles</text>
+    <text x="910" y="377">plot-opening.js and seven-widows.js</text>
+  </g>
+
+  <g fill="none" stroke="#795064" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M249 421 V455 M242 447 L249 455 L256 447"/>
+    <path d="M660 421 V455 M653 447 L660 455 L667 447"/>
+    <path d="M1071 421 V455 M1064 447 L1071 455 L1078 447"/>
+  </g>
+
+  <rect x="60" y="469" width="1200" height="105" rx="14" fill="#4e2b40"/>
+  <text x="88" y="509" class="sans label" fill="#ecd1da">IN THE BROWSER</text>
+  <text x="88" y="545" class="serif" font-size="25" fill="#fffaf5">Meet the seven widows, compare the two plots, then follow their dots into the timeline.</text>
+</svg>

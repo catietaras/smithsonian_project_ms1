@@ -1,4 +1,6 @@
-(() => {
+import { periodLabels } from "./pension-chart-data.js";
+
+export function mountApplicationComparison() {
   const canvas = document.querySelector("#application-certificate-dots");
   const status = document.querySelector(".application-comparison-status");
   const followRing = document.querySelector("#filing-follow-ring");
@@ -18,12 +20,12 @@
     followRing.style.top = `${dot.y}px`;
     followRing.style.setProperty("--widow-follow-color", followedWidow.color);
     if (followedWidow.claim === "W-8855") {
-      followNote.textContent = `${followedWidow.name} · ${dot.filing.date.slice(0, 4)} filing to ${dot.certificate.date.slice(0, 4)} first certificate · ${dot.days.toLocaleString("en-US")} days`;
+      followNote.textContent = `${followedWidow.name} · ${dot.filing.date.slice(0, 4)} application to ${dot.certificate.date.slice(0, 4)} first certificate · ${dot.days.toLocaleString("en-US")} days`;
       return;
     }
     const filing = formatDate(dot.filing.date);
     const certificate = formatDate(dot.certificate.date);
-    followNote.textContent = `${followedWidow.name} · ${dot.days.toLocaleString("en-US")} days from filing (${filing}) to certificate (${certificate})`;
+    followNote.textContent = `${followedWidow.name} · ${dot.days.toLocaleString("en-US")} days from application (${filing}) to certificate (${certificate})`;
   }
 
   const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -94,8 +96,8 @@
 
     context.font = `bold 13px ${typeface}`;
     const overallMarkers = [
-      { days: medianDays, label: `${medianDays}-day overall median`, color: accent, dash: [4, 3], labelY: 1 },
-      { days: meanDays, label: `${Math.round(meanDays)}-day overall mean`, color: marker, dash: [1, 3], labelY: 19 },
+      { days: medianDays, label: `${medianDays}-Day Overall Median`, color: accent, dash: [4, 3], labelY: 1 },
+      { days: meanDays, label: `${Math.round(meanDays)}-Day Overall Mean`, color: marker, dash: [1, 3], labelY: 19 },
     ];
     for (const { days, label, color, dash, labelY } of overallMarkers) {
       const lineX = x(days);
@@ -125,8 +127,8 @@
       context.font = `11px ${typeface}`;
       context.fillText(`${points.length} files`, 0, center - 8);
       context.font = `bold 11px ${typeface}`;
-      context.fillText(periodMedian === null ? "No median" : `Median ${periodMedian} d`, 0, center + 4);
-      context.fillText(periodMean === null ? "No mean" : `Mean ${Math.round(periodMean)} d`, 0, center + 15);
+      context.fillText(periodMedian === null ? "No Median" : `Median ${periodMedian} d`, 0, center + 4);
+      context.fillText(periodMean === null ? "No Mean" : `Mean ${Math.round(periodMean)} d`, 0, center + 15);
 
       if (periodMedian !== null) {
         const markX = x(periodMedian);
@@ -180,7 +182,7 @@
       const mean = periodMeans[index] === null ? "no mean" : `mean approximately ${Math.round(periodMeans[index])} days`;
       return `${periodLabels[index]}, ${points.length} files, ${median}, ${mean}`;
     });
-    canvas.setAttribute("aria-label", `Filing-to-certificate intervals for ${records.length} matched claims. Overall median: ${medianDays} days. Overall mean: approximately ${Math.round(meanDays)} days. ${periodSummaries.join("; ")}.`);
+    canvas.setAttribute("aria-label", `Application-to-certificate intervals for ${records.length} matched claims. Overall median: ${medianDays} days. Overall mean: approximately ${Math.round(meanDays)} days. ${periodSummaries.join("; ")}.`);
     draw();
     new ResizeObserver(draw).observe(canvas);
     status.textContent = "";
@@ -189,4 +191,4 @@
   renderChart().catch(() => {
     status.textContent = "The application intervals could not be loaded.";
   });
-})();
+}

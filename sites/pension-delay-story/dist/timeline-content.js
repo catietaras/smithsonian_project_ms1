@@ -1,0 +1,290 @@
+import { periods } from "./pension-chart-data.js";
+
+// Timeline copy and evidence are keyed by the event IDs in index.html.
+const lawLabels = {
+  "law-in-opening": "Half pay for widows of officers who died in service",
+  "law-1792": "Congress reopened early half-pay claims",
+  "law-scroll-1836": "Widows who married before their husbands finished serving could apply",
+  "law-1837": "Women widowed a second time could apply",
+  "law-1838": "Widows who married after their husbands finished serving could apply if they married before January 1, 1794.",
+  "law-1842": "Women widowed again could apply under the 1838 law",
+  "chloe-renewal": "Congress renewed benefits for eligible widows for one year",
+  "law-1844-extension": "Congress extended the 1843 renewal for four more years",
+  "law-feb-1848": "Congress allowed pensions to continue through widowhood",
+  "law-1848": "Congress widened eligibility to marriages through January 1, 1800",
+  "law-1853": "Congress dropped the marriage cutoff for Army widows",
+  "law-1855": "Navy widows could qualify regardless of marriage date",
+  "law-1878": "Shorter military service could qualify",
+  "esther-1905": "Congress raised Esther Damon’s pension",
+};
+const stickyLawLabels = {
+  ...Object.fromEntries(periods.map(({ timelineLaw, law }) => [timelineLaw, law])),
+  "law-1792": "Congress reopened eligible half-pay claims for two years.",
+  "law-1837": "Women whose second husbands had died by July 4, 1836 could apply based on their first husbands’ service.",
+  "law-1842": "Women whose second husbands had died by the time they applied could claim under the 1838 law.",
+  "law-1848": "Widows who married on or before January 1, 1800, could qualify for a pension.",
+  "law-1855": "Congress removed the marriage cutoff for widows of Revolutionary Navy veterans.",
+  "law-1878": "A widow could qualify if her husband had served fourteen days or taken part in a military engagement.",
+  "esther-1905": "Congress doubled Esther Damon’s pension, from $12 to $24 a month.",
+};
+const rightSideCopy = {
+  "walden-fort-griswold": [
+    "Mary lost her first husband",
+    "Mary Walden said she had no means of support after Andrew Baker was killed defending Fort Griswold. He’d gone back as a volunteer. The law at the time covered officers’ widows.",
+  ],
+  "war-ends": [
+    "The war ended",
+    "The 1780 law still offered half pay only to widows of officers who had died in service.",
+  ],
+  "early-pension-files": [
+    "A fire at the War Department",
+    "The fire appears to have destroyed some of the earliest pension records. That leaves gaps in what we know about the half-pay claims.",
+  ],
+  "damon-marriage": [
+    "Esther married Noah at 21",
+    "Noah was about 75. They married decades after he finished serving, a detail that would matter when Congress set marriage cutoffs.",
+  ],
+  "law-scroll-1836": [
+    "Dinah could apply for a pension",
+    "The 1836 law covered widows who married before their husbands finished serving. Dinah Van Cleef married Garret before his service ended, and he had served at least six months. Her pension counted back to 1831, more than five years before the law passed.",
+  ],
+  "law-1837": [
+    "Mary could finally apply",
+    "Mary’s first husband died fighting in the Revolutionary War. She remarried and was widowed again. Nearly 12 years after her second husband died, the amendment let women like Mary apply based on their first husbands’ service.",
+  ],
+  "rebecca-first-certificate": [
+    "Rebecca waited 1 year, 1 month, and 16 days after filing",
+    "Rebecca applied under the 1836 law. Her heirs would later ask officials to count more of Richard’s service.",
+  ],
+  "law-1838": [
+    "Chloe could now apply",
+    "Widows who married after their husbands finished serving could apply if they married before January 1, 1794. Chloe met the cutoff. Her pension counted back to March 1836.",
+  ],
+  "pamela-proof": [
+    "Pamela’s claim stalled",
+    "The 1836 law covered Pamela’s marriage, but witnesses gave different accounts of how long Samuel had served.",
+  ],
+  "chloe-lapse": [
+    "Chloe’s pension ran out",
+    "Her award under the 1838 law lasted five years.",
+  ],
+  "law-1842": [
+    "Women widowed again could apply",
+    "The 1842 law let women claim under the 1838 law if their second husbands had died by the time they applied.",
+  ],
+  "chloe-renewal": [
+    "Chloe’s pension restarted",
+    "Chloe’s five-year pension ended in 1841. Congress restored it for one year in 1843. She had qualified under the 1838 law because she married before 1794, even though William had already finished serving.",
+  ],
+  "pamela-dies": [
+    "Pamela died before her first award",
+    "The 1843 renewal was for widows whose pensions had run out. Pamela was still waiting for her first award.",
+  ],
+  "law-1844-extension": [
+    "Congress extended the renewal",
+    "The extension continued the 1843 renewal for four more years.",
+  ],
+  "law-feb-1848": [
+    "Pensions could last through widowhood",
+    "Chloe had already gone two years without coverage. She died before Congress let eligible widows keep their pensions as long as they stayed widowed.",
+  ],
+  "law-1848": [
+    "Esther still couldn’t apply",
+    "Congress extended eligibility to widows who married through January 1, 1800. Esther Damon had married Noah in 1835.",
+  ],
+  "pamela-certificate": [
+    "Pamela died while waiting",
+    "The Pension Office put her claim on hold while it asked for more proof of Samuel’s service. Six years after she died, officials issued a certificate under the 1836 law naming her five surviving children. They could claim the benefits Pamela was owed up to her death.",
+  ],
+  "goode-heirs": [
+    "Rebecca’s heirs asked for an increase",
+    "The amount depended on how much of Richard’s service officials counted.",
+  ],
+  "law-1853": [
+    "Catharine sought a higher pension",
+    "Catharine Oakley already had a pension when Congress dropped the marriage cutoff for Army widows. Her representative used the new law to ask for an increase.",
+  ],
+  "esther-covered": [
+    "Esther’s pension counted from Noah’s death",
+    "Once Congress dropped the marriage cutoff, Esther could apply as Noah’s widow.",
+  ],
+  "esther-certificate": [
+    "Esther waited 184 days after filing",
+    "She qualified through Noah’s Army service under the 1853 law.",
+  ],
+  "oakley-second-award": [
+    "Catharine’s pensions overlapped",
+    "Her second pension was based on William Oakley’s service. Officials had to work out what she was owed for the years both pensions covered.",
+  ],
+  "rebecca-revision": [
+    "Rebecca’s award increased after her death",
+    "Rebecca had been dead for 39 years when new evidence of Richard’s service led officials to raise her award.",
+  ],
+  "esther-1905": [
+    "Congress doubled Esther’s pension",
+    "Congress passed a law just for Esther nearly 49 years after her certificate was issued.",
+  ],
+  "esther-1906": ["Esther Damon died at 92"],
+  "mccullar-marriage": [
+    "Chloe married William after his service",
+    "William said he’d finished serving before they married. The 1780 law was for widows of officers who died in service, so his earlier service gave her no claim.",
+  ],
+  "richard-goode-death": [
+    "Rebecca’s file gives two dates for Richard’s death",
+    "Both dates put her widowhood after the early half-pay claims window had closed.",
+  ],
+  "backdated-starts": [
+    "Four awards counted back to 1831",
+    "Dinah, Mary, Pamela, and Rebecca all had benefits that started counting more than five years before Congress passed the 1836 law.",
+  ],
+  "catharine-covered": [
+    "Catharine’s pension counted from William’s death",
+    "Her first certificate was issued five years later, in 1837.",
+  ],
+  "chloe-certificate-date": [
+    "Chloe waited 37 days after filing",
+    "The 1838 law let Chloe apply for her first pension.",
+  ],
+  "chloe-first-payment": [
+    "Chloe’s first recorded payment",
+    "Her pension counted back to March 1836 under the 1838 law. Her first recorded payment came more than three years after that start date.",
+  ],
+  "oakley-first-award-revised": [
+    "Officials revised Catharine’s first pension",
+    "Because the two awards covered some of the same years, officials ended the first when the second began.",
+  ],
+};
+const recordNotes = {
+  "early-pension-files": "The fire appears to have destroyed early pension records, leaving gaps in what we know about the first awards.",
+  "mccullar-second-enlistment": "William said he served the full term. By his account, his service ended before he married Chloe. That timing mattered under the 1836 law.",
+  "walden-fort-griswold": "Mary and Andrew had been married less than eight months. Andrew had gone back to defend the fort as a volunteer.",
+  "richard-goode-death": "Rebecca’s sworn declaration places Richard’s death around 1800. Her certificates give 1807.",
+  "walden-second-widowhood": "Isaac died before the July 4, 1836 cutoff. Mary had been widowed a second time for nearly 12 years when the 1837 amendment let her apply through Andrew’s service.",
+  "backdated-starts": "Dinah’s, Mary’s, Pamela’s, and Rebecca’s awards all counted from March 4, 1831. The first chart measures from that date to the certificate date used for each widow.",
+  "oakley-douglass-death": "",
+  "catharine-covered": "Her pension counted from the day her first husband died. The first chart measures from that date to the 1858 revision.",
+  "damon-marriage": "Esther married Noah in 1835, decades after the marriage cutoffs Congress would set in 1838 and 1848.",
+  "oakley-second-widowhood": "Catharine gave different years for William Oakley’s death. Both accounts put it before the July 1836 cutoff, so she could apply under the 1837 amendment.",
+  "law-scroll-1836": "Garret’s record credited him with 21 months of service. Dinah’s certificate was issued 140 days after she filed.",
+  "law-1837": "Mary filed on April 29, 1837, and her certificate was issued 59 days later.",
+  "mary-certificate-date": "She filed on April 29, 1837. Her certificate was issued 59 days later, and her benefits counted back to March 4, 1831.",
+  "catharine-certificate-date": "This was her first certificate, issued for William Douglass’s service. The plot measures the time from her application to this certificate.",
+  "walden-first-certificate": "Nearly 56 years had passed since Andrew died. A witness said friends and the town helped Mary get by.",
+  "oakley-first-award": "The Secretary of War ruled that William Oakley’s pension during their marriage should not reduce her first award.",
+  "widow-comparison": "Dinah applied on March 14, 1837. Her certificate records March 4, 1831, as her benefit start date.",
+  "rebecca-first-certificate": "The second chart uses this first certificate. Officials credited Richard with 13 months as a captain.",
+  "law-1838": "The law let Chloe apply even though she married after William finished serving. Her five-year award counted back to March 4, 1836.",
+  "chloe-certificate-date": "The second chart uses this first certificate. Her five-year award counted back to March 4, 1836.",
+  "chloe-first-payment": "Chloe’s agent collected six installments in one payment after her certificate was issued in February.",
+  "pamela-petition": "Pamela sent witness statements to support her claim that Samuel had served about two years.",
+  "pamela-proof": "A Senate committee found that the evidence established six months of Samuel’s service.",
+  "walden-child-payment": "The letter gives the period the payment covered. It doesn’t record the day it was made.",
+  "chloe-lapse": "The five-year term began in March 1836 and expired in March 1841.",
+  "law-1842": "Women widowed again by the time they applied could claim under the 1838 law.",
+  "chloe-renewal": "Chloe’s renewed benefits began to count on March 4, 1843, the day after Congress passed the law.",
+  "chloe-renewal-certificate": "Chloe’s renewed benefits counted from March 4, 1843. The first chart uses this renewal certificate.",
+  "law-1844-extension": "Chloe’s July 27 receipt covered two installments under the earlier one-year renewal.",
+  "chloe-last-payment": "The payment covered benefits through Sept. 4.",
+  "chloe-dies": "The National Archives places her death between her last signed voucher on Sept. 4, 1845 and the next payment due March 4, 1846.",
+  "pamela-senate-recommendation": "The committee found evidence of six months of Samuel’s service and recommended a separate bill. Pamela’s eventual certificate cited the 1836 law.",
+  "pamela-heirs-proof": "The court affidavits also confirm that Pamela was still a widow when she died.",
+  "pamela-certificate": "Pamela’s award covered March 4, 1831, through May 5, 1843, the day she died. In 1848, a court identified the five surviving children officials later named on the certificate.",
+  "law-1853": "The request concerned Catharine’s first pension, based on William Douglass’s service.",
+  "esther-covered": "Esther’s roll counts her benefits from the day Noah died. The first chart uses that entry.",
+  "esther-files": "",
+  "esther-certificate": "Esther filed on Oct. 25, 1855.",
+  "oakley-first-award-revised": "The interval below begins on March 1, 1832, when benefits from Catharine’s first pension began to count.",
+  "rebecca-revision": "Officials credited Richard with two years of service and raised the annual award from $260 to $480 for the same benefit period.",
+  "esther-1905": "The Pension Office recorded the change from $12 to $24 a month.",
+  "esther-1906": "",
+};
+const recordTitles = {
+  "law-in-opening": "Seven years of half pay",
+  "walden-fort-griswold": "Mary’s account of Andrew’s death at Fort Griswold",
+  "mccullar-marriage": "The marriage date in Chloe’s pension file",
+  "law-1792": "The 1792 act’s two-year filing window",
+  "early-pension-files": "The National Archives account of the lost records",
+  "richard-goode-death": "Rebecca’s declaration places Richard’s death around 1800",
+  "backdated-starts": "The benefit start date on Dinah’s certificate",
+  "catharine-covered": "March 1, 1832 on Catharine’s pension roll",
+  "law-scroll-1836": "Dinah’s testimony about Garret’s service after their wedding",
+  "law-1837": "Mary’s own words about losing Andrew",
+  "mary-certificate-date": "Mary’s first pension certificate",
+  "walden-first-certificate": "How Mary got by before she could apply",
+  "catharine-certificate-date": "Catharine’s certificate in the second scatter plot",
+  "oakley-first-award": "Catharine’s $30-a-year pension",
+  "widow-comparison": "Dinah’s pension certificate",
+  "law-1838": "The marriage cutoff in the 1838 act",
+  "chloe-first-payment": "Chloe’s agent collected six installments at once",
+  "pamela-proof": "A Senate committee found evidence of six months of service",
+  "chloe-lapse": "The gap in Chloe’s payment record",
+  "pamela-senate-recommendation": "A Senate committee recommended a pension for Pamela Allen",
+  "law-1842": "The 1842 amendment on remarried widows",
+  "chloe-renewal": "Judge Bancroft’s note that Chloe couldn’t come to court",
+  "pamela-dies": "A doctor recorded Pamela’s death",
+  "chloe-renewal-certificate": "Chloe’s renewal certificate",
+  "law-1844-extension": "Chloe’s July 27 receipt",
+  "law-feb-1848": "The eligibility rules in the February 1848 act",
+  "pamela-certificate": "What Pamela could tell Congress about Samuel’s service",
+  "goode-heirs": "The letter forwarding the heirs’ request",
+  "law-1853": "Catharine’s account of drawing rations while William served",
+  "esther-covered": "July 2, 1853 on Esther’s pension roll",
+  "law-1855": "The 1855 act for Navy widows",
+  "esther-certificate": "Esther’s pension certificate",
+  "oakley-first-award-revised": "The revised certificate for Catharine’s first pension",
+  "law-1878": "Fourteen days of service or one engagement",
+  "rebecca-revision": "The two letters Rebecca had about Richard’s service",
+  "esther-1905": "How Esther supported herself, in her mother’s words",
+  "esther-1906": "The Pension Bureau’s account of Esther’s death",
+};
+const sharedRecordNotes = {
+  "law-scroll-1836": "Pamela Allen’s certificate cited Section 3, and Rebecca Goode applied under the same law. Mary Walden and Catharine Oakley could apply after the 1837 amendment covered women widowed twice. Chloe McCullar had married after William finished serving and qualified under the 1838 law.",
+  "law-1837": "Catharine Oakley also qualified because her second husband died before the cutoff. Officials issued her certificate 59 days after she filed, the same wait as Mary’s.",
+  "law-1853": "Dropping the marriage cutoff also meant Esther Damon could apply after Noah died, even though they had married in 1835.",
+};
+const highlightTestimony = {
+  "law-scroll-1836": {
+    quote: "he was away from home in service, almost the whole time after they were married",
+    source: "Dinah Van Cleef’s declaration",
+    file: 111446541,
+    page: 4,
+  },
+  "law-1837": {
+    quote: "from joy & pleasure to mourning and sorrow",
+    source: "Mary Walden on her first husband’s death",
+    file: 53866376,
+    page: 5,
+  },
+  "chloe-renewal": {
+    quote: "unable to attend court, or leave her room",
+    source: "Judge Bancroft on Chloe’s 1839 application",
+    file: 144178250,
+    page: 12,
+  },
+  "pamela-certificate": {
+    quote: "she is unable to state the different times of his service",
+    source: "Pamela Allen’s 1840 petition to Congress",
+    file: 53808041,
+    page: 46,
+  },
+  "law-1853": {
+    quote: "I was there with him during that time and drew his rations.",
+    source: "Catharine Oakley’s 1837 declaration",
+    file: 196319131,
+    page: 22,
+  },
+  "rebecca-revision": {
+    quote: "she has no documentary evidence of the services of her said husband except two letters",
+    source: "Rebecca Goode’s 1837 declaration",
+    file: 54688275,
+    page: 6,
+  },
+  "esther-1905": {
+    quote: "Esther went out to work to maintain herself",
+    source: "Testimony of Elizabeth Frink, Esther’s mother",
+    file: 54364648,
+    page: 10,
+  },
+};
+
+export { lawLabels, stickyLawLabels, rightSideCopy, recordNotes, recordTitles, sharedRecordNotes, highlightTestimony };

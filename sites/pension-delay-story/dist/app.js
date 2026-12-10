@@ -1,55 +1,7 @@
-const periods = [
-  {
-    id: "before-1836", label: "Before 1836-07-04",
-    law: "Before the 1836 law, widows generally relied on unpaid balances from a veteran’s pension or on special acts of Congress.",
-    note: "The earlier claims include several benefit start dates and different routes to a pension.",
-    source: "https://www.archives.gov/files/research/microfilm/m804.pdf",
-  },
-  {
-    id: "1836-1838", label: "1836-07-04 to 1838-07-06",
-    law: "The 1836 law let some widows claim a pension dating back to March 4, 1831.",
-    note: "The most common start was already more than five years earlier when Congress passed the law.",
-    source: "https://www.govinfo.gov/content/pkg/SERIALSET-00915_00_00-024-0065-0000/pdf/SERIALSET-00915_00_00-024-0065-0000.pdf",
-  },
-  {
-    id: "1838-1843", label: "1838-07-07 to 1843-03-02",
-    law: "The 1838 law extended eligibility to qualifying widows who married after their husbands’ service and before 1794. It dated the five-year pension back to March 4, 1836.",
-    note: "The most common start was already more than two years earlier when the law passed.",
-    source: "https://www.archives.gov/publications/prologue/2008/winter/follow-money.html",
-  },
-  {
-    id: "1843-1844", label: "1843-03-03 to 1844-06-16",
-    law: "The 1843 law renewed the earlier benefit for one year starting March 4, 1843.",
-    note: "The most common start was the day after the renewal passed, and the median gap was under a year.",
-    source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
-  },
-  {
-    id: "1844-1848", label: "1844-06-17 to 1848-02-01",
-    law: "In June 1844, Congress extended the earlier benefit for four more years, effective March 4, 1844.",
-    note: "Many certificates still record start dates from earlier provisions, including the 1843 renewal.",
-    source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
-  },
-  {
-    id: "early-1848", label: "1848-02-02 to 1848-07-28",
-    law: "The February 1848 law continued pensions for qualifying women during widowhood.",
-    note: "Most files in this roughly six-month group recorded a March 1848 start, close to their certificate dates.",
-    source: "https://www.archives.gov/files/research/microfilm/m804.pdf",
-  },
-  {
-    id: "1848-1853", label: "1848-07-29 to 1853-02-02",
-    law: "The July 1848 law moved the marriage cutoff to 1800 and set March 4, 1848 as the start date.",
-    note: "This group spans more than four years of certificates. The same benefit start can appear alongside much later certificates.",
-    source: "https://www.govinfo.gov/content/pkg/SERIALSET-00891_00_00-113-0401-0000/pdf/SERIALSET-00891_00_00-113-0401-0000.pdf",
-  },
-  {
-    id: "after-1853", label: "1853-02-03 onward",
-    law: "The 1853 law broadened eligibility to cover later marriages of Revolutionary Army veterans. This chart group also includes certificates issued under later laws.",
-    note: "A start in 1853 was most common. Many later certificates also record a start in 1848.",
-    source: "https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg154.pdf",
-  },
-];
+import {
+  readBenefitGroups, summarizeGaps, colorPensionFiles, quartileColors, millisecondsPerDay, fullDate, periodLabels,
+} from "./pension-chart-data.js";
 
-const periodLabels = ["Before 1836", "1836–38", "1838–43", "1843–44", "1844–48", "Early 1848", "1848–53", "1853 onward"];
 const periodDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const periodMonthDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
@@ -61,44 +13,8 @@ function readablePeriod(label) {
   return `${startFormat.format(new Date(start))} – ${periodDate.format(new Date(end))}`;
 }
 
-const scatter = document.querySelector("#gap-scatter-overall");
-const certificateEpoch = Date.UTC(1800, 0, 1);
-const millisecondsPerDay = 86400000;
-const fullDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
-const quartileColors = ["#25669c", "#36744e", "#793f87", "#985530"];
 const periodDotLayouts = new WeakMap();
 const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-
-function decodeGapPoints(encoded, records, periodIndex) {
-  const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
-  const view = new DataView(bytes.buffer);
-  return Array.from({ length: bytes.length / 4 }, (_, index) => {
-    const offset = index * 4;
-    const date = certificateEpoch + view.getUint16(offset, true) * millisecondsPerDay;
-    const days = view.getUint16(offset + 2, true);
-    const [claim, name, archiveId, page] = records[index];
-    return { date, days, years: days / 365.2425, claim, name: name?.trim(), archiveId, page, periodIndex };
-  });
-}
-
-function summarizeGaps(points) {
-  const gaps = points.map(({ years }) => years).sort((a, b) => a - b);
-  const mean = gaps.reduce((sum, years) => sum + years, 0) / gaps.length;
-  const percentile = (fraction) => {
-    const index = (gaps.length - 1) * fraction;
-    const lower = Math.floor(index);
-    return gaps[lower] + (gaps[Math.ceil(index)] - gaps[lower]) * (index - lower);
-  };
-  return { mean, q1: percentile(0.25), median: percentile(0.5), q3: percentile(0.75), longest: gaps.at(-1) };
-}
-
-function colorPensionFiles(points, { q1, median, q3 }) {
-  const cutoffs = [q1, median, q3, Infinity];
-  for (const point of points) {
-    const quartile = cutoffs.findIndex((cutoff) => point.years <= cutoff);
-    point.color = quartileColors[quartile];
-  }
-}
 
 function paintPensionDots(context, dots, radius, selectedPoint, opacity) {
   context.globalAlpha = opacity;
@@ -187,7 +103,7 @@ function drawPensionPeriodDots(canvas, { points, stats }, selectedPoint) {
   }
 
   context.fillStyle = "#374c56";
-  context.fillText("Years from pension start to certificate", left, 17);
+  context.fillText("Years From Pension Start to Certificate", left, 17);
   context.textAlign = "right";
   context.strokeStyle = "#d9d5cb";
   const ticks = [0, 0.5, 1, 2, 5, 10, 20, 40].filter((years) => years < maxYears).concat(maxYears);
@@ -250,7 +166,7 @@ function drawPensionScatter(canvas, selection, zoomed, selectedPoint) {
     .map((point) => ({ point, x: x(point.years), y: y(point.date) }));
 
   context.fillStyle = "#374c56";
-  context.fillText("Certificate issue date", left, plotTop - 11);
+  context.fillText("Certificate Issue Date", left, plotTop - 11);
   context.strokeStyle = "#ceccc2";
   context.beginPath();
   context.moveTo(left, plotTop);
@@ -306,7 +222,7 @@ function drawPensionScatter(canvas, selection, zoomed, selectedPoint) {
   for (let years = 0; years <= maxYears; years += tickStep) {
     context.fillText(years, x(years), bottom + 18);
   }
-  context.fillText("Years from pension start to certificate", (left + right) / 2, height - 8, right - left + 20);
+  context.fillText("Years From Pension Start to Certificate", (left + right) / 2, height - 8, right - left + 20);
 
   return dots;
 }
@@ -560,29 +476,17 @@ function setupPensionExplorer(canvas, groups) {
   updateSelection();
 }
 
-if (typeof screenedGapDataByPeriod !== "undefined") {
-  const groups = periods.map((period, index) => {
-    const data = screenedGapDataByPeriod[period.label];
-    const points = decodeGapPoints(data.points, data.records, index);
-    return { period, points, stats: summarizeGaps(points) };
-  });
-  if (scatter) setupPensionExplorer(scatter, groups);
-}
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (reduceMotion || !("IntersectionObserver" in window)) {
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
-} else {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 },
-  );
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+export async function mountBenefitExplorer() {
+  const canvas = document.querySelector("#gap-scatter-overall");
+  if (!canvas) return;
+  let groups;
+  try {
+    groups = await readBenefitGroups();
+  } catch (error) {
+    console.warn("Benefit explorer data unavailable:", error);
+    return;
+  }
+  setupPensionExplorer(canvas, groups.map(({ period, points }) => ({
+    period, points, stats: summarizeGaps(points),
+  })));
 }

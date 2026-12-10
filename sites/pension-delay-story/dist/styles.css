@@ -70,15 +70,13 @@ h1, h2, h3, p { margin-top: 0; }
   background: var(--red-dark);
   content: "";
 }
-.claim-date-milestones strong, .claim-date-milestones span { display: block; line-height: 1.25; }
+.claim-date-milestones strong { display: block; line-height: 1.25; }
 .claim-date-milestones strong { font-size: clamp(0.95rem, 2vw, 1.2rem); }
-.claim-date-milestones span { margin-top: 0.25rem; color: var(--muted-ink); font-size: 0.875rem; }
 .claim-date-measures { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .claim-date-bracket { grid-column: 2 / 6; height: 0.55rem; border: 2px solid var(--ink); border-top: 0; }
 .claim-date-bracket-filing { grid-column: 4 / 6; margin-top: 0.65rem; border-color: var(--red-dark); }
 .claim-date-measure { grid-column: 1 / -1; justify-self: center; font-weight: 700; font-size: 0.95rem; }
 .claim-date-measure-filing { grid-column: 3 / 7; color: var(--red-dark); }
-.claim-date-diagram figcaption { margin: 0.9rem 0 0; color: var(--muted-ink); font-size: 0.875rem; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "+" / ""; display: inline-block; width: 1.1em; }
@@ -139,7 +137,6 @@ details[open] > summary::before { content: "−" / ""; }
   text-wrap: balance;
 }
 .story-masthead p { max-width: 59ch; margin: 0 auto; color: var(--muted-ink); font-size: clamp(1.15rem, 2.1vw, 1.35rem); }
-.story-masthead .story-lead { margin-bottom: 0.85rem; color: var(--ink); }
 .law-background { width: min(1100px, 100%); margin: 2rem auto 0; border-top: 1px solid var(--line); }
 .law-background summary { padding: 0.7rem 0; cursor: pointer; color: var(--red-dark); font-weight: 700; }
 .gap-distribution p a { color: var(--red-dark); }
@@ -221,7 +218,6 @@ details[open] > summary::before { content: "−" / ""; }
   color: var(--muted-ink);
   font-size: 0.875rem;
 }
-.gap-distribution-key[hidden] { display: none; }
 .gap-distribution-key li { display: flex; align-items: center; gap: 0.4rem; }
 .gap-key-dot { flex: 0 0 0.55rem; height: 0.55rem; border-radius: 50%; }
 .scatter-tooltip {

@@ -492,11 +492,6 @@ body { background: #fff; }
   background: var(--chronology-neutral);
 }
 .story-measure-guide .claim-date-milestones strong { font-size: 0.85rem; }
-.story-measure-guide .claim-date-milestones span {
-  margin-top: 0.12rem;
-  color: var(--muted-ink);
-  font-size: 0.75rem;
-}
 .story-measure-guide .claim-date-bracket {
   position: relative;
   inset-inline-start: var(--date-dot-radius);
@@ -560,7 +555,6 @@ body { background: #fff; }
   margin: 0.1rem 0 0;
   font: 600 1.4rem/1.1 var(--serif);
 }
-.claim-chart-companion p { margin: 0; color: var(--muted-ink); font-size: 0.9rem; }
 @media (min-width: 900px) {
   .claim-chart-scene {
     display: grid;
@@ -604,12 +598,14 @@ body { background: #fff; }
 html:has(:is(.chronology-beat, #findings, #application-comparison):target) {
   scroll-behavior: auto;
 }
-.story-opening-lead p {
+.story-opening-lead p,
+.story-conclusion > .seven-timeline-subtitle {
   margin: 0;
   color: var(--muted-ink);
   font-size: clamp(1rem, 1.8vw, 1.2rem);
 }
-.story-opening-lead p + p { margin-top: 0.55rem; }
+.story-opening-lead p + p,
+.story-conclusion > .seven-timeline-subtitle { margin-top: 0.55rem; }
 .opening-beat:not(.chronology-law-header) .story-lead {
   margin: 0 0 0.7rem;
   color: var(--ink);
@@ -660,7 +656,6 @@ html:has(:is(.chronology-beat, #findings, #application-comparison):target) {
   line-height: 1.45;
 }
 .chronology-analysis-note strong { color: var(--ink); }
-.chronology-analysis-note a { color: var(--red-dark); }
 #application-comparison .application-comparison {
   width: min(1100px, 100%);
 }
@@ -854,9 +849,6 @@ html:has(:is(.chronology-beat, #findings, #application-comparison):target) {
 }
 .chronology-wait > div > h4 {
   font-size: clamp(1.25rem, 2.5vw, 1.85rem);
-}
-.chronology-wait > div > p strong {
-  color: var(--red-dark);
 }
 .chronology-support {
   margin-block-start: 0.28rem;
