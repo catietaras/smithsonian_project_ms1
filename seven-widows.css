@@ -755,7 +755,7 @@
 }
 
 .seven-event-copy .seven-duration {
-  margin-block: 0.8rem var(--seven-support-gap);
+  margin-block: 0.8rem 0.75rem;
 }
 
 .seven-story #esther-1906 .seven-record {
@@ -765,7 +765,8 @@
 
 .seven-duration {
   margin: 0;
-  font: 550 0.88rem/1.45 var(--sans);
+  color: var(--story-ink);
+  font: var(--timeline-support-font);
 }
 
 .seven-duration strong {
