@@ -48,7 +48,7 @@
     "chloe-renewal": "Congress renewed benefits for eligible widows for one year",
     "law-1844-extension": "Congress extended the 1843 renewal for four more years",
     "law-feb-1848": "Congress allowed pensions to continue through widowhood",
-    "law-1848": "Congress widened eligibility to marriages through Jan. 1, 1800",
+    "law-1848": "Congress widened eligibility to marriages through January 1, 1800",
     "law-1853": "Congress dropped the marriage cutoff for Army widows",
     "law-1855": "Navy widows could qualify regardless of marriage date",
     "law-1878": "Shorter military service could qualify",
@@ -80,7 +80,7 @@
     ],
     "damon-marriage": [
       "Esther married Noah at 21",
-      "Noah was about 75. The early half-pay claims window had closed decades earlier.",
+      "Noah was about 75. They married decades after he finished serving, a detail that would matter when Congress set marriage cutoffs.",
     ],
     "law-scroll-1836": [
       "Dinah could apply for a pension",
@@ -91,8 +91,8 @@
       "Mary’s first husband died fighting in the Revolutionary War. She remarried and was widowed again. Nearly 12 years after her second husband died, the amendment let women like Mary apply based on their first husbands’ service.",
     ],
     "rebecca-first-certificate": [
-      "Rebecca waited 412 days",
-      "Rebecca Goode filed under the 1836 law. By the time her certificate was issued, Congress had opened claims to women widowed twice.",
+      "Rebecca waited 1 year, 1 month, and 16 days after filing",
+      "Rebecca applied under the 1836 law. Her heirs would later ask officials to count more of Richard’s service.",
     ],
     "law-1838": [
       "Chloe could now apply",
@@ -112,8 +112,7 @@
     ],
     "chloe-renewal": [
       "Chloe’s pension restarted",
-      "Chloe married William after he said he’d finished serving, so she couldn’t apply under the 1836 law. The 1838 law let her apply because they’d married before 1794.",
-      "Her five-year pension counted back to 1836 and ended in 1841. A new law restored it for one year in 1843.",
+      "Chloe’s five-year pension ended in 1841. Congress restored it for one year in 1843. She had qualified under the 1838 law because she married before 1794, even though William had already finished serving.",
     ],
     "pamela-dies": [
       "Pamela died before her first award",
@@ -174,11 +173,11 @@
     ],
     "backdated-starts": [
       "Four awards counted back to 1831",
-      "The early half-pay claims window had already closed. Years later, the pensions for Dinah, Mary, Pamela, and Rebecca would count back to this date.",
+      "Dinah, Mary, Pamela, and Rebecca all had benefits that started counting more than five years before Congress passed the 1836 law.",
     ],
     "catharine-covered": [
       "Catharine’s pension counted from William’s death",
-      "The early half-pay claims window had been closed for decades when her first husband died.",
+      "Her first certificate was issued five years later, in 1837.",
     ],
     "chloe-certificate-date": [
       "Chloe waited 37 days after filing",
@@ -206,9 +205,10 @@
     "oakley-second-widowhood": "Catharine gave different years for William Oakley’s death. Both accounts put it before the July 1836 cutoff, so she could apply under the 1837 amendment.",
     "law-scroll-1836": "Garret’s record credited him with 21 months of service. Dinah’s certificate was issued 140 days after she filed.",
     "law-1837": "Mary filed on April 29, 1837, and her certificate was issued 59 days later.",
-    "mary-certificate-date": "Mary filed on April 29, 1837. Her award counted back to March 4, 1831.",
-    "catharine-certificate-date": "This award was based on William Douglass’s service. The second chart uses this first certificate.",
-    "walden-first-certificate": "Mary filed on April 29, 59 days before her certificate was issued. Nearly 56 years had passed since Andrew died. A witness said friends and the town helped Mary get by.",
+    "mary-certificate-date": "She filed on April 29, 1837. Her certificate was issued 59 days later, and her benefits counted back to March 4, 1831.",
+    "catharine-certificate-date": "This was her first certificate, issued for William Douglass’s service. The plot measures the time from her application to this certificate.",
+    "walden-first-certificate": "Nearly 56 years had passed since Andrew died. A witness said friends and the town helped Mary get by.",
+    "oakley-first-award": "The Secretary of War ruled that William Oakley’s pension during their marriage should not reduce her first award.",
     "widow-comparison": "Dinah applied on March 14, 1837. Her certificate records March 4, 1831, as her benefit start date.",
     "rebecca-first-certificate": "The second chart uses this first certificate. Officials credited Richard with 13 months as a captain.",
     "law-1838": "The law let Chloe apply even though she married after William finished serving. Her five-year award counted back to March 4, 1836.",
@@ -237,18 +237,43 @@
     "esther-1906": "",
   };
   const recordTitles = {
-    "mccullar-marriage": "Chloe McCullar married William",
-    "backdated-starts": "Benefits began to count for Dinah, Mary, Pamela, and Rebecca",
-    "law-scroll-1836": "The 1836 law let Dinah Van Cleef apply",
-    "law-1837": "The 1837 amendment let Mary Walden apply",
-    "walden-first-certificate": "Mary Walden’s long wait to apply",
+    "law-in-opening": "Seven years of half pay",
+    "walden-fort-griswold": "Mary’s account of Andrew’s death at Fort Griswold",
+    "mccullar-marriage": "The marriage date in Chloe’s pension file",
+    "law-1792": "The 1792 act’s two-year filing window",
+    "early-pension-files": "The National Archives account of the lost records",
+    "richard-goode-death": "Rebecca’s declaration places Richard’s death around 1800",
+    "backdated-starts": "The benefit start date on Dinah’s certificate",
+    "catharine-covered": "March 1, 1832 on Catharine’s pension roll",
+    "law-scroll-1836": "Dinah’s testimony about Garret’s service after their wedding",
+    "law-1837": "Mary’s own words about losing Andrew",
+    "mary-certificate-date": "Mary’s first pension certificate",
+    "walden-first-certificate": "How Mary got by before she could apply",
+    "catharine-certificate-date": "Catharine’s certificate in the second scatter plot",
+    "oakley-first-award": "Catharine’s $30-a-year pension",
     "widow-comparison": "Dinah’s pension certificate",
-    "chloe-renewal-certificate": "Chloe’s renewal certificate",
+    "law-1838": "The marriage cutoff in the 1838 act",
+    "chloe-first-payment": "Chloe’s agent collected six installments at once",
+    "pamela-proof": "A Senate committee found evidence of six months of service",
+    "chloe-lapse": "The gap in Chloe’s payment record",
     "pamela-senate-recommendation": "A Senate committee recommended a pension for Pamela Allen",
-    "pamela-certificate": "Pamela’s certificate named her children",
-    "law-1853": "Catharine’s representative asked for an increase",
+    "law-1842": "The 1842 amendment on remarried widows",
+    "chloe-renewal": "Judge Bancroft’s note that Chloe couldn’t come to court",
+    "pamela-dies": "A doctor recorded Pamela’s death",
+    "chloe-renewal-certificate": "Chloe’s renewal certificate",
+    "law-1844-extension": "Chloe’s July 27 receipt",
+    "law-feb-1848": "The eligibility rules in the February 1848 act",
+    "pamela-certificate": "What Pamela could tell Congress about Samuel’s service",
+    "goode-heirs": "The letter forwarding the heirs’ request",
+    "law-1853": "Catharine’s account of drawing rations while William served",
+    "esther-covered": "July 2, 1853 on Esther’s pension roll",
+    "law-1855": "The 1855 act for Navy widows",
     "esther-certificate": "Esther’s pension certificate",
-    "esther-1905": "The Pension Office recorded Esther Damon’s increase",
+    "oakley-first-award-revised": "The revised certificate for Catharine’s first pension",
+    "law-1878": "Fourteen days of service or one engagement",
+    "rebecca-revision": "The two letters Rebecca had about Richard’s service",
+    "esther-1905": "How Esther supported herself, in her mother’s words",
+    "esther-1906": "The Pension Bureau’s account of Esther’s death",
   };
   const sharedRecordNotes = {
     "law-scroll-1836": "Pamela Allen’s certificate cited Section 3, and Rebecca Goode applied under the same law. Mary Walden and Catharine Oakley could apply after the 1837 amendment covered women widowed twice. Chloe McCullar had married after William finished serving and qualified under the 1838 law.",
@@ -524,7 +549,7 @@
     }
   }
 
-  const monthAndDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const monthAndDay = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
   events.forEach((event, index) => {
     const { row, thread, year, heading } = event;
     const caption = year.textContent.trim();
@@ -541,7 +566,8 @@
     const isoDate = year.getAttribute("datetime");
     const fullDay = /^\d{4}-\d{2}-\d{2}$/.test(isoDate ?? "") ? isoDate : "";
     const datedDay = dayLabel || (fullDay && monthAndDay.format(new Date(fullDay)));
-    const recordDate = [datedDay, caption].filter(Boolean).join(", ");
+    const dateSeparator = /\d$/.test(datedDay) ? ", " : " ";
+    const recordDate = [datedDay, caption].filter(Boolean).join(dateSeparator);
     const panel = document.createElement("div");
     panel.className = "seven-record pension-record-card";
     panel.id = `${row.id}-record`;
@@ -918,10 +944,10 @@
   function updateLawCaption() {
     const viewportHeight = window.innerHeight;
     const openLaw = lawCaptions.find(({ row }) => row === openRecord?.row);
-    const openLawTop = openLaw?.marker.getBoundingClientRect().top;
-    const readingLine = openLawTop >= 0 && openLawTop < viewportHeight
-      ? Math.max(viewportHeight / 2, openLawTop)
-      : viewportHeight / 2;
+    const openBounds = openLaw && openRecord.panel.getBoundingClientRect();
+    const visibleOpenLaw = openBounds && openBounds.bottom > 0 && openBounds.top < viewportHeight
+      ? openLaw : undefined;
+    const readingLine = viewportHeight / 2;
     let latestLaw;
     let nextDateTop = Infinity;
     for (const law of lawCaptions) {
@@ -932,6 +958,7 @@
       }
       latestLaw = law;
     }
+    if (visibleOpenLaw) latestLaw = visibleOpenLaw;
     if (latestLaw !== activeLaw) {
       activeLaw?.row.removeAttribute("data-law-stuck");
       if (latestLaw) {
@@ -942,7 +969,7 @@
       activeLaw = latestLaw;
     }
     const captionBottom = lawCaption.getBoundingClientRect().bottom;
-    const nextSectionTop = Math.min(nextDateTop, conclusion.getBoundingClientRect().top);
+    const nextSectionTop = visibleOpenLaw ? Infinity : Math.min(nextDateTop, conclusion.getBoundingClientRect().top);
     const showCaption = Boolean(activeLaw) && nextSectionTop > captionBottom;
     lawCaption.toggleAttribute("data-active", showCaption);
     if (activeLaw) {
@@ -980,7 +1007,8 @@
     if (!event?.record) return;
     event.row.scrollIntoView({ block: "start", behavior: "instant" });
     showRecord(event.record, true);
-    if (event.row.id === "pamela-certificate" && (target === event.row || target === event.record.panel)) {
+    const isLaw = lawCaptions.some(({ row }) => row === event.row);
+    if ((isLaw || event.row.id === "pamela-certificate") && (target === event.row || target === event.record.panel)) {
       updateLawCaption();
       const date = event.row.querySelector(".seven-event-copy > .seven-year");
       if (date && lawCaption.hasAttribute("data-active")) {
@@ -995,7 +1023,11 @@
   };
   window.addEventListener("hashchange", openLinkedRecord);
   window.addEventListener("pension:plot-layout-ready", () => {
-    if (openRecord?.row.id === "pamela-certificate") openLinkedRecord();
+    const target = document.getElementById(location.hash.slice(1));
+    if (!openRecord?.row.contains(target)) return;
+    if (openRecord?.row.id === "pamela-certificate" || lawCaptions.some(({ row }) => row === openRecord?.row)) {
+      openLinkedRecord();
+    }
   });
   if (location.hash) openLinkedRecord();
 })();
