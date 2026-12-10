@@ -179,7 +179,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=54";
+    style.href = "./plot-opening.css?v=55";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -241,7 +241,12 @@
     const benefitDeck = document.createElement("p");
     benefitDeck.className = "plot-chart-deck";
     benefitDeck.textContent = `Across ${total} widows’ pension files, the median gap from the benefit start date to the certificate date was ${benefitMedianYears} years, ranging from ${number.format(sortedBenefitDays[0])} days to ${benefitMaxYears} years.`;
-    benefitCopy.append(benefitHeading, benefitDeck);
+    const benefitLegend = document.createElement("div");
+    benefitLegend.className = "plot-benefit-legend";
+    benefitLegend.innerHTML = `
+      <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven Widows</span>
+      <span>Shorter Gaps <span class="plot-benefit-legend-colors" aria-hidden="true"></span> Longer Gaps</span>`;
+    benefitCopy.append(benefitHeading, benefitDeck, benefitLegend);
     const filingCopy = document.createElement("div");
     filingCopy.className = "plot-chart-copy";
     filingCopy.setAttribute("aria-hidden", "true");
@@ -256,13 +261,7 @@
     benefitFooter.className = "plot-chart-footer";
     benefitFooter.setAttribute("aria-hidden", "true");
     benefitFooter.innerHTML = `
-      <p class="plot-chart-period-label" id="plot-benefit-period-label">Certificate Dates by Legal Period</p>
-      <div class="plot-benefit-footer-details">
-        <div class="plot-benefit-legend">
-          <span><i class="plot-benefit-legend-ring" aria-hidden="true"></i> Seven Widows</span>
-          <span>Shorter Gaps <span class="plot-benefit-legend-colors" aria-hidden="true"></span> Longer Gaps</span>
-        </div>
-      </div>`;
+      <p class="plot-chart-period-label" id="plot-benefit-period-label">Certificate Dates by Legal Period</p>`;
     let activePeriod;
     function hidePeriodSummary() {
       if (!activePeriod) return;
@@ -331,7 +330,7 @@
     stage.addEventListener("pointerdown", (event) => {
       if (activePeriod && !activePeriod.row.contains(event.target)) hidePeriodSummary();
     });
-    const legendColors = benefitFooter.querySelector(".plot-benefit-legend-colors");
+    const legendColors = benefitLegend.querySelector(".plot-benefit-legend-colors");
     for (const color of benefitColors) {
       const swatch = document.createElement("i");
       swatch.style.backgroundColor = color;
@@ -638,7 +637,8 @@
       filingFooter.style.right = `${width - right}px`;
       const chartTop = Math.max(70, height * 0.14);
       const headerBottom = chartHeader.offsetTop + chartHeader.offsetHeight;
-      const benefitTop = Math.max(chartTop, headerBottom + 28);
+      const legendBottom = benefitLegend.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+      const benefitTop = Math.max(chartTop, Math.max(headerBottom, legendBottom) + 28);
       const filingTop = Math.max(chartTop, headerBottom + 28);
       const filingBottom = filingFooter.offsetTop - 3;
       const benefitBottom = benefitFooter.offsetTop - 3;
