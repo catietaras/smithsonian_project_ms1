@@ -80,7 +80,7 @@
     "law-1848": "Esther Damon had married Noah in 1835. Even the later cutoff left her out.",
     "pamela-certificate": "The Pension Office put Pamela’s claim on hold while it asked for more proof of Samuel’s service. She died while she was still waiting. Six years later, officials issued a certificate under the 1836 law naming her five surviving children. They could claim the benefits Pamela was owed up to her death.",
     "law-1853": "Catharine Oakley already had a pension when Congress dropped the marriage cutoff. Her representative used the new law to ask for an increase.",
-    "esther-certificate": "Congress lifted the marriage cutoff for Navy widows in 1855. Esther already qualified through Noah’s Army service under the 1853 law. Her certificate came 184 days after she filed.",
+    "esther-certificate": "Esther qualified through Noah’s Army service under the 1853 law. Her certificate was issued 184 days after she filed.",
     "oakley-second-award": "Catharine’s second pension was based on William Oakley’s service. Officials had to work out what she was owed for the years both pensions covered.",
     "rebecca-revision": "Rebecca had been dead for 39 years when new evidence of Richard’s service led officials to raise her award.",
     "esther-1905": "Congress passed a law just for Esther, which doubled her pension nearly 49 years after her certificate was issued.",
