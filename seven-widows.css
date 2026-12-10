@@ -106,7 +106,7 @@
   visibility: hidden;
 }
 
-.seven-law-caption > a {
+.seven-law-caption > div {
   grid-column: 2;
   display: grid;
   gap: 0.15rem;
@@ -118,14 +118,6 @@
   border-bottom: 1px solid var(--story-border);
   background: var(--sheet);
   color: var(--story-heading);
-  text-decoration: none;
-}
-
-.seven-law-caption[data-active] > a { pointer-events: auto; }
-
-.seven-law-caption > a:is(:hover, :focus-visible) .seven-law-caption-name {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 
 .seven-law-caption-year {
@@ -199,6 +191,7 @@
   margin-block: 0;
   margin-inline-start: 0;
   padding: 0;
+  padding-block-end: var(--record-extra-space, 0px);
   border: 0;
   background: transparent;
   scroll-margin-top: 1rem;
@@ -401,37 +394,36 @@
 
 .seven-record {
   --record-ink: var(--widow-color, var(--story-label));
+  --record-scan-gap: 0.8rem;
   position: absolute;
   z-index: 1;
   top: calc(var(--dot-y, 50%) + 14px);
   left: clamp(0px, calc(var(--record-x, 0%) - 2rem), 100%);
   width: min(24rem, 48vw);
-  max-height: min(26rem, 55vh);
-  overflow: auto;
+  padding: 0.9rem 1rem;
+  transform: translate(var(--record-shift-x, 0px), var(--record-shift-y, 0px));
   pointer-events: auto;
 }
 
-.seven-event-copy > .seven-record {
-  top: calc(100% - 0.65rem);
-  left: var(--seven-copy-inset);
-  width: min(24rem, calc(100% - var(--seven-copy-inset)));
-}
-
 .seven-record :is(h2, h3, h4) {
-  margin: 0 0 0.5rem;
-  padding-bottom: 0.45rem;
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--story-border);
   color: var(--story-ink);
   font: 650 1.02rem/1.15 var(--serif, Georgia);
 }
 
 .seven-record p:not(.seven-record-year) {
-  margin: 0.45rem 0 0;
+  margin: 0.55rem 0 0;
   font: inherit;
 }
 
+.seven-record .chronology-support {
+  margin-block-start: 0.65rem;
+}
+
 .seven-record :is(.seven-record-year, .story-date-label) {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.4rem;
   color: var(--story-label);
   font: 650 0.78rem/1.2 var(--sans, system-ui);
   font-variant-numeric: tabular-nums;
@@ -552,6 +544,66 @@
   --scan-focus: 39%;
 }
 
+.seven-record-scans {
+  margin-block-start: var(--record-scan-gap);
+}
+
+.seven-record-scans figure {
+  margin: 0;
+}
+
+.seven-record-scans a {
+  display: block;
+  color: var(--story-label);
+  text-decoration: none;
+}
+
+.seven-record-scans a:focus-visible {
+  outline: 2px solid var(--record-ink);
+  outline-offset: 3px;
+}
+
+.seven-record-scans img {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 9rem;
+  object-fit: cover;
+  object-position: center var(--record-scan-focus, 50%);
+  border: 1px solid var(--story-grid);
+}
+
+.seven-record-scan-strip img {
+  max-height: 5rem;
+}
+
+/* Keep the relevant lines in view when a taller scan reaches the height limit. */
+.seven-record-scans[data-record-row="van-cleef-marriage"] {
+  --record-scan-focus: 82%;
+}
+
+.seven-record-scans[data-record-row="pamela-heirs-proof"] {
+  --record-scan-focus: 64%;
+}
+
+.seven-record-scans[data-record-row="pamela-certificate"] {
+  --record-scan-focus: 72%;
+}
+
+.seven-record-scans[data-record-row="oakley-second-award"] {
+  --record-scan-focus: 85%;
+}
+
+.seven-record-scan-caption {
+  display: block;
+  margin-top: 0.42rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .seven-event .seven-event-copy {
   --seven-anchor-line: 0.9rem;
   grid-column: 2;
@@ -652,18 +704,16 @@
   transform: translateY(-50%) scaleY(-1);
 }
 
-.seven-context-trigger {
+.seven-context-rail {
+  position: absolute;
+  inset: var(--dot-y, 50%) 0 auto;
+  height: 2.75rem;
+  transform: translateY(-50%);
   padding: 0;
   border: 0;
   background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  text-decoration: underline dotted;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--story-law);
-  text-underline-offset: 0.25em;
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .seven-story #esther-1906 {
@@ -700,36 +750,35 @@
 }
 
 .story-conclusion {
+  --conclusion-inset: clamp(1rem, 2vw, 1.5rem);
+  display: grid;
+  gap: 0.75rem;
   width: min(var(--story-column, 1100px), 100%);
   margin-inline: auto;
-  padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(1.75rem, 4vw, 3rem);
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) var(--conclusion-inset);
   color: var(--story-ink, #33242d);
 }
 
-.story-conclusion p {
-  max-width: 73ch;
+.story-conclusion > p.seven-timeline-subtitle,
+.story-conclusion > p {
   margin: 0;
+}
+
+.story-conclusion > p:not(.seven-timeline-subtitle) {
+  max-width: 73ch;
   font: 500 clamp(1.1rem, 1.8vw, 1.5rem)/1.36 var(--serif, Georgia);
   text-wrap: pretty;
 }
 
 .story-conclusion > :first-child {
-  padding-top: clamp(1rem, 2vw, 1.5rem);
+  padding-top: var(--conclusion-inset);
   border-top: 1px solid var(--story-border, #d4bdc2);
-}
-
-.story-conclusion > h2 {
-  margin-bottom: 0.65rem;
 }
 
 @media (min-width: 980px) {
   .story-conclusion > h2 {
     font-size: clamp(1.6rem, 2.6vw, 2.2rem);
   }
-}
-
-.story-conclusion p + p {
-  margin-top: 0.85em;
 }
 
 .story-credit {
@@ -770,9 +819,8 @@
     --seven-law-lead: 5.5rem;
   }
   .seven-timeline-heading { padding-block-end: 2rem; }
-  .seven-record { left: 0; width: calc(100vw - 2 * var(--story-margin)); }
-  .seven-event-copy > .seven-record {
+  .seven-record {
     left: 0;
-    width: 100%;
+    width: min(24rem, calc(100vw - 2 * var(--story-margin)));
   }
 }

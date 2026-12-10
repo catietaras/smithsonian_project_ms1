@@ -604,12 +604,14 @@ body { background: #fff; }
 html:has(:is(.chronology-beat, #findings, #application-comparison):target) {
   scroll-behavior: auto;
 }
-.story-opening-lead p {
+.story-opening-lead p,
+.story-conclusion > .seven-timeline-subtitle {
   margin: 0;
   color: var(--muted-ink);
   font-size: clamp(1rem, 1.8vw, 1.2rem);
 }
-.story-opening-lead p + p { margin-top: 0.55rem; }
+.story-opening-lead p + p,
+.story-conclusion > .seven-timeline-subtitle { margin-top: 0.55rem; }
 .opening-beat:not(.chronology-law-header) .story-lead {
   margin: 0 0 0.7rem;
   color: var(--ink);
