@@ -396,13 +396,16 @@
 .seven-record {
   --record-ink: var(--widow-color, var(--story-label));
   --record-scan-gap: 0.8rem;
+  --record-column-gap: 0.75rem;
+  --record-card-width: min(24rem, calc(var(--thread-field) - var(--record-column-gap)));
   position: absolute;
   z-index: 1;
   top: calc(var(--dot-y, 50%) + 14px);
-  left: clamp(0px, calc(var(--record-x, 0%) - 2rem), 100%);
-  width: min(24rem, 48vw);
+  inset-inline-start: clamp(0px, calc(var(--thread-field) * var(--record-x, 0) - 2rem),
+    calc(var(--thread-field) - var(--record-card-width) - var(--record-column-gap)));
+  width: var(--record-card-width);
   padding: 0.9rem 1rem;
-  transform: translate(var(--record-shift-x, 0px), var(--record-shift-y, 0px));
+  transform: translateY(var(--record-shift-y, 0px));
   pointer-events: auto;
 }
 
@@ -433,12 +436,15 @@
 
 .seven-record-testimony figcaption {
   margin-block-start: 0.3rem;
+  color: var(--story-label);
   font-size: 0.72rem;
 }
 
 .seven-record-testimony a {
-  color: var(--story-label);
+  margin-inline-start: 0.25rem;
+  color: var(--story-heading);
   text-underline-offset: 0.15em;
+  white-space: nowrap;
 }
 
 .seven-record .chronology-support {
@@ -664,9 +670,14 @@
 }
 
 .seven-event-copy > .seven-context-heading + .seven-narration > p,
+.seven-event-copy > .seven-narration > p:not(.seven-duration) + p:not(.seven-duration),
 .seven-event-copy > .seven-narration > .seven-duration ~ p {
   font: var(--timeline-support-font);
   letter-spacing: normal;
+}
+
+.seven-event-copy > .seven-narration > p:not(.seven-duration) + p:not(.seven-duration) {
+  margin-block-start: var(--seven-support-gap);
 }
 
 .chronology-wait-comparison[hidden] {
@@ -830,6 +841,22 @@
   white-space: nowrap;
 }
 
+@media (max-width: 740px) {
+  .seven-record {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: min(24rem, 100%);
+    margin-block: 0.35rem 0.9rem;
+    transform: none;
+  }
+
+  .seven-story .seven-event:has(> .seven-record:not([hidden])):not(.seven-introduction, :has(> .seven-event-copy)) {
+    --dot-y: calc(var(--seven-marker-row-height) / 2);
+    grid-template-rows: var(--seven-marker-row-height) 0 auto;
+  }
+}
+
 @media (max-width: 550px) {
   .seven-story {
     --thread-field: 39%;
@@ -838,8 +865,4 @@
     --seven-law-lead: 5.5rem;
   }
   .seven-timeline-heading { padding-block-end: 2rem; }
-  .seven-record {
-    left: 0;
-    width: min(24rem, calc(100vw - 2 * var(--story-margin)));
-  }
 }
