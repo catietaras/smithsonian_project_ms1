@@ -4,7 +4,7 @@
 }
 
 .plot-opening-view .seven-story .seven-event.seven-introduction {
-  min-height: 3.3rem;
+  min-height: var(--seven-marker-row-height);
 }
 
 .plot-opening-view #noah-damon-first-service {
@@ -269,15 +269,23 @@
   pointer-events: none;
 }
 
-.seven-timeline-title.plot-transition-heading {
+.seven-timeline-heading.plot-transition-heading {
   position: relative;
   z-index: 2;
   max-inline-size: 52ch;
-  transform: translateY(var(--timeline-heading-offset, 0px));
   font: 500 clamp(1.25rem, 2.6vw, 2.2rem)/1.1 var(--serif, Georgia);
-  letter-spacing: -0.025em;
   opacity: 0;
   pointer-events: none;
+}
+
+.plot-transition-heading > .seven-timeline-title {
+  transform: translateY(var(--timeline-heading-offset, 0px));
+  font: inherit;
+  letter-spacing: -0.025em;
+}
+
+.plot-transition-heading[data-in-transit] > .seven-timeline-subtitle {
+  visibility: hidden;
 }
 
 .plot-chart-heading[aria-hidden="true"],
@@ -412,8 +420,8 @@
   box-sizing: border-box;
   width: 0.85rem;
   height: 0.85rem;
-  border: 2px solid var(--story-heading);
-  background: var(--sheet);
+  border: 1px solid var(--story-heading);
+  background: radial-gradient(circle closest-side, var(--story-heading) 55%, var(--story-surface) 57%);
 }
 
 .plot-chart-footer .plot-chart-count {
