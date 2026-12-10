@@ -6,10 +6,11 @@
   const story = document.querySelector(".seven-story");
   const opening = story?.querySelector(".story-masthead .story-opening-heading");
   const timelineStart = story?.querySelector("#story-start");
-  const timelineHeading = story?.querySelector("#seven-timeline-title:not([hidden])");
+  const timelineHeading = story?.querySelector(".seven-timeline-heading:not([hidden])");
   if (!opening || !timelineStart || !timelineHeading) return;
 
-  const monthDays = 365.2425 / 12;
+  const yearDays = 365.2425;
+  const monthDays = yearDays / 12;
   const filingColor = "#6b6465";
   const benefitColors = ["#657e9a", "#707e5f", "#a36f80", "#a2784d"];
   const openingColorsByQuartile = new Map(quartileColors.map((color, index) => [color, benefitColors[index]]));
@@ -19,7 +20,7 @@
   const gridColor = palette.getPropertyValue("--story-grid").trim();
   const benefitTicks = [0, 1, 5, 10, 20, 40, 70].map((years) => [years, String(years)]);
   const benefitAxisLabel = "Years between benefit start and certificate";
-  const filingAxisLabel = "Filing to certificate";
+  const filingAxisLabel = "Application to certificate";
   const filingTicks = [
     [0, "0"], [monthDays, "1 mo"], [monthDays * 6, "6 mo"],
     [monthDays * 12, "1 yr"], [monthDays * 24, "2 yr"],
@@ -28,11 +29,11 @@
   const compactPeriods = ["<1836", "36–38", "38–43", "43–44", "44–48", "Early 48", "48–53", "1853+"];
   const periodSummaries = {
     "before-1836": "Most widows had few ways to get pension money.",
-    "1836-1838": "Some widows could apply if they had married before their husbands finished serving.",
-    "1838-1843": "Widows who married after their husbands served could also apply if they married before 1794.",
-    "1843-1844": "Congress restarted some pensions that had run out, for one year.",
+    "1836-1838": "Widows could apply if they married before their husbands’ last period of qualifying service ended.",
+    "1838-1843": "Widows who married after their husbands finished serving could apply if they married before January 1, 1794.",
+    "1843-1844": "Congress renewed benefits for eligible widows for one year, starting March 4, 1843.",
     "1844-1848": "Congress extended those renewed pensions for four more years.",
-    "early-1848": "Widows covered by the 1838 law could keep their pensions as long as they stayed widowed.",
+    "early-1848": "Widows who married before 1794 could receive a pension if they could prove their husbands had served at least six months in the Revolutionary War. The pension continued as long as they stayed widowed.",
     "1848-1853": "More widows could qualify if they had married on or before January 1, 1800.",
     "after-1853": "Widows of Revolutionary Army veterans could qualify no matter when they married.",
   };
@@ -188,7 +189,7 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=50";
+    style.href = "./plot-opening.css?v=54";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
       const thread = profile.dataset.widowThread;
@@ -211,8 +212,6 @@
     roster.setAttribute("role", "list");
     for (const woman of women) {
       const { profile } = woman;
-      const year = profile.querySelector(".seven-year");
-      if (year) profile.parentElement.append(year);
       const entry = document.createElement("li");
       entry.dataset.widowThread = woman.thread;
       const placeholder = document.createElement("span");
@@ -227,12 +226,15 @@
     const total = number.format(benefitPoints.length);
     const sortedBenefitDays = benefitPoints.map(({ days }) => days).sort((a, b) => a - b);
     const benefitMedian = (sortedBenefitDays[Math.floor((sortedBenefitDays.length - 1) / 2)] + sortedBenefitDays[Math.floor(sortedBenefitDays.length / 2)]) / 2;
-    const benefitMedianYears = (benefitMedian / (monthDays * 12)).toFixed(1);
+    const benefitMedianYears = (benefitMedian / yearDays).toFixed(1);
+    const benefitMaxYears = (sortedBenefitDays.at(-1) / yearDays).toFixed(1);
     const benefitGapShares = shorterGapShares(sortedBenefitDays);
     const matched = number.format(records.length);
     const days = records.map((record) => record.days).sort((a, b) => a - b);
     const filingGapShares = shorterGapShares(days);
     const median = (days[Math.floor((days.length - 1) / 2)] + days[Math.floor(days.length / 2)]) / 2;
+    const filingMedianMonths = (median / monthDays).toFixed(1);
+    const filingMaxYears = (days.at(-1) / yearDays).toFixed(1);
     timelineHeading.classList.add("plot-transition-heading");
     const introductionHeading = document.createElement("h2");
     introductionHeading.className = "plot-introduction-heading";
@@ -248,7 +250,7 @@
     benefitHeading.textContent = "Widows’ pensions dated back years before their certificates were issued.";
     const benefitDeck = document.createElement("p");
     benefitDeck.className = "plot-chart-deck";
-    benefitDeck.textContent = `Across ${total} widows’ pension files, the median gap from the benefit start date to the certificate date was about ${benefitMedianYears} years (${number.format(benefitMedian)} days).`;
+    benefitDeck.textContent = `Across ${total} widows’ pension files, the median gap from the benefit start date to the certificate date was ${benefitMedianYears} years, ranging from ${number.format(sortedBenefitDays[0])} days to ${benefitMaxYears} years.`;
     benefitCopy.append(benefitHeading, benefitDeck);
     const filingCopy = document.createElement("div");
     filingCopy.className = "plot-chart-copy";
@@ -258,7 +260,7 @@
     filingHeading.textContent = "Widows had to wait for the law to change before they could apply.";
     const filingDeck = document.createElement("p");
     filingDeck.className = "plot-chart-deck";
-    filingDeck.textContent = `In ${matched} pension files with all three dates, half the certificates were issued within about five months of filing.`;
+    filingDeck.textContent = `Across ${matched} widows’ pension files, the median gap from the application date to the certificate date was ${filingMedianMonths} months, ranging from ${number.format(days[0])} days to ${filingMaxYears} years.`;
     filingCopy.append(filingHeading, filingDeck);
     const benefitFooter = document.createElement("div");
     benefitFooter.className = "plot-chart-footer";
@@ -334,7 +336,6 @@
     filingFooter.innerHTML = `
       <div class="plot-filing-footer-details">
         <p class="plot-chart-period-label" id="plot-filing-period-label">Certificate dates by legal period</p>
-        <p class="plot-chart-count">${matched} matched files</p>
       </div>`;
     filingFooter.prepend(filingPeriods);
     stage.addEventListener("pointerdown", (event) => {
@@ -353,7 +354,8 @@
     const cue = document.createElement("span");
     cue.className = "plot-opening-scroll-cue";
     cue.setAttribute("aria-hidden", "true");
-    cue.textContent = "Scroll to compare ↓";
+    cue.textContent = "Scroll to follow the dots ↓";
+    cue.hidden = true;
     const tooltip = document.createElement("div");
     tooltip.className = "plot-open-tooltip pension-record-card";
     tooltip.hidden = true;
@@ -455,7 +457,7 @@
       const start = new Date(filingView ? filing.filing.date : item.date - item.days * millisecondsPerDay);
       const certificate = new Date(filingView ? filing.certificate.date : item.date);
       const rows = [
-        [filingView ? "Filing date" : "Benefit start date", fullDate.format(start)],
+        [filingView ? "Application Date" : "Benefit start date", fullDate.format(start)],
         ["Certificate date", fullDate.format(certificate)],
         ["Time between", formatDuration(start, certificate, elapsedDays)],
       ];
@@ -848,6 +850,7 @@
         headingOffset = Math.min(0, travelTop - landingTop);
       }
       timelineHeading.style.setProperty("--timeline-heading-offset", `${headingOffset}px`);
+      timelineHeading.toggleAttribute("data-in-transit", headingOffset < 0);
       timelineHeading.style.opacity = headingOpacity;
       timelineHeading.setAttribute("aria-hidden", String(headingOpacity < 0.01));
       const lastMarkerReached = women.at(-1).marker.getBoundingClientRect().top < 0;
@@ -910,6 +913,8 @@
       if (selectedPoint) positionTooltip();
       introduction.style.opacity = introductionOpacity;
       introduction.setAttribute("aria-hidden", String(introductionOpacity < 0.01));
+      cue.style.opacity = introductionOpacity;
+      cue.hidden = introductionOpacity < 0.01;
 
       const phase = step < 0.47 ? "benefit" : step < filingCopyEnd ? "filing" : "people";
       if (phase !== renderedPhase) {
@@ -918,14 +923,9 @@
         measureGuide?.setAttribute("aria-label", phase === "filing"
           ? "This chart measures application date to certificate date"
           : "This chart measures benefit start to certificate date");
-        cue.textContent = {
-          benefit: "Scroll to follow the dots ↓",
-          filing: "Scroll to follow their claims ↓",
-          people: "",
-        }[phase];
         canvas.setAttribute("aria-label", {
           benefit: `${benefitAxisLabel} for ${total} pension files, grouped by certificate date and legal period. Rings mark the seven widows. Use the arrow keys to inspect a dot.`,
-          filing: `${matched} matched files showing time from filing to certificate. The median is ${median} days. Use the arrow keys to inspect a dot.`,
+          filing: `${matched} matched files showing time from application to certificate. The median is ${median} days. Use the arrow keys to inspect a dot.`,
           people: `Seven highlighted claims: ${women.map(({ name }) => name).join(", ")}. The timeline follows below.`,
         }[phase]);
       }

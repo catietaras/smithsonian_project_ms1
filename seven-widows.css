@@ -21,14 +21,16 @@
   --story-law: #a87a86;
   --story-history: #ded2d4;
   --seven-line-width: clamp(4px, 0.7vw, 10px);
+  --seven-marker-row-height: 3rem;
+  --seven-entry-lead: 5rem;
+  --seven-law-lead: 6rem;
   --thread-field: 49%;
   --story-column: 1100px;
   --seven-copy-inset: clamp(0.85rem, 2.5vw, 2rem);
   --seven-copy-gap: 0.55rem;
   --timeline-date-font: 650 0.78rem/1.25 var(--sans);
-  --timeline-headline-font: 500 clamp(1.35rem, 2.35vw, 2rem)/1.18 var(--serif, Georgia);
+  --timeline-headline-font: 500 clamp(1.125rem, 1.8vw, 1.6rem)/1.28 var(--serif, Georgia);
   --timeline-support-font: 400 clamp(1rem, 1.45vw, 1.15rem)/1.48 var(--serif, Georgia);
-  --seven-note-font: var(--timeline-support-font);
   --story-margin: clamp(1.15rem, 5vw, 5.5rem);
   --story-heading-inset: max(var(--story-margin), calc((100% - var(--story-column)) / 2));
   --timeline-anchor-offset: 1.2rem;
@@ -70,8 +72,21 @@
   font: 500 clamp(1.35rem, 2vw, 1.6rem)/1.15 var(--serif, Georgia);
 }
 
-.seven-timeline-title {
+.seven-timeline-heading {
   padding-block: 0.85rem 1rem;
+}
+
+.seven-timeline-subtitle {
+  max-inline-size: 76ch;
+  margin: 0.4rem 0 0;
+  color: var(--story-label);
+  font: 400 clamp(0.9rem, 1.4vw, 1.08rem)/1.35 var(--serif, Georgia);
+  text-wrap: pretty;
+}
+
+.seven-timeline-heading > .seven-line-key {
+  margin-block: 0.7rem 0.85rem;
+  font: 500 clamp(0.75rem, 1.2vw, 0.875rem)/1.3 var(--sans, system-ui);
 }
 
 .seven-law-caption {
@@ -86,6 +101,10 @@
 }
 
 .seven-law-caption[data-active] { visibility: visible; }
+
+.seven-event[data-law-stuck] > .seven-event-copy > :is(.seven-inline-meta, .seven-context-heading) {
+  visibility: hidden;
+}
 
 .seven-law-caption > a {
   grid-column: 2;
@@ -128,10 +147,6 @@
   grid-row: 1;
   margin-left: calc(var(--thread-field) * var(--profile-lane) + clamp(1.1rem, 2.5vw, 1.8rem));
   padding: 0.85rem 0;
-}
-
-.seven-event .seven-profile .seven-year {
-  padding-left: 0;
 }
 
 .seven-profile h2 {
@@ -180,7 +195,7 @@
   grid-template-columns: var(--thread-field) 1fr;
   align-items: center;
   gap: 0;
-  min-height: 3.3rem;
+  min-height: var(--seven-marker-row-height);
   margin-block: 0;
   margin-inline-start: 0;
   padding: 0;
@@ -193,13 +208,18 @@
   margin-inline: auto;
 }
 
-.seven-story .seven-event.seven-beat {
-  min-height: clamp(12rem, 37vh, 22rem);
+.seven-story .seven-event:has(> .seven-event-copy) {
+  grid-template-rows: repeat(2, 1fr);
 }
 
-.seven-story .seven-event:has(> .seven-event-copy) {
-  /* The two equal tracks meet at the same midpoint as the dots and bends. */
-  grid-template-rows: repeat(2, 1fr);
+.seven-story .seven-event:has(> .seven-event-copy):not(.seven-introduction, #esther-1906) {
+  /* Give ordinary entries the same lead-in regardless of how much the copy wraps. */
+  --dot-y: var(--seven-entry-lead);
+  grid-template-rows: var(--dot-y) auto;
+}
+
+.seven-story .seven-event.seven-law {
+  --seven-entry-lead: var(--seven-law-lead);
 }
 
 .seven-story .seven-event > :is(.seven-marker, .seven-event-copy) {
@@ -221,6 +241,27 @@
 
 .seven-threads .seven-file-after {
   stroke-dasharray: 4 6;
+}
+
+@media (any-hover: hover) {
+  .seven-threads path {
+    pointer-events: stroke;
+  }
+}
+
+.seven-thread-name {
+  position: fixed;
+  z-index: 5;
+  transform: translateY(-50%);
+  padding: 0.32rem 0.55rem;
+  border: 1px solid var(--story-border);
+  border-inline-start: 2px solid var(--widow-color);
+  border-radius: 0.2rem;
+  background: var(--story-surface);
+  color: var(--story-ink);
+  font: var(--timeline-date-font);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .seven-event .seven-year {
@@ -327,7 +368,7 @@
 
 .seven-dot-group {
   position: absolute;
-  inset: 50% auto auto calc(var(--group-start) - 0.75rem);
+  inset: var(--dot-y, 50%) auto auto calc(var(--group-start) - 0.75rem);
   width: calc(var(--group-span) + 1.5rem);
   height: 2.75rem;
   transform: translateY(-50%);
@@ -457,8 +498,6 @@
 }
 
 .seven-inline-meta { line-height: 1.4; }
-.seven-type-only > .seven-event-type::before { content: none; }
-
 .seven-record .widow-thread-start::before {
   display: none;
 }
@@ -526,22 +565,6 @@
   padding-inline-start: var(--seven-copy-inset);
 }
 
-.seven-event-copy:not(:has(> .seven-year)) {
-  --seven-anchor-line: calc(clamp(1.35rem, 2.35vw, 2rem) * 1.18);
-}
-
-.seven-event-copy:not(:has(> .seven-year)):has(> .seven-line-note) {
-  --seven-anchor-line: calc(clamp(0.9rem, 1.25vw, 1.02rem) * 1.45);
-}
-
-.seven-event-copy:not(:has(> .seven-year)):has(> .seven-context-heading) {
-  --seven-anchor-line: calc(clamp(1.35rem, 2.35vw, 2rem) * 1.18);
-}
-
-.seven-event-copy:not(:has(> .seven-year)):has(.seven-wait-comparison) {
-  --seven-anchor-line: calc(clamp(1.3rem, 2.3vw, 2.05rem) * 1.12);
-}
-
 .seven-event-copy > .seven-year {
   display: block;
   margin-bottom: var(--seven-copy-gap);
@@ -556,8 +579,8 @@
   margin-top: var(--seven-copy-gap);
 }
 
-.seven-narration > p:first-child:not(.seven-duration),
-.seven-narration > .seven-duration ~ p {
+.seven-event-copy > .seven-context-heading,
+.seven-event-copy > .seven-narration > p:not(.seven-duration) {
   margin: 0;
   color: var(--story-ink);
   font: var(--timeline-headline-font);
@@ -565,8 +588,9 @@
   text-wrap: pretty;
 }
 
-.seven-line-note > p:first-child {
-  font: var(--seven-note-font);
+.seven-event-copy > .seven-context-heading + .seven-narration > p,
+.seven-event-copy > .seven-narration > .seven-duration ~ p {
+  font: var(--timeline-support-font);
   letter-spacing: normal;
 }
 
@@ -574,52 +598,18 @@
   display: none;
 }
 
-.seven-narration > .seven-wait-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  align-items: start;
-  gap: var(--seven-copy-gap) clamp(0.75rem, 2vw, 1.5rem);
-  margin: 0 0 var(--seven-copy-gap);
-}
-
-.seven-wait-comparison > div {
-  min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.seven-wait-comparison dt {
-  order: 1;
+.seven-record .chronology-wait-comparison dt {
   color: var(--story-label);
-  font: 600 0.82rem/1.35 var(--sans);
-  text-wrap: balance;
-  text-align: start;
 }
 
-.seven-wait-comparison dd {
-  margin: 0 0 0.15rem;
-  color: var(--widow-color);
-  font: 650 clamp(1.3rem, 2.3vw, 2.05rem)/1.12 var(--serif, Georgia);
+.seven-record .chronology-wait-comparison dd {
+  color: var(--story-ink);
+  font: 600 1.05rem/1.25 var(--serif, Georgia);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-.seven-wait-comparison dd strong {
+.seven-record .chronology-wait-comparison dd strong {
   font-weight: inherit;
-}
-
-.seven-wait-comparison + p {
-  margin: 0;
-  color: var(--story-ink);
-  font: var(--seven-note-font);
-}
-
-.seven-story .seven-event.seven-law {
-  min-height: 7rem;
-}
-
-.seven-story .seven-event.seven-history:not(.seven-opening),
-.seven-story .seven-event.seven-law.seven-beat {
-  min-height: 8rem;
 }
 
 .seven-law::before,
@@ -644,15 +634,6 @@
   background: var(--story-history);
 }
 
-.seven-history-heading {
-  grid-column: 2;
-  grid-row: 1;
-  padding-inline-start: var(--seven-copy-inset);
-  color: var(--story-label);
-  font: var(--timeline-date-font);
-  letter-spacing: 0.035em;
-}
-
 .seven-opening.seven-history > .seven-profile {
   grid-column: 1;
 }
@@ -661,24 +642,14 @@
   min-height: 4.75rem;
 }
 
-.plot-opening-view .seven-history-heading {
-  position: absolute;
-  grid-area: auto;
-  inset-inline: var(--thread-field) 0;
-  top: var(--dot-y);
-  transform: translateY(-50%);
+.seven-opening > .seven-event-copy {
+  grid-row: 1;
+  margin-block-start: 0;
+  padding-block-start: 0.55rem;
 }
 
 .seven-law:nth-child(even)::before {
   transform: translateY(-50%) scaleY(-1);
-}
-
-.seven-story .seven-event-copy > .seven-context-heading {
-  margin: 0;
-  color: var(--story-heading);
-  font: var(--timeline-headline-font);
-  letter-spacing: -0.018em;
-  text-wrap: pretty;
 }
 
 .seven-context-trigger {
@@ -695,18 +666,8 @@
   cursor: pointer;
 }
 
-.seven-context-heading + .seven-narration > p:first-child {
-  color: var(--story-ink);
-  font: var(--timeline-support-font);
-  letter-spacing: 0;
-}
-
 .seven-story #esther-1906 {
   min-height: clamp(12rem, 32vh, 20rem);
-}
-
-.seven-story #esther-1906 .seven-duration ~ p {
-  font-size: clamp(1.25rem, 2.15vw, 2.25rem);
 }
 
 .seven-story #esther-1906 .seven-duration + p {
@@ -761,6 +722,12 @@
   margin-bottom: 0.65rem;
 }
 
+@media (min-width: 980px) {
+  .story-conclusion > h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  }
+}
+
 .story-conclusion p + p {
   margin-top: 0.85em;
 }
@@ -796,7 +763,13 @@
 }
 
 @media (max-width: 550px) {
-  .seven-story { --thread-field: 39%; }
+  .seven-story {
+    --thread-field: 39%;
+    --seven-marker-row-height: 2.9rem;
+    --seven-entry-lead: 4.5rem;
+    --seven-law-lead: 5.5rem;
+  }
+  .seven-timeline-heading { padding-block-end: 2rem; }
   .seven-record { left: 0; width: calc(100vw - 2 * var(--story-margin)); }
   .seven-event-copy > .seven-record {
     left: 0;

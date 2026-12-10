@@ -18,12 +18,12 @@
     followRing.style.top = `${dot.y}px`;
     followRing.style.setProperty("--widow-follow-color", followedWidow.color);
     if (followedWidow.claim === "W-8855") {
-      followNote.textContent = `${followedWidow.name} · ${dot.filing.date.slice(0, 4)} filing to ${dot.certificate.date.slice(0, 4)} first certificate · ${dot.days.toLocaleString("en-US")} days`;
+      followNote.textContent = `${followedWidow.name} · ${dot.filing.date.slice(0, 4)} application to ${dot.certificate.date.slice(0, 4)} first certificate · ${dot.days.toLocaleString("en-US")} days`;
       return;
     }
     const filing = formatDate(dot.filing.date);
     const certificate = formatDate(dot.certificate.date);
-    followNote.textContent = `${followedWidow.name} · ${dot.days.toLocaleString("en-US")} days from filing (${filing}) to certificate (${certificate})`;
+    followNote.textContent = `${followedWidow.name} · ${dot.days.toLocaleString("en-US")} days from application (${filing}) to certificate (${certificate})`;
   }
 
   const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -180,7 +180,7 @@
       const mean = periodMeans[index] === null ? "no mean" : `mean approximately ${Math.round(periodMeans[index])} days`;
       return `${periodLabels[index]}, ${points.length} files, ${median}, ${mean}`;
     });
-    canvas.setAttribute("aria-label", `Filing-to-certificate intervals for ${records.length} matched claims. Overall median: ${medianDays} days. Overall mean: approximately ${Math.round(meanDays)} days. ${periodSummaries.join("; ")}.`);
+    canvas.setAttribute("aria-label", `Application-to-certificate intervals for ${records.length} matched claims. Overall median: ${medianDays} days. Overall mean: approximately ${Math.round(meanDays)} days. ${periodSummaries.join("; ")}.`);
     draw();
     new ResizeObserver(draw).observe(canvas);
     status.textContent = "";
