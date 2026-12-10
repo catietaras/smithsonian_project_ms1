@@ -52,6 +52,7 @@
     "law-1853": "Congress dropped the marriage cutoff for Army widows",
     "law-1855": "Navy widows could qualify regardless of marriage date",
     "law-1878": "Shorter military service could qualify",
+    "esther-1905": "Congress raised Esther Damon’s pension",
   };
   const stickyLawLabels = {
     ...Object.fromEntries(periods.map(({ timelineLaw, law }) => [timelineLaw, law])),
