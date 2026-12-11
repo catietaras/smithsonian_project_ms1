@@ -1,8 +1,9 @@
-(() => {
-  const options = new URLSearchParams(location.search);
-  const view = options.get("view");
-  if (view !== "plot-opening" && (view !== null || options.has("preview"))) return;
+import {
+  loadBenefitPoints, periods, periodLabels, quartileColors, fullDate, millisecondsPerDay,
+  colorPensionFiles, summarizeGaps,
+} from "./pension-chart-data.js";
 
+export function mountPlotOpening() {
   const story = document.querySelector(".seven-story");
   const opening = story?.querySelector(".story-masthead .story-opening-heading");
   const timelineStart = story?.querySelector("#story-start");
@@ -80,11 +81,7 @@
     return distance + held * (1 / holdScale - 1);
   }
 
-  function readBenefitPoints() {
-    const points = periods.flatMap((period, index) => {
-      const group = screenedGapDataByPeriod[period.label];
-      return decodeGapPoints(group.points, group.records, index);
-    });
+  function colorBenefitPoints(points) {
     colorPensionFiles(points, summarizeGaps(points));
     for (const point of points) point.color = openingColorsByQuartile.get(point.color);
     return points;
@@ -149,10 +146,13 @@
   }
 
   async function prepare() {
-    const response = await fetch("./assets/widow-filing-to-certificate.json?v=2");
+    const [response, points] = await Promise.all([
+      fetch("./assets/widow-filing-to-certificate.json?v=2"),
+      loadBenefitPoints(),
+    ]);
     if (!response.ok) throw new Error("Filing records unavailable.");
     const records = await response.json();
-    const benefitPoints = readBenefitPoints();
+    const benefitPoints = colorBenefitPoints(points);
     const filingByFile = new Map(records.map((record) => [key(record.claim_id, record.archive_id), record]));
     const benefitKeys = new Set(benefitPoints.map((point) => key(point.claim, point.archiveId)));
     if (records.some((record) => !benefitKeys.has(key(record.claim_id, record.archive_id)))) {
@@ -179,11 +179,10 @@
     stage.className = "plot-opening-stage";
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = "./plot-opening.css?v=55";
+    style.href = "./plot-opening.css?v=57";
 
     const women = [...story.querySelectorAll(".seven-profile")].map((profile) => {
-      const thread = profile.dataset.widowThread;
-      const claim = story.querySelector(`.widow-thread-key [data-widow-thread="${thread}"]`).dataset.followClaim;
+      const { widowThread: thread, claim } = profile.dataset;
       return {
         claim,
         thread,
@@ -336,6 +335,7 @@
       swatch.style.backgroundColor = color;
       legendColors.append(swatch);
     }
+    opening.closest(".story-masthead").hidden = true;
     const masthead = document.createElement("header");
     masthead.className = "plot-story-title";
     opening.className = "plot-story-heading";
@@ -358,13 +358,8 @@
     const chartHeader = document.createElement("div");
     chartHeader.className = "plot-chart-header";
     chartHeader.append(benefitCopy, filingCopy);
-    const measureGuide = story.querySelector(".claim-chart-scene .story-measure-guide");
-    if (measureGuide) {
-      measureGuide.classList.add("plot-measure-guide");
-      measureGuide.querySelector(".claim-date-measures")?.remove();
-      measureGuide.setAttribute("aria-hidden", "true");
-      chartHeader.append(measureGuide);
-    }
+    const measureGuide = document.querySelector("#plot-date-guide").content.firstElementChild.cloneNode(true);
+    chartHeader.append(measureGuide);
     stage.append(canvas, introduction, chartHeader, benefitFooter, filingFooter, cue, highlight, tooltip);
     scene.append(stage, handoff);
     const anchors = new Map([
@@ -384,7 +379,6 @@
     document.head.append(style);
     document.documentElement.classList.add("plot-opening-view");
 
-    story.querySelector("#application-comparison")?.remove();
     const replacements = new Map([
       ["#findings", "#opening-benefit"], ["#gap-distribution", "#opening-benefit"],
       ["#eligibility", "#opening-benefit"], ["#application-comparison", "#opening-filing"],
@@ -393,10 +387,6 @@
       const destination = replacements.get(link.getAttribute("href"));
       if (destination) link.setAttribute("href", destination);
     }
-    const skip = document.querySelector(".skip-link");
-    skip.href = "#story-start";
-    skip.textContent = "Skip to the seven widows";
-
     const ratios = [Math.max(70, ...benefitPoints.map((point) => point.years)), Math.max(monthDays * 360, days.at(-1))];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let layout;
@@ -936,4 +926,4 @@
     if (fallbackTitle) fallbackTitle.hidden = false;
     console.warn("Plot opening preview unavailable:", error);
   });
-})();
+}
