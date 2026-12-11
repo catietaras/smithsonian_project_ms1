@@ -53,17 +53,13 @@
   outline-color: var(--story-navy);
 }
 
-#main.seven-story > .section:not(#findings):is(.story-prologue, .period-section, .chronology-close) {
+#main.seven-story > .section:is(.story-prologue, .period-section, .chronology-close) {
   background: var(--story-paper-grain) var(--sheet);
   color: var(--story-ink);
 }
 
 .seven-story #periods.period-section {
   padding-block-start: 0;
-}
-
-.seven-story :is(.widow-thread-key, .widow-thread-rails, .widow-chart-traveler, .editorial-full-link, .seven-legacy-marker, #findings, #application-comparison) {
-  display: none;
 }
 
 .seven-timeline-title,
@@ -523,56 +519,6 @@
   display: none;
 }
 
-.seven-record :is(.timeline-source-pages, .wc-certificate-grid) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-  gap: 0.4rem;
-  max-width: none;
-  margin: 0.9rem 0 0;
-}
-
-.seven-record :is(.timeline-source-page, .wc-certificate-grid > figure) {
-  position: relative;
-  overflow: hidden;
-  max-width: none;
-  aspect-ratio: 2.15;
-  background: var(--story-surface);
-}
-
-.seven-record :is(.timeline-source-pages, .wc-certificate-grid):has(> :nth-child(2)) > figure {
-  aspect-ratio: 1.45;
-}
-
-.seven-record :is(.timeline-source-page, .wc-certificate-grid > figure) > img {
-  position: absolute;
-  inset: 0 auto 0 0;
-  display: block;
-  width: var(--scan-width, 100%);
-  height: 100%;
-  max-width: none;
-  padding: 0;
-  border: 0;
-  object-fit: cover;
-  object-position: center var(--scan-focus, 35%);
-}
-
-/* These spreads have their pension entries on the left-hand page. */
-.seven-record :is(img[src$="chloe-mccullar-renewal-certificate.jpg"], img[src$="pamela-allen-certificate.jpg"]) {
-  --scan-width: 205%;
-  --scan-focus: 44%;
-}
-
-/* Rebecca's entries are on the right-hand page of both spreads. */
-.seven-record .wc-certificate-grid > figure > img {
-  --scan-width: 190%;
-  --scan-focus: 48%;
-  inset-inline: auto 0;
-}
-
-.seven-record .wc-certificate-grid > figure:nth-child(2) > img {
-  --scan-focus: 39%;
-}
-
 .seven-record-scans {
   margin-block-start: var(--record-scan-gap);
 }
@@ -608,19 +554,19 @@
 }
 
 /* Keep the relevant lines in view when a taller scan reaches the height limit. */
-.seven-record-scans[data-record-row="van-cleef-marriage"] {
+[id="van-cleef-marriage"] .seven-record-scans {
   --record-scan-focus: 82%;
 }
 
-.seven-record-scans[data-record-row="pamela-heirs-proof"] {
+[id="pamela-heirs-proof"] .seven-record-scans {
   --record-scan-focus: 64%;
 }
 
-.seven-record-scans[data-record-row="pamela-certificate"] img {
+[id="pamela-certificate"] .seven-record-scans img {
   max-height: none;
 }
 
-.seven-record-scans[data-record-row="oakley-second-award"] {
+[id="oakley-second-award"] .seven-record-scans {
   --record-scan-focus: 85%;
 }
 
@@ -678,10 +624,6 @@
 
 .seven-event-copy > .seven-narration > p:not(.seven-duration) + p:not(.seven-duration) {
   margin-block-start: var(--seven-support-gap);
-}
-
-.chronology-wait-comparison[hidden] {
-  display: none;
 }
 
 .seven-record .chronology-wait-comparison dt {
@@ -832,14 +774,6 @@
 
 .story-credit-strokes > span {
   background: var(--widow-color);
-}
-
-.story-credit p {
-  margin: 0;
-}
-
-.story-credit p span {
-  white-space: nowrap;
 }
 
 @media (max-width: 740px) {

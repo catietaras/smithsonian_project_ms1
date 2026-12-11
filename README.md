@@ -27,7 +27,9 @@ The site runs in the browser from static files in [`sites/pension-delay-story/di
 | CSS | [`styles.css`](sites/pension-delay-story/dist/styles.css), [`plot-opening.css`](sites/pension-delay-story/dist/plot-opening.css), [`seven-widows.css`](sites/pension-delay-story/dist/seven-widows.css) | Sets typography, responsive layout, colors, chart labels, and timeline marker styles. |
 | JavaScript | [`plot-opening.js`](sites/pension-delay-story/dist/plot-opening.js), [`seven-widows.js`](sites/pension-delay-story/dist/seven-widows.js) | Draws the two plots, opens pension boxes, animates the seven rings into the timeline, and makes timeline events interactive. |
 
-The chart code joins the two datasets by widow claim number and archive file ID, so a matched file can move from its position in the first plot to its position in the second. The seven rings use the featured claim IDs in the HTML to find their timeline markers. The alternate full and presentation views also use [`app.js`](sites/pension-delay-story/dist/app.js), [`application-comparison.js`](sites/pension-delay-story/dist/application-comparison.js), and [`narrative-scroll.js`](sites/pension-delay-story/dist/narrative-scroll.js).
+[`site.js`](sites/pension-delay-story/dist/site.js) starts the timeline and both linked plots. [`pension-chart-data.js`](sites/pension-delay-story/dist/pension-chart-data.js) defines the legal periods and loads the chart dataset. The plots join the records by claim number and archive file ID, and the seven featured claim IDs in the HTML connect the dots to their timeline markers.
+
+Each event in [`index.html`](sites/pension-delay-story/dist/index.html) contains its timeline copy, date, record box, and source links. [`seven-widows.js`](sites/pension-delay-story/dist/seven-widows.js) draws the lines, aligns them with the markers, and handles opening records and updating the sticky captions.
 
 ### Preview locally
 

@@ -1,8 +1,3 @@
-.plot-opening-view .claim-chart-scene,
-.plot-opening-view #application-comparison > .application-waits {
-  display: none;
-}
-
 .plot-opening-view .seven-story .seven-event.seven-introduction {
   min-height: var(--seven-marker-row-height);
 }
@@ -126,20 +121,12 @@
   font: 650 clamp(0.68rem, 1.2vw, 0.8rem)/1.25 var(--sans);
 }
 
-.plot-measure-guide .claim-date-milestones span {
-  font: 400 clamp(0.72rem, 1.15vw, 0.85rem)/1.2 var(--serif, Georgia);
-}
-
 @media (min-width: 980px) {
   .plot-chart-header {
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 31%);
     align-items: center;
     gap: 1.25rem;
   }
-}
-
-@media (max-height: 460px) {
-  .plot-measure-guide .claim-date-milestones span { display: none; }
 }
 
 .plot-opening {
@@ -426,12 +413,6 @@
   height: 0.85rem;
   border: 1px solid var(--story-heading);
   background: radial-gradient(circle closest-side, var(--story-heading) 55%, var(--story-surface) 57%);
-}
-
-.plot-chart-footer .plot-chart-count {
-  margin-left: auto;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 440px) {
