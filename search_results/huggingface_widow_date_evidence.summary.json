@@ -1,0 +1,38 @@
+{
+  "eligible_search_pool": 47499,
+  "candidate_files_searched": 47499,
+  "total_page_rows_traversed": 2195663,
+  "page_rows_in_candidates": 1710878,
+  "files_by_date_count": {
+    "0": 9317,
+    "1": 8552,
+    "2": 14381,
+    "3": 15241,
+    "4": 8
+  },
+  "files_by_field": {
+    "eligibility": 27360,
+    "application": 23935,
+    "certificate": 31763,
+    "first_payment": 11
+  },
+  "exact_combinations": {
+    "none": 9317,
+    "eligibility + application + certificate": 15238,
+    "certificate": 4528,
+    "application + certificate": 5060,
+    "eligibility + certificate": 6926,
+    "eligibility + application": 2395,
+    "eligibility": 2790,
+    "application": 1234,
+    "eligibility + application + certificate + first_payment": 8,
+    "eligibility + certificate + first_payment": 3
+  },
+  "supplemental": {
+    "benefit_start": 34432,
+    "scheduled_first_payment": 7,
+    "explicit_personal_eligibility_date": 2
+  },
+  "unit": "candidate archival file with dated text; source review and cross-event linkage pending",
+  "eligibility_definition": "dated eligibility or claim language linked to a dated law, not the benefit start"
+}

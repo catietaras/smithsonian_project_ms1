@@ -1,0 +1,38 @@
+{
+  "files_screened": 8368,
+  "pages_screened": 386729,
+  "pages_without_searchable_text": 257,
+  "questions": {
+    "eligibility": "What law or rule governed her claim?",
+    "application": "When did she apply?",
+    "delay": "What held up her claim?",
+    "hardship": "How did she get by?",
+    "certificate": "Was a certificate issued, and when?",
+    "payment": "Is there evidence that money reached her or someone collecting on her behalf?",
+    "arrears": "Was there back pay, and was it requested, awarded, or received?"
+  },
+  "files_with_candidate_text": {
+    "eligibility": 7679,
+    "certificate": 473,
+    "application": 989,
+    "payment": 745,
+    "hardship": 179,
+    "arrears": 887,
+    "delay": 166
+  },
+  "files_by_number_of_questions_with_candidate_text": {
+    "0": 517,
+    "1": 5364,
+    "2": 1868,
+    "3": 481,
+    "4": 116,
+    "5": 21,
+    "6": 1
+  },
+  "interpretation": "These are search leads requiring source review. A hit can describe a veteran, an heir, a separate award, a transfer or a bounty-land claim. A missing hit does not establish that the evidence is absent.",
+  "previously_collected_dates": {
+    "files_with_scatter_plot_benefit_start_and_certificate_dates": 8368,
+    "files_with_previous_application_or_declaration_match": 777,
+    "interpretation": "Existing extracted dates are supplied for context. A certificate date is the issue date. A declaration date may precede filing. Neither establishes the date money reached anyone."
+  }
+}
